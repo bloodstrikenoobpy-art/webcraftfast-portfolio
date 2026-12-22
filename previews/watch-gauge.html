@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch Gauge — 3D Luxury Drop Experience</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --black:#000; --ink:#f5f5f7; --muted:#8e8e93; --blue:#0071e3; --border:rgba(255,255,255,0.12); --spring:cubic-bezier(0.16,1,0.3,1); }
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;background:#000;color:var(--ink);line-height:1.47;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    #c3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;cursor:grab} #c3d:active{cursor:grabbing}
+    header{position:fixed;top:0;left:0;right:0;height:50px;z-index:100;background:rgba(0,0,0,0.72);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,0.08)}
+    .nav{max-width:1160px;height:100%;margin:0 auto;padding:0 clamp(24px,5vw,60px);display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:600;color:#fff;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;font-size:0.88rem}
+    .btn{background:var(--blue);color:#fff!important;border:none;border-radius:980px;padding:10px 22px;font-weight:500;cursor:pointer;text-decoration:none;font-size:0.9rem;display:inline-flex;align-items:center;gap:6px}
+    main{position:relative;z-index:10;pointer-events:none} .on{pointer-events:auto}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(28px,5vw,64px)}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:112px 0 34px}
+    .hero-in{max-width:520px;margin:auto 0}
+    h1{font-size:clamp(2.4rem,4.8vw,4.1rem);font-weight:700;letter-spacing:-0.045em;line-height:1.04;background:linear-gradient(180deg,#fff 35%,#a6a6ae 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:10px 0 14px}
+    .sub{color:#b4b4bc;font-size:1.05rem;max-width:42ch;margin-bottom:24px}
+    .preview-banner{position:fixed;bottom:16px;right:16px;z-index:140;background:rgba(0,113,227,0.92);color:#fff;padding:10px 18px;border-radius:980px;font-size:0.8rem;font-weight:500;text-decoration:none}
+  </style>
+</head>
+<body>
+  <canvas id="c3d"></canvas>
+  <a class="preview-banner" href="mailto:mossycrate2026@gmail.com?subject=Watch%20Gauge%203D%20Drop%20Page">Custom 3D Concept for Watch Gauge · Launch for $250 →</a>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">Watch Gauge · 3D Drop</a>
+      <a class="btn" style="padding:6px 16px;font-size:0.78rem;" href="mailto:mossycrate2026@gmail.com?subject=Watch%20Gauge%203D%20Page">Reserve Launch</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap on">
+        <div class="hero-in">
+          <div style="color:#66ffbb;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Microbrand 3D Launch Experience</div>
+          <h1>Let collectors inspect every bevel in 3D.</h1>
+          <p class="sub">Interactive sapphire crystal, brushed steel &amp; gold reflections, and Super-LumiNova dial glow — built to convert watch enthusiasts on mobile and desktop.</p>
+          <a class="btn" href="mailto:mossycrate2026@gmail.com?subject=Watch%20Gauge%203D%20Drop%20Page">Launch This for Your Next Drop →</a>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:0.74rem;color:var(--muted);letter-spacing:0.09em;text-transform:uppercase;">Drag 3D timepiece to inspect dial, bezel &amp; bracelet 360°</div>
+    </section>
+  </main>
+
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    const canvas = document.getElementById('c3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    const scene = new THREE.Scene();
+    const env = new THREE.Scene(); env.background = new THREE.Color(0x030305);
+    const sb = (w,h,c,m,p,r)=>{const x=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(m),side:THREE.DoubleSide}));x.position.set(...p);x.rotation.set(...r);env.add(x);};
+    sb(14,3,0xffffff,4.2,[0,7.5,1.5],[Math.PI/2,0,0]); sb(2.2,10,0xdce8ff,3.6,[-7.5,1.5,2.5],[0,Math.PI/2.2,0]); sb(2,9,0xffe6cc,2.4,[7.5,1,2],[0,-Math.PI/2.2,0]); sb(12,1.6,0x9ec5ff,3,[0,3.5,-7.5],[0,0,0]);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.025).texture; pm.dispose();
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, 0.1, 100); camera.position.set(0, 0.25, 6.8);
+    const key = new THREE.DirectionalLight(0xfffaf2, 1.9); key.position.set(3.5,6.5,5.5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x2997ff, 1.45); rim.position.set(-5,3,-4); scene.add(rim);
+    const stage = new THREE.Group(); scene.add(stage);
+    const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
+    const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+    loader.load('../models/rolex.glb', gltf => {
+      const m = gltf.scene;
+      const fl = m.getObjectByName('floor'); if(fl && fl.parent) fl.parent.remove(fl);
+      m.traverse(n => {
+        if (n.isMesh && n.material) {
+          const mat = n.material;
+          if (n.name === 'glass' || (mat.name && mat.name.toLowerCase().includes('glass'))) {
+            n.material = new THREE.MeshPhysicalMaterial({ color:0xffffff, transparent:true, opacity:0.14, roughness:0.03, metalness:0.1, clearcoat:1, depthWrite:false });
+            return;
+          }
+          if ('envMapIntensity' in mat) mat.envMapIntensity = 1.7;
+          if (n.name === 'fluo' || (mat.name && mat.name.toLowerCase().includes('fluo'))) { mat.emissive = new THREE.Color('#66ffbb'); mat.emissiveIntensity = 1.5; }
+        }
+      });
+      m.rotation.x = Math.PI / 2; m.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(m); const sz = box.getSize(new THREE.Vector3()); const ct = box.getCenter(new THREE.Vector3());
+      const s = 2.65 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s); m.position.set(-ct.x*s,-ct.y*s,-ct.z*s);
+      stage.add(m);
+    });
+    let drag=false,px=0,py=0,uy=0,ux=0;
+    canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;});
+    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.01;ux=Math.max(-0.7,Math.min(0.7,ux+(e.clientY-py)*0.007));px=e.clientX;py=e.clientY;}});
+    window.addEventListener('pointerup',()=>drag=false);
+    const clk = new THREE.Clock();
+    (function loop(){
+      requestAnimationFrame(loop); const t=clk.getElapsedTime();
+      stage.position.x = window.innerWidth < 840 ? 0 : 1.05;
+      stage.position.y = Math.sin(t*1.2)*0.05;
+      stage.rotation.y = -0.35 + t*0.25 + uy; stage.rotation.x = 0.16 + ux;
+      renderer.render(scene,camera);
+    })();
+    window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+  </script>
+</body>
+</html>

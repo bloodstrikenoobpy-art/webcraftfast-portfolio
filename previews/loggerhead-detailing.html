@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loggerhead Detailing Tampa Bay — 3D Interactive Concept</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --black:#000; --ink:#f5f5f7; --muted:#8e8e93; --blue:#0071e3; --border:rgba(255,255,255,0.12); --spring:cubic-bezier(0.16,1,0.3,1); }
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;background:#000;color:var(--ink);line-height:1.47;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    #c3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;cursor:grab} #c3d:active{cursor:grabbing}
+    header{position:fixed;top:0;left:0;right:0;height:50px;z-index:100;background:rgba(0,0,0,0.72);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,0.08)}
+    .nav{max-width:1160px;height:100%;margin:0 auto;padding:0 clamp(24px,5vw,60px);display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:600;color:#fff;text-decoration:none}
+    .btn{background:var(--blue);color:#fff!important;border:none;border-radius:980px;padding:10px 22px;font-weight:500;cursor:pointer;text-decoration:none;font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;transition:transform 0.25s var(--spring)}
+    .btn:hover{transform:scale(1.02)}
+    .btn-g{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;border-radius:980px;padding:10px 22px;text-decoration:none;font-size:0.9rem}
+    main{position:relative;z-index:10;pointer-events:none} .on{pointer-events:auto}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(28px,5vw,64px)}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:112px 0 34px}
+    .hero-in{max-width:540px;margin:auto 0}
+    h1{font-size:clamp(2.4rem,4.8vw,4.1rem);font-weight:700;letter-spacing:-0.045em;line-height:1.04;background:linear-gradient(180deg,#fff 35%,#a6a6ae 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:10px 0 14px}
+    .sub{color:#b4b4bc;font-size:1.05rem;max-width:44ch;margin-bottom:24px}
+    .swatches{display:flex;gap:10px;align-items:center;margin-top:22px}
+    .sw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,0.22);cursor:pointer}
+    .sw.active{border-color:#fff;box-shadow:0 0 0 3px var(--blue)}
+    .sec{padding:96px 0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.92) 16%,#000 100%)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:32px}
+    .card{background:#141416;border:1px solid var(--border);border-radius:24px;padding:30px}
+    .price{font-size:2.4rem;font-weight:700;letter-spacing:-0.04em;margin:10px 0 8px}
+    .preview-banner{position:fixed;bottom:16px;right:16px;z-index:140;background:rgba(0,113,227,0.92);color:#fff;padding:10px 18px;border-radius:980px;font-size:0.8rem;font-weight:500;text-decoration:none}
+  </style>
+</head>
+<body>
+  <canvas id="c3d"></canvas>
+  <a class="preview-banner" href="mailto:mossycrate2026@gmail.com?subject=Loggerhead%20Detailing%203D%20Website">Custom Concept for Loggerhead Detailing · Launch for $250 →</a>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">Loggerhead Detailing · Tampa Bay</a>
+      <a class="btn" style="padding:6px 16px;font-size:0.8rem;" href="tel:8134552107">Call (813) 455-2107</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap on">
+        <div class="hero-in">
+          <div style="color:#2997ff;font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">Tampa · Clearwater · St. Petersburg</div>
+          <h1>Coastal UV protection.<br/>Mirror-grade clarity.</h1>
+          <p class="sub">Mobile paint correction and multi-year ceramic coating built to shield your paint from Florida salt air and harsh sun. Spin our 3D clearcoat model.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn" href="tel:8134552107">Request Mobile Quote</a>
+            <a class="btn-g" href="#packages">Ceramic Packages ↓</a>
+          </div>
+          <div class="swatches">
+            <span style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Inspect Finish:</span>
+            <button class="sw active" style="background:#143b7a" onclick="paint('#143b7a',this)"></button>
+            <button class="sw" style="background:#cc1111" onclick="paint('#cc1111',this)"></button>
+            <button class="sw" style="background:#1c1d20" onclick="paint('#1c1d20',this)"></button>
+            <button class="sw" style="background:#d9d9de" onclick="paint('#c4c7ce',this)"></button>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:0.74rem;color:var(--muted);letter-spacing:0.09em;text-transform:uppercase;">Drag 3D vehicle to inspect reflections 360°</div>
+    </section>
+
+    <section class="sec on" id="packages">
+      <div class="wrap">
+        <div style="color:#2997ff;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Tampa Bay Packages</div>
+        <h2 style="font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-0.04em;margin-top:6px;">Craftsmanship that comes to you.</h2>
+        <div class="grid">
+          <div class="card"><h3>Full Interior &amp; Exterior</h3><div class="price">$235</div><p style="color:var(--muted);font-size:0.92rem;">Hand wash, iron decontamination, deep interior extraction, UV trim dressing, and hydrophobic spray sealant.</p></div>
+          <div class="card" style="border-color:var(--blue)"><h3>1-Step Correction + Ceramic</h3><div class="price">$899</div><p style="color:var(--muted);font-size:0.92rem;">Removes 70–85% of swirl marks and locks in multi-year gloss against salt air, bugs, and Florida UV.</p></div>
+          <div class="card"><h3>2-Stage Show Car Coating</h3><div class="price">$1,499</div><p style="color:var(--muted);font-size:0.92rem;">Maximum defect removal plus flagship 7-year ceramic coating across paint, glass, and wheel faces.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    const canvas = document.getElementById('c3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    const scene = new THREE.Scene();
+    const env = new THREE.Scene(); env.background = new THREE.Color(0x030305);
+    const sb = (w,h,c,m,p,r)=>{const x=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(m),side:THREE.DoubleSide}));x.position.set(...p);x.rotation.set(...r);env.add(x);};
+    sb(14,3,0xffffff,4.2,[0,7.5,1.5],[Math.PI/2,0,0]); sb(2.2,10,0xdce8ff,3.6,[-7.5,1.5,2.5],[0,Math.PI/2.2,0]); sb(2,9,0xffe6cc,2.4,[7.5,1,2],[0,-Math.PI/2.2,0]); sb(12,1.6,0x9ec5ff,3,[0,3.5,-7.5],[0,0,0]);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.025).texture; pm.dispose();
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, 0.1, 100); camera.position.set(0, 0.3, 6.9);
+    const key = new THREE.DirectionalLight(0xfffaf2, 1.9); key.position.set(3.5,6.5,5.5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x2997ff, 1.5); rim.position.set(-5,3,-4); scene.add(rim);
+    const stage = new THREE.Group(); scene.add(stage);
+    const bodyMat = new THREE.MeshPhysicalMaterial({ color:0x143b7a, metalness:0.9, roughness:0.32, clearcoat:1, clearcoatRoughness:0.03 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color:0x11151c, metalness:0.25, roughness:0.05, transmission:0.72, transparent:true, opacity:0.85 });
+    const detMat = new THREE.MeshStandardMaterial({ color:0xd8dce3, metalness:1, roughness:0.22 });
+    const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
+    const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+    loader.load('../models/ferrari.glb', gltf => {
+      const m = gltf.scene;
+      const b = m.getObjectByName('body'); if(b) b.material = bodyMat;
+      const g = m.getObjectByName('glass'); if(g) g.material = glassMat;
+      ['rim_fl','rim_fr','rim_rr','rim_rl','trim'].forEach(n=>{const o=m.getObjectByName(n); if(o) o.material=detMat;});
+      const box = new THREE.Box3().setFromObject(m); const sz = box.getSize(new THREE.Vector3()); const ct = box.getCenter(new THREE.Vector3());
+      const s = 3.25 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s); m.position.set(-ct.x*s,-ct.y*s,-ct.z*s);
+      stage.add(m);
+    });
+    window.paint = (hex, btn) => { bodyMat.color.set(hex); document.querySelectorAll('.sw').forEach(x=>x.classList.remove('active')); btn.classList.add('active'); };
+    let drag=false,px=0,py=0,uy=0,ux=0;
+    canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;});
+    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.01;ux=Math.max(-0.5,Math.min(0.6,ux+(e.clientY-py)*0.007));px=e.clientX;py=e.clientY;}});
+    window.addEventListener('pointerup',()=>drag=false);
+    const clk = new THREE.Clock();
+    (function loop(){
+      requestAnimationFrame(loop); const t=clk.getElapsedTime();
+      const sp=Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight));
+      const tx=window.innerWidth<840?0:(sp<0.55?1.15:0);
+      stage.position.x+=(tx-stage.position.x)*0.06; stage.position.y=Math.sin(t*1.2)*0.04; stage.position.z+=( (sp<0.55?0.15:-1.5) - stage.position.z)*0.06;
+      stage.rotation.y=-0.75+t*0.22+sp*Math.PI*1.2+uy; stage.rotation.x=0.1+ux;
+      renderer.render(scene,camera);
+    })();
+    window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+  </script>
+</body>
+</html>
