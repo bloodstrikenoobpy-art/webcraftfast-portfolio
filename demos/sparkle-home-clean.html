@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SparklePro Home Cleaning — Instant Quote &amp; Same-Week Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f8fafc; --ink: #0f172a; --teal: #0d9488; --teal-dark: #115e59; --muted: #475569; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--teal-dark); }
+    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center; padding: 36px 0 56px; }
+    .pill { display: inline-block; background: #ccfbf1; color: var(--teal-dark); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
+    .hero p { color: var(--muted); margin-bottom: 22px; }
+    .trust { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 600; color: var(--teal-dark); }
+    .calc-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+    .calc-card h2 { font-size: 1.25rem; margin-bottom: 16px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 12px 0 6px; color: #334155; }
+    select, input {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 0.95rem; font-family: inherit;
+    }
+    .estimate {
+      margin: 18px 0; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .estimate strong { font-size: 1.7rem; color: var(--teal-dark); }
+    .btn {
+      width: 100%; border: none; background: var(--teal); color: #fff; font-weight: 700;
+      padding: 13px; border-radius: 10px; font-size: 0.98rem; cursor: pointer;
+    }
+    .btn:hover { background: var(--teal-dark); }
+    .msg { margin-top: 10px; font-size: 0.88rem; color: var(--teal-dark); font-weight: 600; display: none; }
+    .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 56px; }
+    .rev { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+    .stars { color: #f59e0b; margin-bottom: 6px; }
+    .rev p { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
+    footer { text-align: center; padding: 28px 0 40px; color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">SparklePro Cleaning</div>
+      <div style="font-weight: 600; color: var(--teal-dark);">Call/Text: (555) 890-4412</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">★ 4.9 Rated · Insured &amp; Background-Checked</span>
+        <h1>A Spotless Home Without Lifting a Finger.</h1>
+        <p>Reliable recurring, deep, and move-out cleanings with eco-safe supplies and a 100% 24-hour re-clean guarantee.</p>
+        <div class="trust">
+          <span>✓ Flat-Rate Pricing</span>
+          <span>✓ No Hidden Fees</span>
+          <span>✓ Same-Week Slots</span>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <h2>Get Your Instant Estimate</h2>
+        <label for="beds">Bedrooms</label>
+        <select id="beds" onchange="calc()">
+          <option value="1">1 Bedroom</option>
+          <option value="2" selected>2 Bedrooms</option>
+          <option value="3">3 Bedrooms</option>
+          <option value="4">4+ Bedrooms</option>
+        </select>
+
+        <label for="type">Cleaning Type</label>
+        <select id="type" onchange="calc()">
+          <option value="standard">Standard Clean</option>
+          <option value="deep">Deep Clean (+$55)</option>
+          <option value="move">Move-In / Move-Out (+$90)</option>
+        </select>
+
+        <label for="phone">Your Phone or Email</label>
+        <input id="phone" type="text" placeholder="(555) 123-4567 or you@email.com" />
+
+        <div class="estimate">
+          <span>Estimated Total</span>
+          <strong id="total">$135</strong>
+        </div>
+
+        <button class="btn" onclick="book()">Request This Slot →</button>
+        <div class="msg" id="confirmMsg">✓ Request received! We'll text you within 15 minutes to confirm your time.</div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="rev"><div class="stars">★★★★★</div><p>"Best deep clean we've ever had. The kitchen looked brand new when we got home."</p><strong>— Sarah M.</strong></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"On time, super friendly, and transparent pricing. We switched to bi-weekly right away."</p><strong>— David K.</strong></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Used them for our move-out clean and got 100% of our security deposit back."</p><strong>— Elena R.</strong></div>
+    </section>
+
+    <footer>© 2026 SparklePro Home Cleaning — Demo Site Built by WebCraftFast</footer>
+  </div>
+
+  <script>
+    function calc() {
+      const beds = parseInt(document.getElementById('beds').value, 10);
+      const type = document.getElementById('type').value;
+      let price = 85 + beds * 25;
+      if (type === 'deep') price += 55;
+      if (type === 'move') price += 90;
+      document.getElementById('total').textContent = '$' + price;
+    }
+    function book() {
+      document.getElementById('confirmMsg').style.display = 'block';
+    }
+    calc();
+  </script>
+</body>
+</html>
