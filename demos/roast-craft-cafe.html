@@ -6,79 +6,160 @@
   <title>Kilo 3D — Precision Espresso Experience</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --black: #000; --card: rgba(20,20,22,0.78); --ink: #f5f5f7; --muted: #8e8e93; --blue: #0071e3; --amber: #d49b6a; }
+    :root {
+      --black: #000; --card: rgba(20,20,22,0.78); --ink: #f5f5f7; --muted: #8e8e93;
+      --blue: #0071e3; --amber: #d49b6a; --border: rgba(255,255,255,0.12);
+      --spring: cubic-bezier(0.16, 1, 0.3, 1);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-      background: radial-gradient(circle at 50% 35%, #1c1815 0%, #000 72%);
-      color: var(--ink); line-height: 1.47; overflow-x: hidden;
+      background: #000; color: var(--ink); line-height: 1.47; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+    .scroll-line { position: fixed; top: 48px; left: 0; height: 2px; width: 0%; background: var(--amber); z-index: 120; }
     #c3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; cursor: grab; }
     #c3d:active { cursor: grabbing; }
+
     header {
       position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 100;
-      background: rgba(0,0,0,0.68); backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(0,0,0,0.72); backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .nav { max-width: 1040px; height: 100%; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 600; color: #fff; text-decoration: none; }
-    .btn { background: var(--blue); color: #fff; border: none; border-radius: 980px; padding: 9px 18px; font-weight: 500; cursor: pointer; text-decoration: none; font-size: 0.86rem; }
+    .nav { max-width: 1140px; height: 100%; margin: 0 auto; padding: 0 clamp(24px,5vw,56px); display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 600; color: #fff; text-decoration: none; letter-spacing: -0.02em; }
+    .nav-r { display: flex; gap: 22px; align-items: center; }
+    .nav-r a { font-size: 0.78rem; color: #d2d2d7; text-decoration: none; }
+    .btn {
+      background: var(--blue); color: #fff !important; border: none; border-radius: 980px;
+      padding: 10px 20px; font-weight: 500; cursor: pointer; text-decoration: none; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.25s var(--spring), background 0.2s;
+    }
+    .btn:hover { background: #0077ed; transform: scale(1.02); }
+    .btn.bump { transform: scale(1.14); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; border-radius: 980px; padding: 10px 20px; text-decoration: none; font-size: 0.88rem;
+    }
 
     main { position: relative; z-index: 10; pointer-events: none; }
     .on { pointer-events: auto; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(28px, 5vw, 64px); }
 
-    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 104px 0 40px; text-align: center; }
+    /* Animated Hero */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 112px 0 34px; }
+    .hero-inner { max-width: 520px; margin: auto 0; }
+    .fade-up { opacity: 0; transform: translateY(24px); animation: fup 0.9s var(--spring) forwards; }
+    .d1 { animation-delay: 0.08s; } .d2 { animation-delay: 0.2s; } .d3 { animation-delay: 0.34s; }
+    @keyframes fup { to { opacity: 1; transform: translateY(0); } }
+
     .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.03;
-      background: linear-gradient(180deg, #fff 35%, #9a9aa0 100%);
+      font-size: clamp(2.5rem, 5.2vw, 4.3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.04;
+      background: linear-gradient(180deg, #fff 35%, #a2a2aa 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       margin: 10px 0 14px;
     }
-    .hero p { color: var(--muted); max-width: 38ch; margin: 0 auto 24px; font-size: 1.12rem; }
+    .hero p { color: #b4b4bc; max-width: 42ch; margin-bottom: 24px; font-size: 1.05rem; }
 
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.85s var(--spring), transform 0.85s var(--spring); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Chapter 2: Interactive Roast Card */
     .panel-sec { min-height: 92vh; display: flex; align-items: center; padding: 64px 0; }
     .glass {
-      max-width: 440px; background: var(--card); backdrop-filter: blur(22px);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 26px; padding: 34px;
+      max-width: 450px; background: var(--card); backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid var(--border); border-radius: 28px; padding: 36px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.6);
     }
     .dots { display: flex; gap: 10px; margin: 18px 0 22px; flex-wrap: wrap; }
     .dot {
-      padding: 8px 14px; border-radius: 980px; border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 16px; border-radius: 980px; border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; font-family: inherit; font-size: 0.84rem;
+      transition: all 0.25s var(--spring);
     }
     .dot.active { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
     .bar { margin: 14px 0; }
     .bar-h { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
     .tr { height: 5px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
-    .fl { height: 100%; background: var(--amber); border-radius: 99px; transition: width 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .fl { height: 100%; background: var(--amber); border-radius: 99px; transition: width 0.7s var(--spring); }
+
+    /* Chapter 3: Bento & Order Menu */
+    .bento-sec {
+      padding: 100px 0 110px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.92) 15%, #000 100%);
+    }
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-bottom: 64px; }
+    .b-card {
+      background: #141416; border: 1px solid var(--border); border-radius: 26px; padding: 32px;
+      transition: transform 0.45s var(--spring), border-color 0.25s;
+    }
+    .b-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.26); }
+    .s4 { grid-column: span 4; } .s8 { grid-column: span 8; }
+    .stat { font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -0.05em; color: var(--amber); line-height: 1; margin-bottom: 8px; }
+
+    .m-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 28px; }
+    .m-item {
+      background: #141416; border: 1px solid var(--border); border-radius: 22px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: transform 0.35s var(--spring), border-color 0.25s;
+    }
+    .m-item:hover { transform: translateY(-4px); border-color: var(--amber); }
+
+    /* Slide-out Pickup Bag Drawer */
+    .dim { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .dim.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+      background: #141416; z-index: 160; padding: 28px; border-left: 1px solid var(--border);
+      transform: translateX(100%); transition: transform 0.45s var(--spring);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .drawer.open { transform: translateX(0); }
+    .c-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .q-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; cursor: pointer; }
+
+    @media (max-width: 820px) { .s4, .s8 { grid-column: span 12; } .nav-r a:not(.btn) { display: none; } }
   </style>
 </head>
 <body>
+  <div class="scroll-line" id="sLine"></div>
   <canvas id="c3d"></canvas>
 
   <header>
     <div class="nav">
       <a class="brand" href="#">Kilo 3D</a>
-      <a class="btn" href="../index.html">← Back to Portfolio</a>
+      <div class="nav-r">
+        <a href="#roasts">Roasts</a>
+        <a href="#menu">Order Ahead</a>
+        <a href="../index.html">Portfolio</a>
+        <button class="btn" id="bagBtn" style="padding:5px 14px; font-size:0.76rem;" onclick="openBag(true)">Bag (<span id="bCount">0</span>)</button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="wrap on">
-        <div style="color:var(--amber); font-weight:600; font-size:0.88rem; letter-spacing:0.05em; text-transform:uppercase;">Real-Time 3D Product Launch</div>
-        <h1>Precision espresso.<br/>Inspect every angle.</h1>
-        <p>Drag to orbit the studio 3D espresso machine. Scroll down to explore our single-origin roasts.</p>
+        <div class="hero-inner">
+          <div class="fade-up d1" style="color:var(--amber); font-weight:600; font-size:0.84rem; letter-spacing:0.06em; text-transform:uppercase;">Single-Origin Series · 3D Experience</div>
+          <h1 class="fade-up d2">Precision espresso.<br/>Inspect every angle.</h1>
+          <p class="fade-up d3">Drag to orbit the 3D espresso machine, switch single-origin harvests below, and pre-order for 8-minute counter pickup.</p>
+          <div class="fade-up d3" style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn" href="#menu">Order Ahead</a>
+            <a class="btn-ghost" href="#roasts">Explore Roasts ↓</a>
+          </div>
+        </div>
       </div>
-      <div style="font-size:0.75rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase;">Drag to rotate 360° · Scroll to explore</div>
+      <div style="text-align:center; font-size:0.74rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase;">Drag to rotate 360° · Scroll to choreograph</div>
     </section>
 
-    <section class="panel-sec">
+    <section class="panel-sec" id="roasts">
       <div class="wrap">
-        <div class="glass on">
-          <div style="color:var(--amber); font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;" id="rSub">Gedeb, Ethiopia · 2,100m</div>
+        <div class="glass on reveal">
+          <div style="color:var(--amber); font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;" id="rSub">Gedeb, Ethiopia · 2,100m</div>
           <h2 style="font-size:2.1rem; letter-spacing:-0.03em; margin:8px 0 8px;" id="rName">Ethiopia Worka</h2>
           <p style="color:#b4b4bc; font-size:0.94rem;" id="rDesc">Jasmine blossom, white peach, and clean bergamot tea. Dialed at 9 bars for effortless clarity.</p>
 
@@ -93,13 +174,65 @@
           <div class="bar"><div class="bar-h"><span>Aromatics</span><span id="v3">95%</span></div><div class="tr"><div class="fl" id="b3" style="width:95%"></div></div></div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:24px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.1);">
-            <strong style="font-size:1.4rem;">$22 / 250g</strong>
-            <button class="btn" onclick="this.textContent='Added to Bag ✓'">Add to Bag</button>
+            <strong style="font-size:1.35rem;">$22 / 250g</strong>
+            <button class="btn" onclick="add('Single-Origin 250g Bag', 22)">+ Add Beans</button>
           </div>
         </div>
       </div>
     </section>
+
+    <section class="bento-sec on" id="menu">
+      <div class="wrap">
+        <div class="bento">
+          <div class="b-card s4 reveal">
+            <div class="stat">9.0</div>
+            <h3 style="margin-bottom:6px;">Bar PID Stability</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">±0.1°C thermal control across every extraction for syrupy sweetness without bitterness.</p>
+          </div>
+          <div class="b-card s4 reveal">
+            <div class="stat">12 kg</div>
+            <h3 style="margin-bottom:6px;">Small-Batch Roasts</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">Roasted every Tuesday morning and rested 72 hours before hitting the espresso bar.</p>
+          </div>
+          <div class="b-card s4 reveal">
+            <div class="stat">8 min</div>
+            <h3 style="margin-bottom:6px;">Counter Pickup</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">Skip the morning line — order below and grab your cup fresh off the bar.</p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div style="color:var(--amber); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">Daily Bar &amp; Bakery</div>
+          <h2 style="font-size:clamp(2rem,4.5vw,3.2rem); letter-spacing:-0.04em; margin-top:6px;">Order for pickup.</h2>
+        </div>
+
+        <div class="m-grid reveal">
+          <div class="m-item"><div><h3>Cortado</h3><p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Double ristretto, equal steamed whole or oat milk.</p></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong>$4.50</strong><button class="btn" style="padding:7px 16px;font-size:0.82rem;" onclick="add('Cortado',4.5)">+ Add</button></div></div>
+          <div class="m-item"><div><h3>Cardamom Honey Latte</h3><p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Wildflower honey, crushed green cardamom, house espresso.</p></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong>$5.75</strong><button class="btn" style="padding:7px 16px;font-size:0.82rem;" onclick="add('Cardamom Honey Latte',5.75)">+ Add</button></div></div>
+          <div class="m-item"><div><h3>V60 Hand Pour</h3><p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Brewed to order with Ethiopia Worka Sakaro.</p></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong>$5.50</strong><button class="btn" style="padding:7px 16px;font-size:0.82rem;" onclick="add('V60 Hand Pour',5.5)">+ Add</button></div></div>
+          <div class="m-item"><div><h3>Cultured Croissant</h3><p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">48-hour cold ferment, pulled warm at 7:00 am.</p></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong>$4.75</strong><button class="btn" style="padding:7px 16px;font-size:0.82rem;" onclick="add('Cultured Croissant',4.75)">+ Add</button></div></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div class="dim" id="dim" onclick="openBag(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="font-size:1.35rem;">Pickup Bag</h3>
+        <button class="q-btn" onclick="openBag(false)">✕</button>
+      </div>
+      <div id="bagItems"><p style="color:var(--muted);">Your bag is empty.</p></div>
+    </div>
+    <div>
+      <div style="display:flex; justify-content:space-between; padding:16px 0; border-top:1px solid rgba(255,255,255,0.1); font-weight:600;">
+        <span>Total</span><span id="bagSum">$0.00</span>
+      </div>
+      <button class="btn" style="width:100%; justify-content:center;" onclick="document.getElementById('okMsg').style.display='block'">Place Pickup Order</button>
+      <p id="okMsg" style="display:none; color:#30d158; font-size:0.84rem; text-align:center; margin-top:10px;">✓ Order sent to bar — ready in ~8 minutes.</p>
+    </div>
+  </aside>
 
   <script type="importmap">
     {
@@ -121,23 +254,21 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMappingExposure = 1.05;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
 
-    // Dark Espresso Studio Softbox Environment
     const envScene = new THREE.Scene();
     envScene.background = new THREE.Color(0x050403);
     const box = (w, h, col, mult, p, r) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(mult), side: THREE.DoubleSide }));
       m.position.set(...p); m.rotation.set(...r); envScene.add(m);
     };
-    box(14, 3.0, 0xfff6eb, 4.0, [0, 7.5, 1.5], [Math.PI / 2, 0, 0]);
-    box(2.2, 10, 0xffdfc2, 3.4, [-7.5, 1.5, 2.5], [0, Math.PI / 2.2, 0]);
+    box(14, 3.0, 0xfff6eb, 4.2, [0, 7.5, 1.5], [Math.PI / 2, 0, 0]);
+    box(2.2, 10, 0xffdfc2, 3.5, [-7.5, 1.5, 2.5], [0, Math.PI / 2.2, 0]);
     box(2.0, 9, 0xd6e4ff, 2.2, [7.5, 1.0, 2.0], [0, -Math.PI / 2.2, 0]);
-    box(12, 1.5, 0xffb878, 2.8, [0, 3.5, -7.5], [0, 0, 0]);
-    box(18, 18, 0x1a1512, 0.8, [0, -6.5, 0], [-Math.PI / 2, 0, 0]);
+    box(12, 1.5, 0xffb878, 3.0, [0, 3.5, -7.5], [0, 0, 0]);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(envScene, 0.025).texture;
     pmrem.dispose();
@@ -145,21 +276,12 @@
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0.25, 6.8);
 
-    const key = new THREE.DirectionalLight(0xfff6eb, 1.85); key.position.set(3.5, 6.5, 5.5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xd49b6a, 1.5); rim.position.set(-5, 3, -4); scene.add(rim);
+    const key = new THREE.DirectionalLight(0xfff6eb, 1.9); key.position.set(3.5, 6.5, 5.5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xd49b6a, 1.6); rim.position.set(-5, 3, -4); scene.add(rim);
     const fill = new THREE.DirectionalLight(0xdce6f5, 0.45); fill.position.set(0, -4, 3); scene.add(fill);
 
     const stage = new THREE.Group();
     scene.add(stage);
-
-    const sc = document.createElement('canvas'); sc.width = 256; sc.height = 256;
-    const sctx = sc.getContext('2d');
-    const sg = sctx.createRadialGradient(128, 128, 12, 128, 128, 120);
-    sg.addColorStop(0, 'rgba(0,0,0,0.72)'); sg.addColorStop(0.5, 'rgba(0,0,0,0.28)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-    sctx.fillStyle = sg; sctx.fillRect(0, 0, 256, 256);
-    const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-    shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.y = -1.42;
-    scene.add(shadowPlane);
 
     const draco = new DRACOLoader();
     draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
@@ -174,14 +296,14 @@
     loader.load('../models/coffeemat.glb', gltf => {
       const m = gltf.scene;
       m.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(m);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
+      const b = new THREE.Box3().setFromObject(m);
+      const size = b.getSize(new THREE.Vector3());
+      const center = b.getCenter(new THREE.Vector3());
       const s = 2.65 / (Math.max(size.x, size.y, size.z) || 1);
       m.scale.multiplyScalar(s);
       m.position.set(-center.x * s, -center.y * s, -center.z * s);
       stage.add(m);
-    }, undefined, err => console.error('Espresso GLB load error:', err));
+    });
 
     let drag = false, px = 0, py = 0, uy = 0, ux = 0;
     canvas.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; });
@@ -214,13 +336,17 @@
     function loop() {
       requestAnimationFrame(loop);
       const t = clock.getElapsedTime();
-      const sp = Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
-      const tx = window.innerWidth < 820 ? 0 : sp * 1.4;
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const sp = Math.min(1, window.scrollY / maxS);
+      document.getElementById('sLine').style.width = (sp * 100) + '%';
+
+      const tx = window.innerWidth < 820 ? 0 : (sp < 0.65 ? 1.1 : 0);
+      const tz = sp < 0.65 ? 0.1 : -1.5;
       stage.position.x += (tx - stage.position.x) * 0.06;
-      shadowPlane.position.x = stage.position.x;
-      stage.position.y = -0.15 + Math.sin(t * 1.3) * 0.06;
-      stage.rotation.y = t * 0.25 + sp * Math.PI * 1.5 + uy;
-      stage.rotation.x = 0.12 + ux;
+      stage.position.z += (tz - stage.position.z) * 0.06;
+      stage.position.y = Math.sin(t * 1.3) * 0.06;
+      stage.rotation.y = t * 0.28 + sp * Math.PI * 1.8 + uy;
+      stage.rotation.x = 0.14 + ux;
       renderer.render(scene, camera);
     }
     loop();
@@ -230,6 +356,33 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
+  </script>
+
+  <script>
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const bag = {};
+    window.add = (n, p) => {
+      bag[n] = bag[n] ? { p, q: bag[n].q + 1 } : { p, q: 1 };
+      renderBag();
+      const b = document.getElementById('bagBtn');
+      b.classList.add('bump'); setTimeout(() => b.classList.remove('bump'), 260);
+    };
+    window.mod = (n, d) => { bag[n].q += d; if (bag[n].q <= 0) delete bag[n]; renderBag(); };
+    function renderBag() {
+      const ks = Object.keys(bag); let c = 0, s = 0;
+      document.getElementById('bagItems').innerHTML = ks.length ? ks.map(k => {
+        c += bag[k].q; s += bag[k].q * bag[k].p;
+        return `<div class="c-row"><div><strong>${k}</strong><div style="color:var(--muted);font-size:0.82rem;">$${bag[k].p.toFixed(2)}</div></div><div style="display:flex;gap:8px;align-items:center;"><button class="q-btn" onclick="mod('${k}',-1)">−</button><span>${bag[k].q}</span><button class="q-btn" onclick="mod('${k}',1)">+</button></div></div>`;
+      }).join('') : '<p style="color:var(--muted);">Your bag is empty.</p>';
+      document.getElementById('bCount').textContent = c;
+      document.getElementById('bagSum').textContent = '$' + s.toFixed(2);
+    }
+    window.openBag = o => {
+      document.getElementById('drawer').classList.toggle('open', o);
+      document.getElementById('dim').classList.toggle('open', o);
+    };
   </script>
 </body>
 </html>
