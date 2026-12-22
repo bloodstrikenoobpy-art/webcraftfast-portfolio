@@ -193,22 +193,82 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
 
     const scene = new THREE.Scene();
-    const env = new THREE.Scene(); env.background = new THREE.Color(0x030305);
+    scene.background = new THREE.Color(0x050609);
+    scene.fog = new THREE.FogExp2(0x050609, 0.068);
+
+    const env = new THREE.Scene(); env.background = new THREE.Color(0x040508);
     const sb = (w,h,c,m,p,r)=>{const x=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(m),side:THREE.DoubleSide}));x.position.set(...p);x.rotation.set(...r);env.add(x);};
     sb(14,3.2,0xffffff,4.4,[0,7.5,1.5],[Math.PI/2,0,0]);
     sb(2.2,10,0xdce8ff,3.6,[-7.5,1.5,2.5],[0,Math.PI/2.2,0]);
     sb(2.0,9,0xffe6cc,2.6,[7.5,1,2],[0,-Math.PI/2.2,0]);
-    sb(12,1.6,0xff5a4f,2.4,[0,3.5,-7.5],[0,0,0]);
+    sb(12,1.6,0xff5a4f,2.6,[0,3.5,-7.5],[0,0,0]);
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.025).texture; pm.dispose();
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.3, 6.9);
+    camera.position.set(0, 0.72, 7.2);
+    camera.lookAt(0, -0.15, 0);
 
-    const key = new THREE.DirectionalLight(0xfffaf2, 1.95); key.position.set(3.5,6.5,5.5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xff453a, 1.35); rim.position.set(-5,3,-4); scene.add(rim);
+    const key = new THREE.DirectionalLight(0xfffaf2, 2.1); key.position.set(3.5,6.5,5.5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xff453a, 1.5); rim.position.set(-5,3,-4); scene.add(rim);
+    const topSpot = new THREE.SpotLight(0xffffff, 28, 18, Math.PI / 4, 0.7, 1.4);
+    topSpot.position.set(1.2, 5.5, 1.5);
+    scene.add(topSpot);
 
+    // Real Architectural Showroom Floor + Glowing Turntable Stage
     const stage = new THREE.Group(); scene.add(stage);
-    const bodyMat = new THREE.MeshPhysicalMaterial({ color:0xcc1111, metalness:0.92, roughness:0.3, clearcoat:1, clearcoatRoughness:0.03 });
+
+    const floorGeo = new THREE.CircleGeometry(18, 64);
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x0b0c10, metalness: 0.75, roughness: 0.24 });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.78;
+    scene.add(floor);
+
+    // Subtle architectural grid lines on showroom floor
+    const grid = new THREE.GridHelper(28, 36, 0x262936, 0x13151d);
+    grid.position.y = -0.775;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.42;
+    scene.add(grid);
+
+    // Glowing showroom turntable ring right under the car
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.55 });
+    const turntableRing = new THREE.Mesh(new THREE.RingGeometry(2.02, 2.07, 96), ringMat);
+    turntableRing.rotation.x = -Math.PI / 2;
+    turntableRing.position.y = -0.768;
+    stage.add(turntableRing);
+
+    const outerRing = new THREE.Mesh(
+      new THREE.RingGeometry(2.38, 2.4, 96),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.14 })
+    );
+    outerRing.rotation.x = -Math.PI / 2;
+    outerRing.position.y = -0.769;
+    stage.add(outerRing);
+
+    // Grounded under-car tire shadow
+    const shC = document.createElement('canvas'); shC.width = 256; shC.height = 256;
+    const shX = shC.getContext('2d');
+    const shG = shX.createRadialGradient(128,128,18,128,128,118);
+    shG.addColorStop(0,'rgba(0,0,0,0.88)'); shG.addColorStop(0.6,'rgba(0,0,0,0.38)'); shG.addColorStop(1,'rgba(0,0,0,0)');
+    shX.fillStyle = shG; shX.fillRect(0,0,256,256);
+    const carShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.6, 2.3),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false })
+    );
+    carShadow.rotation.x = -Math.PI / 2;
+    carShadow.position.y = -0.765;
+    stage.add(carShadow);
+
+    // Distant glowing architectural studio lightbar on back wall
+    const backBar = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.5, 0.06),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 })
+    );
+    backBar.position.set(1.2, 1.85, -6.5);
+    scene.add(backBar);
+
+    const bodyMat = new THREE.MeshPhysicalMaterial({ color:0xcc1111, metalness:0.92, roughness:0.28, clearcoat:1, clearcoatRoughness:0.03 });
     const glassMat = new THREE.MeshPhysicalMaterial({ color:0x11151c, metalness:0.25, roughness:0.05, transmission:0.72, transparent:true, opacity:0.85 });
     const detMat = new THREE.MeshStandardMaterial({ color:0xd8dce3, metalness:1, roughness:0.22 });
 
@@ -221,7 +281,9 @@
       const g = m.getObjectByName('glass'); if(g) g.material = glassMat;
       ['rim_fl','rim_fr','rim_rr','rim_rl','trim'].forEach(n=>{const o=m.getObjectByName(n); if(o) o.material=detMat;});
       const box = new THREE.Box3().setFromObject(m); const sz = box.getSize(new THREE.Vector3()); const ct = box.getCenter(new THREE.Vector3());
-      const s = 3.3 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s); m.position.set(-ct.x*s,-ct.y*s,-ct.z*s);
+      const s = 3.45 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s);
+      // Sit tires flush on the showroom floor (y = -0.76)
+      m.position.set(-ct.x*s, -box.min.y*s - 0.76, -ct.z*s);
       stage.add(m);
       if (lp) { lp.style.opacity = '0'; setTimeout(() => lp.remove(), 400); }
     }, xhr => {
@@ -230,6 +292,9 @@
 
     window.paint = (hex, name, btn) => {
       bodyMat.color.set(hex);
+      const accentMap = { '#cc1111': 0xff3b30, '#1c1d20': 0xffffff, '#143b7a': 0x2997ff, '#c4c7ce': 0xdce8ff };
+      ringMat.color.setHex(accentMap[hex] || 0xff3b30);
+      rim.color.setHex(accentMap[hex] || 0xff3b30);
       document.getElementById('specName').textContent = name;
       document.querySelectorAll('.sw').forEach(x=>x.classList.remove('active'));
       btn.classList.add('active');
@@ -237,7 +302,7 @@
 
     let drag=false,px=0,py=0,uy=0,ux=0;
     canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;});
-    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.01;ux=Math.max(-0.5,Math.min(0.6,ux+(e.clientY-py)*0.007));px=e.clientX;py=e.clientY;}});
+    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.01;ux=Math.max(-0.22,Math.min(0.28,ux+(e.clientY-py)*0.005));px=e.clientX;py=e.clientY;}});
     window.addEventListener('pointerup',()=>drag=false);
 
     const clk = new THREE.Clock();
@@ -245,12 +310,12 @@
       requestAnimationFrame(loop); const t=clk.getElapsedTime();
       const sp=Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight));
       document.getElementById('sLine').style.width=(sp*100)+'%';
-      const tx=window.innerWidth<840?0:(sp<0.65?1.1:0);
+      const tx=window.innerWidth<840?0:(sp<0.65?1.15:0);
       stage.position.x+=(tx-stage.position.x)*0.06;
-      stage.position.y=Math.sin(t*1.2)*0.04;
-      stage.position.z+=((sp<0.65?0.15:-1.5)-stage.position.z)*0.06;
-      stage.rotation.y=-0.75+t*0.24+sp*Math.PI*1.4+uy;
-      stage.rotation.x=0.1+ux;
+      stage.position.z+=((sp<0.65?0.15:-1.2)-stage.position.z)*0.06;
+      stage.rotation.y=-0.72+t*0.2+sp*Math.PI*1.3+uy;
+      camera.position.y = 0.72 + ux * 1.4;
+      camera.lookAt(stage.position.x * 0.25, -0.2, 0);
       renderer.render(scene,camera);
     })();
     window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
