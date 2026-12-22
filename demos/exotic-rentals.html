@@ -3,35 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apex Exotic Fleet — 3D Luxury Car Rental Experience</title>
+  <title>Apex Exotic Fleet — Luxury Supercar Rentals &amp; 3D Configurator</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preload" href="../models/ferrari.glb" as="fetch" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black:#000; --card:rgba(18,18,20,0.82); --ink:#f5f5f7; --muted:#8e8e93;
-      --blue:#0071e3; --red:#d91e18; --border:rgba(255,255,255,0.12);
+      --bg:#09090b; --card:#131316; --ink:#f5f5f7; --muted:#a1a1aa;
+      --blue:#0071e3; --red:#dc2626; --border:rgba(255,255,255,0.1);
       --spring:cubic-bezier(0.16,1,0.3,1);
     }
     *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
     body{
       font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;
-      background:#000; color:var(--ink); line-height:1.47; overflow-x:hidden;
+      background:var(--bg); color:var(--ink); line-height:1.5; overflow-x:hidden;
       -webkit-font-smoothing:antialiased;
     }
-    .scroll-line{position:fixed;top:50px;left:0;height:2px;width:0%;background:#ff3b30;z-index:120}
-    #c3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;cursor:grab} #c3d:active{cursor:grabbing}
 
     header{
-      position:fixed;top:0;left:0;right:0;height:50px;z-index:100;
-      background:rgba(0,0,0,0.72);backdrop-filter:saturate(180%) blur(20px);
-      border-bottom:1px solid rgba(255,255,255,0.08);
+      position:fixed;top:0;left:0;right:0;height:56px;z-index:100;
+      background:rgba(9,9,11,0.78);backdrop-filter:saturate(180%) blur(20px);
+      border-bottom:1px solid var(--border);
     }
-    .nav{max-width:1180px;height:100%;margin:0 auto;padding:0 clamp(24px,5vw,64px);display:flex;justify-content:space-between;align-items:center}
-    .brand{font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:0.86rem;color:#fff;text-decoration:none}
-    .brand span{color:#ff3b30}
-    .nav-r{display:flex;gap:22px;align-items:center}
-    .nav-r a{font-size:0.78rem;color:#d2d2d7;text-decoration:none}
+    .nav{max-width:1180px;height:100%;margin:0 auto;padding:0 clamp(24px,5vw,60px);display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:700;letter-spacing:0.1em;text-transform:uppercase;font-size:0.88rem;color:#fff;text-decoration:none}
+    .brand span{color:var(--red)}
+    .nav-r{display:flex;gap:26px;align-items:center}
+    .nav-r a{font-size:0.84rem;color:#d4d4d8;text-decoration:none}
     .btn{
       background:var(--blue);color:#fff!important;border:none;border-radius:980px;
       padding:11px 22px;font-weight:500;cursor:pointer;text-decoration:none;font-size:0.9rem;
@@ -39,149 +37,231 @@
     }
     .btn:hover{background:#0077ed;transform:scale(1.02)}
     .btn-g{
-      background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
-      color:#fff;border-radius:980px;padding:11px 22px;text-decoration:none;font-size:0.9rem;
+      background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.22);
+      color:#fff;border-radius:980px;padding:11px 22px;text-decoration:none;font-size:0.9rem;cursor:pointer;font-family:inherit;
     }
 
-    main{position:relative;z-index:10;pointer-events:none} .on{pointer-events:auto}
-    .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(28px,5vw,68px)}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(24px,5vw,60px)}
 
-    /* Split Hero */
-    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:110px 0 32px;background:linear-gradient(90deg,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.35) 48%,rgba(0,0,0,0) 78%)}
-    .hero-in{max-width:520px;margin:auto 0}
-    .kicker{color:#ff453a;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
-    h1{
-      font-size:clamp(2.5rem,5vw,4.3rem);font-weight:700;letter-spacing:-0.045em;line-height:1.03;
-      background:linear-gradient(180deg,#fff 35%,#a6a6ae 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;
+    /* Real-Life Photographic Dealership Hero */
+    .hero{
+      min-height:94vh; position:relative; display:flex; align-items:flex-end; padding:120px 0 72px;
+      background:
+        linear-gradient(180deg, rgba(9,9,11,0.45) 0%, rgba(9,9,11,0.25) 40%, rgba(9,9,11,0.92) 92%, #09090b 100%),
+        linear-gradient(90deg, rgba(9,9,11,0.82) 0%, rgba(9,9,11,0.28) 60%, rgba(9,9,11,0.1) 100%),
+        url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
     }
-    .sub{color:#b4b4bc;font-size:1.05rem;max-width:44ch;margin-bottom:24px}
-    .swatches{display:flex;gap:10px;align-items:center;margin-top:24px;flex-wrap:wrap}
-    .sw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,0.22);cursor:pointer;transition:transform 0.2s}
-    .sw:hover{transform:scale(1.1)}
-    .sw.active{border-color:#fff;box-shadow:0 0 0 3px var(--blue)}
+    .hero-in{max-width:600px}
+    .trust-pill{
+      display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:980px;
+      background:rgba(255,255,255,0.1);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.18);
+      font-size:0.78rem;font-weight:500;color:#fff;margin-bottom:18px;
+    }
+    h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:700;letter-spacing:-0.04em;line-height:1.03;margin-bottom:16px}
+    .hero p{color:#d4d4d8;font-size:1.1rem;max-width:46ch;margin-bottom:28px}
+    .hero-stats{display:flex;gap:36px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.16);flex-wrap:wrap}
+    .hero-stats strong{display:block;font-size:1.45rem;letter-spacing:-0.02em}
+    .hero-stats span{font-size:0.8rem;color:#a1a1aa}
 
-    /* Chapter 2: Live Rental Calculator */
-    .calc-sec{min-height:92vh;display:flex;align-items:center;padding:72px 0}
-    .glass{
-      max-width:460px;background:var(--card);backdrop-filter:saturate(180%) blur(24px);
-      border:1px solid var(--border);border-radius:28px;padding:36px;
-      box-shadow:0 30px 90px rgba(0,0,0,0.65);
+    /* Section 2: Framed Real-Life 3D Studio Configurator */
+    .sec{padding:92px 0}
+    .kicker{color:#ef4444;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px}
+    h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-0.035em;line-height:1.08;margin-bottom:12px}
+
+    .config-wrap{
+      display:grid; grid-template-columns:1.25fr 0.75fr; gap:24px; margin-top:32px; align-items:stretch;
+    }
+    .stage-box{
+      position:relative; min-height:520px; border-radius:24px; overflow:hidden;
+      border:1px solid var(--border); background:#111216;
+    }
+    #c3d{width:100%;height:100%;display:block;cursor:grab} #c3d:active{cursor:grabbing}
+    .stage-hud{
+      position:absolute;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;
+      gap:12px;flex-wrap:wrap;pointer-events:none;
+    }
+    .hud-pill{
+      pointer-events:auto;background:rgba(12,12,15,0.78);backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,0.14);border-radius:980px;padding:7px 14px;
+      font-size:0.76rem;color:#e4e4e7;display:flex;align-items:center;gap:10px;
+    }
+    .sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,0.28);cursor:pointer;transition:transform 0.2s}
+    .sw.active{border-color:#fff;box-shadow:0 0 0 2px var(--blue)}
+
+    .calc-card{
+      background:var(--card);border:1px solid var(--border);border-radius:24px;padding:28px;
+      display:flex;flex-direction:column;justify-content:space-between;
     }
     .tier{
-      width:100%;text-align:left;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.12);
-      border-radius:16px;padding:15px 18px;margin-bottom:10px;color:#fff;cursor:pointer;
+      width:100%;text-align:left;background:rgba(255,255,255,0.03);border:1.5px solid var(--border);
+      border-radius:14px;padding:14px 16px;margin-bottom:10px;color:#fff;cursor:pointer;
       display:flex;justify-content:space-between;align-items:center;font-family:inherit;transition:all 0.2s;
     }
-    .tier.on{border-color:var(--blue);background:rgba(0,113,227,0.14)}
-    .tier span{display:block;font-size:0.8rem;color:var(--muted)}
-    .total-row{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1)}
-    .total-num{font-size:2.4rem;font-weight:700;letter-spacing:-0.04em}
+    .tier.on{border-color:var(--blue);background:rgba(0,113,227,0.12)}
+    .tier span{display:block;font-size:0.78rem;color:var(--muted)}
+    .total-row{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 16px;padding-top:16px;border-top:1px solid var(--border)}
+    .total-num{font-size:2.3rem;font-weight:700;letter-spacing:-0.04em}
 
-    /* Chapter 3: Specs Bento */
-    .bento-sec{padding:96px 0 110px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.92) 15%,#000 100%)}
-    .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .b-card{background:#141416;border:1px solid var(--border);border-radius:26px;padding:32px;transition:transform 0.35s var(--spring)}
-    .b-card:hover{transform:translateY(-4px)}
-    .stat{font-size:clamp(2.4rem,4.5vw,3.4rem);font-weight:700;letter-spacing:-0.05em;color:#fff;line-height:1;margin-bottom:8px}
-    .stat span{color:#ff453a}
+    /* Section 3: IRL Fleet Photography Grid */
+    .fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+    .f-card{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:transform 0.35s var(--spring)}
+    .f-card:hover{transform:translateY(-4px)}
+    .f-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+    .f-body{padding:22px}
+    .f-body h3{font-size:1.25rem;margin-bottom:4px}
+    .f-body p{color:var(--muted);font-size:0.88rem;margin-bottom:14px}
 
-    /* Booking Modal */
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:200;display:none;place-items:center;padding:20px}
+    /* Reviews */
+    .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .rev{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px}
+
+    /* Modal */
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(10px);z-index:200;display:none;place-items:center;padding:20px}
     .modal-bg.open{display:grid}
-    .modal{background:#161618;border:1px solid var(--border);border-radius:26px;padding:32px;width:min(430px,100%)}
+    .modal{background:#161618;border:1px solid var(--border);border-radius:24px;padding:30px;width:min(420px,100%)}
     .modal input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:#0c0c0e;color:#fff;margin:8px 0 12px;font-family:inherit}
 
-    @media (max-width:840px){.bento{grid-template-columns:1fr}.nav-r a:not(.btn){display:none}}
+    footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted);font-size:0.84rem}
+
+    @media (max-width:900px){
+      .config-wrap,.fleet-grid,.rev-grid{grid-template-columns:1fr}
+      .stage-box{min-height:380px}
+      .nav-r a:not(.btn){display:none}
+    }
   </style>
 </head>
 <body>
-  <div class="scroll-line" id="sLine"></div>
-  <canvas id="c3d"></canvas>
-  <div id="loadPill" style="position:fixed;bottom:24px;right:24px;z-index:130;background:rgba(20,20,22,0.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.15);border-radius:980px;padding:8px 16px;font-size:0.78rem;color:#d2d2d7;transition:opacity 0.35s;">Loading 3D Ferrari… 0%</div>
-
   <header>
     <div class="nav">
-      <a class="brand" href="#">APEX<span>FLEET</span> · 3D</a>
+      <a class="brand" href="#">APEX<span>FLEET</span></a>
       <div class="nav-r">
-        <a href="#book">Instant Quote</a>
-        <a href="#specs">Specs</a>
-        <a href="../index.html">Portfolio</a>
-        <button class="btn" style="padding:6px 16px;font-size:0.78rem;" onclick="openModal(true)">Reserve Now</button>
+        <a href="#configurator">3D Showroom</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#reviews">Reviews</a>
+        <button class="btn" style="padding:7px 18px;font-size:0.82rem;" onclick="openModal(true)">Reserve Now</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap on">
-        <div class="hero-in">
-          <div class="kicker">Ferrari 458 Italia · Available Today</div>
-          <h1>Drive the icon.<br/>Delivered in 30 minutes.</h1>
-          <p class="sub">Direct airport tarmac or hotel valet delivery. Inspect every curve in real-time 3D, select your rental duration, and lock your dates in seconds.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn" href="#book">Calculate Rental Rate ↓</a>
-            <button class="btn-g" style="cursor:pointer;font-family:inherit;" onclick="openModal(true)">Instant Concierge</button>
+  <!-- Real-Life Photographic Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-in">
+        <div class="trust-pill">★ 4.9 Rated on Google · Fully Insured · 24/7 Concierge</div>
+        <h1>Exotic Supercars.<br/>Delivered in 30 Minutes.</h1>
+        <p>Hand-maintained Ferrari, Lamborghini, and Porsche models delivered directly to your hotel valet, private villa, or airport FBO tarmac.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn" href="#configurator">Inspect Ferrari 458 in 3D ↓</a>
+          <button class="btn-g" onclick="openModal(true)">WhatsApp Concierge</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>30 Min</strong><span>Airport &amp; Hotel Delivery</span></div>
+          <div><strong>40+ Cars</strong><span>In-House Maintained Fleet</span></div>
+          <div><strong>24 / 7</strong><span>Dedicated Concierge</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framed IRL 3D Studio Configurator -->
+  <section class="sec" id="configurator">
+    <div class="wrap">
+      <div class="kicker">Interactive 3D Showroom</div>
+      <h2>Inspect the Ferrari 458 Italia before you book.</h2>
+      <p style="color:var(--muted);max-width:54ch;">Drag to inspect every angle inside our real-life photo studio lighting, switch exterior finish, and calculate your exact rental rate.</p>
+
+      <div class="config-wrap">
+        <div class="stage-box" id="stageBox">
+          <canvas id="c3d"></canvas>
+          <div class="stage-hud">
+            <div class="hud-pill" id="loadPill">Loading 3D Ferrari… 0%</div>
+            <div class="hud-pill">
+              <span>Finish:</span>
+              <button class="sw active" style="background:#cc1111" onclick="paint('#cc1111',this)" title="Rosso Corsa"></button>
+              <button class="sw" style="background:#1c1d20" onclick="paint('#1c1d20',this)" title="Nero Daytona"></button>
+              <button class="sw" style="background:#143b7a" onclick="paint('#143b7a',this)" title="Blu Tour de France"></button>
+              <button class="sw" style="background:#c4c7ce" onclick="paint('#c4c7ce',this)" title="Argento"></button>
+            </div>
           </div>
-          <div class="swatches">
-            <span style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Fleet Spec — <strong id="specName" style="color:#fff;">Rosso Corsa</strong>:</span>
-            <button class="sw active" style="background:#cc1111" onclick="paint('#cc1111','Rosso Corsa',this)"></button>
-            <button class="sw" style="background:#1c1d20" onclick="paint('#1c1d20','Nero Daytona',this)"></button>
-            <button class="sw" style="background:#143b7a" onclick="paint('#143b7a','Blu Tour de France',this)"></button>
-            <button class="sw" style="background:#c4c7ce" onclick="paint('#c4c7ce','Argento Nürburgring',this)"></button>
+        </div>
+
+        <div class="calc-card">
+          <div>
+            <h3 style="font-size:1.35rem;margin-bottom:4px;">Ferrari 458 Italia</h3>
+            <p style="color:var(--muted);font-size:0.86rem;margin-bottom:18px;">562 HP V8 · 0–60 in 3.3s · Automatic F1 Paddle Shift</p>
+
+            <button class="tier on" data-price="1495" onclick="pickTier(this)"><div><strong>24-Hour Experience</strong><span>150 miles · Free hotel valet delivery</span></div><strong>$1,495</strong></button>
+            <button class="tier" data-price="3995" onclick="pickTier(this)"><div><strong>3-Day Weekend</strong><span>450 miles · Save 11%</span></div><strong>$3,995</strong></button>
+            <button class="tier" data-price="8495" onclick="pickTier(this)"><div><strong>7-Day Full Week</strong><span>1,000 miles · Save 19%</span></div><strong>$8,495</strong></button>
+            <button class="tier" data-add="350" onclick="toggleVip(this)"><div><strong>Private Airport Tarmac Meet</strong><span>Delivered directly to your FBO jet ramp</span></div><strong>+$350</strong></button>
           </div>
-          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-            <button class="btn-g" style="padding:7px 14px;font-size:0.78rem;cursor:pointer;font-family:inherit;background:rgba(255,255,255,0.18);" id="envSunset" onclick="setEnv('sunset')">IRL Golden Hour</button>
-            <button class="btn-g" style="padding:7px 14px;font-size:0.78rem;cursor:pointer;font-family:inherit;" id="envStudio" onclick="setEnv('studio')">IRL Auto Studio</button>
+
+          <div>
+            <div class="total-row">
+              <span style="color:var(--muted);font-size:0.86rem;">Estimated Rental Total</span>
+              <span class="total-num" id="rTotal">$1,495</span>
+            </div>
+            <button class="btn" style="width:100%;justify-content:center;" onclick="openModal(true)">Reserve These Dates →</button>
           </div>
         </div>
       </div>
-      <div style="text-align:center;font-size:0.74rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Drag 3D Ferrari 458 to inspect 360° · Scroll to reserve</div>
-    </section>
+    </div>
+  </section>
 
-    <section class="calc-sec" id="book">
-      <div class="wrap">
-        <div class="glass on">
-          <div class="kicker">Live Fleet Pricing</div>
-          <h2 style="font-size:2rem;letter-spacing:-0.03em;margin-bottom:16px;">Configure your rental</h2>
-
-          <button class="tier on" data-price="1495" onclick="pickTier(this)"><div><strong>24-Hour Experience</strong><span>150 miles included · Free hotel delivery</span></div><strong>$1,495</strong></button>
-          <button class="tier" data-price="3995" onclick="pickTier(this)"><div><strong>3-Day Weekend</strong><span>450 miles · Save 11%</span></div><strong>$3,995</strong></button>
-          <button class="tier" data-price="8495" onclick="pickTier(this)"><div><strong>7-Day Full Week</strong><span>1,000 miles · Save 19%</span></div><strong>$8,495</strong></button>
-          <button class="tier" id="vipAdd" data-add="350" onclick="toggleVip(this)"><div><strong>Private Airport Tarmac Delivery</strong><span>Meet-and-greet directly at private FBO / terminal</span></div><strong>+$350</strong></button>
-
-          <div class="total-row">
-            <span style="color:var(--muted);font-size:0.86rem;">Estimated Total</span>
-            <span class="total-num" id="rTotal">$1,495</span>
-          </div>
-          <button class="btn" style="width:100%;justify-content:center;" onclick="openModal(true)">Lock These Dates →</button>
+  <!-- Real-Life Fleet Photography -->
+  <section class="sec" id="fleet" style="padding-top:20px;">
+    <div class="wrap">
+      <div class="kicker">Available This Week</div>
+      <h2>Featured Supercars</h2>
+      <div class="fleet-grid">
+        <div class="f-card">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1000&q=80" alt="Ferrari 458" />
+          <div class="f-body"><h3>Ferrari 458 Italia</h3><p>562 HP V8 · Rosso Corsa</p><strong>$1,495 / day</strong></div>
+        </div>
+        <div class="f-card">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1000&q=80" alt="Lamborghini" />
+          <div class="f-body"><h3>Lamborghini Huracán EVO</h3><p>631 HP V10 · All-Wheel Drive</p><strong>$1,695 / day</strong></div>
+        </div>
+        <div class="f-card">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Porsche 911" />
+          <div class="f-body"><h3>Porsche 911 Turbo S</h3><p>640 HP · 0–60 in 2.6s</p><strong>$1,295 / day</strong></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="bento-sec on" id="specs">
-      <div class="wrap">
-        <div class="bento">
-          <div class="b-card"><div class="stat">562<span> HP</span></div><p style="color:var(--muted);font-size:0.92rem;">Naturally aspirated 4.5L V8 screaming to a 9,000 RPM redline.</p></div>
-          <div class="b-card"><div class="stat">3.3<span>s</span></div><p style="color:var(--muted);font-size:0.92rem;">0–60 mph via 7-speed F1 dual-clutch paddle transmission.</p></div>
-          <div class="b-card"><div class="stat">30<span> min</span></div><p style="color:var(--muted);font-size:0.92rem;">White-glove concierge delivery straight to your hotel, villa, or airport.</p></div>
-        </div>
+  <!-- Verified Client Reviews -->
+  <section class="sec" id="reviews" style="padding-top:12px;">
+    <div class="wrap">
+      <div class="kicker">Verified Renters</div>
+      <h2>Trusted by travelers &amp; collectors.</h2>
+      <div class="rev-grid">
+        <div class="rev"><div style="color:#f59e0b;margin-bottom:8px;">★★★★★</div><p style="color:#d4d4d8;font-size:0.92rem;margin-bottom:12px;">“Car was spotless and waiting outside our hotel 20 minutes after we landed. Zero paperwork headaches.”</p><strong style="font-size:0.86rem;">— Marcus T.</strong></div>
+        <div class="rev"><div style="color:#f59e0b;margin-bottom:8px;">★★★★★</div><p style="color:#d4d4d8;font-size:0.92rem;margin-bottom:12px;">“Rented the 458 for the weekend. Paint looked brand new and pickup was effortless.”</p><strong style="font-size:0.86rem;">— Elena R.</strong></div>
+        <div class="rev"><div style="color:#f59e0b;margin-bottom:8px;">★★★★★</div><p style="color:#d4d4d8;font-size:0.92rem;margin-bottom:12px;">“Best fleet in town. Transparent pricing, fast WhatsApp replies, and genuine concierge service.”</p><strong style="font-size:0.86rem;">— Daniel K.</strong></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>© 2026 Apex Exotic Fleet · Demo built by Moss Studio 3D</span>
+      <a href="../index.html" style="color:#fff;text-decoration:none;">← Back to Moss Studio Portfolio</a>
+    </div>
+  </footer>
 
   <div class="modal-bg" id="mBg" onclick="if(event.target===this)openModal(false)">
     <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="font-size:1.35rem;">Reserve Ferrari 458</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>Reserve Ferrari 458</h3>
         <button style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;" onclick="openModal(false)">✕</button>
       </div>
-      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Our concierge responds on WhatsApp/SMS within 10 minutes.</p>
-      <input type="text" placeholder="Your Name" />
+      <p style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;">Our concierge replies via WhatsApp/SMS within 10 minutes.</p>
+      <input type="text" placeholder="Full Name" />
       <input type="text" placeholder="WhatsApp / Mobile Number" />
-      <input type="text" placeholder="Preferred Dates (e.g. Dec 28 – Dec 30)" />
+      <input type="text" placeholder="Dates (e.g. Dec 28 – Dec 30)" />
       <button class="btn" style="width:100%;justify-content:center;" onclick="document.getElementById('mOk').style.display='block'">Confirm Request</button>
-      <p id="mOk" style="display:none;color:#30d158;font-size:0.85rem;text-align:center;margin-top:10px;">✓ Concierge notified! We'll text you within 10 minutes.</p>
+      <p id="mOk" style="display:none;color:#30d158;font-size:0.84rem;text-align:center;margin-top:10px;">✓ Concierge notified! Expect a text within 10 minutes.</p>
     </div>
   </div>
 
@@ -192,66 +272,54 @@
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
+    const boxEl = document.getElementById('stageBox');
     const canvas = document.getElementById('c3d');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.92;
+    renderer.toneMappingExposure = 0.95;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0c10);
+    scene.background = new THREE.Color(0x111216);
 
-    const camera = new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.55, 6.8);
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0.9, 5.4);
+    camera.lookAt(0, 0.1, 0);
 
-    // Real-Life Poly Haven 360° Photographic HDRI Environments (ZERO fake grids/neon!)
-    const rgbe = new RGBELoader();
-    const hdrCache = {};
-    const hdrFiles = {
-      sunset: '../models/venice_sunset_1k.hdr',
-      studio: '../models/ferndale_studio_04_1k.hdr'
-    };
+    function resize() {
+      const w = boxEl.clientWidth, h = boxEl.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / (h || 1);
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
 
-    window.setEnv = key => {
-      document.getElementById('envSunset').style.background = key === 'sunset' ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)';
-      document.getElementById('envStudio').style.background = key === 'studio' ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)';
-      const apply = tex => {
-        tex.mapping = THREE.EquirectangularReflectionMapping;
-        scene.environment = tex;
-        scene.background = tex;
-        scene.backgroundBlurriness = key === 'sunset' ? 0.04 : 0.08;
-        scene.backgroundIntensity = key === 'sunset' ? 0.85 : 0.72;
-      };
-      if (hdrCache[key]) { apply(hdrCache[key]); return; }
-      rgbe.load(hdrFiles[key], tex => { hdrCache[key] = tex; apply(tex); });
-    };
-    window.setEnv('sunset');
+    // Real-life Auto Photo Studio HDRI lighting
+    new RGBELoader().load('../models/ferndale_studio_04_1k.hdr', tex => {
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      scene.environment = tex;
+      scene.background = tex;
+      scene.backgroundBlurriness = 0.14;
+      scene.backgroundIntensity = 0.55;
+    });
 
-    const sunLight = new THREE.DirectionalLight(0xfff1dc, 1.4);
-    sunLight.position.set(5, 6, 4);
-    scene.add(sunLight);
+    const key = new THREE.DirectionalLight(0xfffaf2, 1.5); key.position.set(4, 6, 4); scene.add(key);
 
     const stage = new THREE.Group(); scene.add(stage);
 
-    // Soft realistic contact shadow directly under the tires
     const shC = document.createElement('canvas'); shC.width = 256; shC.height = 256;
     const shX = shC.getContext('2d');
     const shG = shX.createRadialGradient(128,128,16,128,128,118);
-    shG.addColorStop(0,'rgba(0,0,0,0.72)'); shG.addColorStop(0.55,'rgba(0,0,0,0.32)'); shG.addColorStop(1,'rgba(0,0,0,0)');
+    shG.addColorStop(0,'rgba(0,0,0,0.82)'); shG.addColorStop(0.55,'rgba(0,0,0,0.35)'); shG.addColorStop(1,'rgba(0,0,0,0)');
     shX.fillStyle = shG; shX.fillRect(0,0,256,256);
-    const carShadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.8, 2.35),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false })
-    );
-    carShadow.rotation.x = -Math.PI / 2;
-    carShadow.position.y = -0.52;
-    stage.add(carShadow);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 2.3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.45; stage.add(shadow);
 
-    const bodyMat = new THREE.MeshPhysicalMaterial({ color:0xcc1111, metalness:0.85, roughness:0.18, clearcoat:1.0, clearcoatRoughness:0.03, envMapIntensity: 1.35 });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color:0x11151c, metalness:0.1, roughness:0.04, transmission:0.8, transparent:true, opacity:0.88, envMapIntensity: 1.5 });
-    const detMat = new THREE.MeshStandardMaterial({ color:0xe0e4eb, metalness:1.0, roughness:0.16, envMapIntensity: 1.4 });
+    const bodyMat = new THREE.MeshPhysicalMaterial({ color:0xcc1111, metalness:0.85, roughness:0.18, clearcoat:1, clearcoatRoughness:0.03, envMapIntensity:1.4 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color:0x11151c, metalness:0.1, roughness:0.04, transmission:0.8, transparent:true, opacity:0.88, envMapIntensity:1.5 });
+    const detMat = new THREE.MeshStandardMaterial({ color:0xe0e4eb, metalness:1, roughness:0.16, envMapIntensity:1.4 });
 
     const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
     const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
@@ -263,39 +331,32 @@
       ['rim_fl','rim_fr','rim_rr','rim_rl','trim'].forEach(n=>{const o=m.getObjectByName(n); if(o) o.material=detMat;});
       const box = new THREE.Box3().setFromObject(m); const sz = box.getSize(new THREE.Vector3()); const ct = box.getCenter(new THREE.Vector3());
       const s = 3.55 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s);
-      m.position.set(-ct.x*s, -box.min.y*s - 0.52, -ct.z*s);
+      m.position.set(-ct.x*s, -box.min.y*s - 0.45, -ct.z*s);
       stage.add(m);
-      if (lp) { lp.style.opacity = '0'; setTimeout(() => lp.remove(), 400); }
+      if (lp) lp.textContent = 'Drag to spin 360°';
     }, xhr => {
       if (lp && xhr.total) lp.textContent = `Loading 3D Ferrari… ${Math.min(99, Math.round(xhr.loaded / xhr.total * 100))}%`;
     });
 
-    window.paint = (hex, name, btn) => {
+    window.paint = (hex, btn) => {
       bodyMat.color.set(hex);
-      document.getElementById('specName').textContent = name;
       document.querySelectorAll('.sw').forEach(x=>x.classList.remove('active'));
       btn.classList.add('active');
     };
 
     let drag=false,px=0,py=0,uy=0,ux=0;
     canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;});
-    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.008;ux=Math.max(-0.2,Math.min(0.28,ux+(e.clientY-py)*0.004));px=e.clientX;py=e.clientY;}});
+    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.01;ux=Math.max(-0.2,Math.min(0.35,ux+(e.clientY-py)*0.005));px=e.clientX;py=e.clientY;}});
     window.addEventListener('pointerup',()=>drag=false);
 
     const clk = new THREE.Clock();
     (function loop(){
       requestAnimationFrame(loop); const t=clk.getElapsedTime();
-      const sp=Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight));
-      document.getElementById('sLine').style.width=(sp*100)+'%';
-      const tx=window.innerWidth<840?0:(sp<0.65?1.1:0);
-      stage.position.x+=(tx-stage.position.x)*0.06;
-      stage.position.z+=((sp<0.65?0.1:-1.1)-stage.position.z)*0.06;
-      stage.rotation.y=-0.7+t*0.18+sp*Math.PI*1.2+uy;
-      camera.position.y = 0.55 + ux * 1.4;
-      camera.lookAt(stage.position.x * 0.25, -0.1, 0);
-      renderer.render(scene,camera);
+      stage.rotation.y = -0.65 + t * 0.22 + uy;
+      camera.position.y = 0.9 + ux * 1.4;
+      camera.lookAt(0, 0.05, 0);
+      renderer.render(scene, camera);
     })();
-    window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
   </script>
 
   <script>
