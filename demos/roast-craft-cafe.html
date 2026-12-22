@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kilo 3D — Precision Roasted Single-Origin</title>
+  <title>Kilo 3D — Precision Espresso Experience</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --black: #000; --card: rgba(22,22,24,0.78); --ink: #f5f5f7; --muted: #8e8e93; --blue: #0071e3; --amber: #d49b6a; }
+    :root { --black: #000; --card: rgba(20,20,22,0.78); --ink: #f5f5f7; --muted: #8e8e93; --blue: #0071e3; --amber: #d49b6a; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-      background: var(--black); color: var(--ink); line-height: 1.47; overflow-x: hidden;
+      background: radial-gradient(circle at 50% 35%, #1c1815 0%, #000 72%);
+      color: var(--ink); line-height: 1.47; overflow-x: hidden;
     }
     #c3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; cursor: grab; }
     #c3d:active { cursor: grabbing; }
@@ -28,14 +29,14 @@
     .on { pointer-events: auto; }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 110px 0 42px; text-align: center; }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 104px 0 40px; text-align: center; }
     .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.4rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.03;
+      font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.03;
       background: linear-gradient(180deg, #fff 35%, #9a9aa0 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       margin: 10px 0 14px;
     }
-    .hero p { color: var(--muted); max-width: 38ch; margin: 0 auto 24px; font-size: 1.15rem; }
+    .hero p { color: var(--muted); max-width: 38ch; margin: 0 auto 24px; font-size: 1.12rem; }
 
     .panel-sec { min-height: 92vh; display: flex; align-items: center; padding: 64px 0; }
     .glass {
@@ -67,11 +68,11 @@
   <main>
     <section class="hero">
       <div class="wrap on">
-        <div style="color:var(--amber); font-weight:600; font-size:0.9rem;">Single-Origin Series · 3D Interactive</div>
-        <h1>Precision roasted.<br/>Inspect every gram.</h1>
-        <p>Drag to spin the 3D anodized roast canister. Scroll down to switch single-origin harvests.</p>
+        <div style="color:var(--amber); font-weight:600; font-size:0.88rem; letter-spacing:0.05em; text-transform:uppercase;">Real-Time 3D Product Launch</div>
+        <h1>Precision espresso.<br/>Inspect every angle.</h1>
+        <p>Drag to orbit the studio 3D espresso machine. Scroll down to explore our single-origin roasts.</p>
       </div>
-      <div style="font-size:0.76rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase;">Drag to rotate 360° · Scroll to explore</div>
+      <div style="font-size:0.75rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase;">Drag to rotate 360° · Scroll to explore</div>
     </section>
 
     <section class="panel-sec">
@@ -79,7 +80,7 @@
         <div class="glass on">
           <div style="color:var(--amber); font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;" id="rSub">Gedeb, Ethiopia · 2,100m</div>
           <h2 style="font-size:2.1rem; letter-spacing:-0.03em; margin:8px 0 8px;" id="rName">Ethiopia Worka</h2>
-          <p style="color:#b4b4bc; font-size:0.94rem;" id="rDesc">Jasmine blossom, white peach, and clean bergamot tea. Vacuum-sealed in matte anodized aluminum.</p>
+          <p style="color:#b4b4bc; font-size:0.94rem;" id="rDesc">Jasmine blossom, white peach, and clean bergamot tea. Dialed at 9 bars for effortless clarity.</p>
 
           <div class="dots">
             <button class="dot active" onclick="pick(0, this)">Ethiopia</button>
@@ -111,6 +112,8 @@
   <script type="module">
     import * as THREE from 'three';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
     const canvas = document.getElementById('c3d');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -122,26 +125,29 @@
     const scene = new THREE.Scene();
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
     const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.2, 6.2);
+    camera.position.set(0, 0.25, 5.8);
 
     const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 6, 5); scene.add(key);
-    const rim = new THREE.PointLight(0xd49b6a, 14, 15); rim.position.set(-4, 2, -2); scene.add(rim);
+    const rim = new THREE.PointLight(0xd49b6a, 16, 16); rim.position.set(-4, 2, -2); scene.add(rim);
 
-    // 3D Anodized Espresso Canister
-    const can = new THREE.Group();
-    scene.add(can);
+    const stage = new THREE.Group();
+    scene.add(stage);
 
-    const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x1b1a19, metalness: 0.78, roughness: 0.28, clearcoat: 0.4 });
-    const lidMat = new THREE.MeshPhysicalMaterial({ color: 0xd49b6a, metalness: 0.92, roughness: 0.18, clearcoat: 0.6 });
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(draco);
 
-    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 2.45, 64), bodyMat);
-    const lid = new THREE.Mesh(new THREE.CylinderGeometry(1.04, 1.04, 0.26, 64), lidMat);
-    lid.position.y = 1.32;
-    const baseRing = new THREE.Mesh(new THREE.CylinderGeometry(1.03, 1.0, 0.14, 64), lidMat);
-    baseRing.position.y = -1.24;
-    const band = new THREE.Mesh(new THREE.TorusGeometry(1.03, 0.025, 16, 80), lidMat);
-    band.rotation.x = Math.PI / 2; band.position.y = 0.65;
-    can.add(cyl, lid, baseRing, band);
+    loader.load('../models/coffeemat.glb', gltf => {
+      const m = gltf.scene;
+      const box = new THREE.Box3().setFromObject(m);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const s = 2.65 / (Math.max(size.x, size.y, size.z) || 1);
+      m.scale.setScalar(s);
+      m.position.set(-center.x * s, -center.y * s, -center.z * s);
+      stage.add(m);
+    });
 
     let drag = false, px = 0, py = 0, uy = 0, ux = 0;
     canvas.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; });
@@ -151,9 +157,9 @@
     window.addEventListener('pointerup', () => drag = false);
 
     const data = [
-      { s: 'Gedeb, Ethiopia · 2,100m', n: 'Ethiopia Worka', d: 'Jasmine blossom, white peach, and clean bergamot tea. Vacuum-sealed in matte anodized aluminum.', col: '#1b1a19', accent: '#d49b6a', v: [88, 82, 95] },
-      { s: 'Huila, Colombia · 1,850m', n: 'Colombia Pink Bourbon', d: 'Blood orange, caramelized cane sugar, and silky red plum finish.', col: '#2b1914', accent: '#e07a5f', v: [76, 94, 74] },
-      { s: 'Nyeri, Kenya · 1,920m', n: 'Kenya Nyeri AA', d: 'Sparkling blackcurrant, hibiscus, and bright grapefruit clarity.', col: '#131b26', accent: '#6ca6e8', v: [95, 79, 86] }
+      { s: 'Gedeb, Ethiopia · 2,100m', n: 'Ethiopia Worka', d: 'Jasmine blossom, white peach, and clean bergamot tea. Dialed at 9 bars for effortless clarity.', accent: '#d49b6a', v: [88, 82, 95] },
+      { s: 'Huila, Colombia · 1,850m', n: 'Colombia Pink Bourbon', d: 'Blood orange, caramelized cane sugar, and silky red plum finish.', accent: '#e07a5f', v: [76, 94, 74] },
+      { s: 'Nyeri, Kenya · 1,920m', n: 'Kenya Nyeri AA', d: 'Sparkling blackcurrant, hibiscus, and bright grapefruit clarity.', accent: '#6ca6e8', v: [95, 79, 86] }
     ];
     window.pick = (i, btn) => {
       document.querySelectorAll('.dot').forEach(b => b.classList.remove('active'));
@@ -162,7 +168,7 @@
       document.getElementById('rSub').textContent = d.s;
       document.getElementById('rName').textContent = d.n;
       document.getElementById('rDesc').textContent = d.d;
-      bodyMat.color.set(d.col); lidMat.color.set(d.accent); rim.color.set(d.accent);
+      rim.color.set(d.accent);
       d.v.forEach((val, idx) => {
         document.getElementById('v' + (idx + 1)).textContent = val + '%';
         document.getElementById('b' + (idx + 1)).style.width = val + '%';
@@ -175,11 +181,11 @@
       requestAnimationFrame(loop);
       const t = clock.getElapsedTime();
       const sp = Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
-      const tx = window.innerWidth < 820 ? 0 : sp * 1.45;
-      can.position.x += (tx - can.position.x) * 0.06;
-      can.position.y = -0.15 + Math.sin(t * 1.5) * 0.08;
-      can.rotation.y = t * 0.35 + sp * Math.PI * 1.5 + uy;
-      can.rotation.x = 0.16 + ux;
+      const tx = window.innerWidth < 820 ? 0 : sp * 1.4;
+      stage.position.x += (tx - stage.position.x) * 0.06;
+      stage.position.y = -0.15 + Math.sin(t * 1.3) * 0.06;
+      stage.rotation.y = t * 0.25 + sp * Math.PI * 1.5 + uy;
+      stage.rotation.x = 0.12 + ux;
       renderer.render(scene, camera);
     }
     loop();

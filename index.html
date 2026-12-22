@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moss Studio — 3D Interactive Web Experiences</title>
+  <title>Moss Studio 3D — Flagship Interactive Web Experiences</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --black: #000000;
-      --panel: rgba(22, 22, 24, 0.72);
-      --border: rgba(255, 255, 255, 0.12);
+      --panel: rgba(20, 20, 22, 0.72);
+      --border: rgba(255, 255, 255, 0.13);
       --ink: #f5f5f7;
       --muted: #8e8e93;
       --blue: #0071e3;
@@ -22,24 +22,35 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-      background: var(--black);
+      background: radial-gradient(circle at 50% 35%, #16171d 0%, #000000 72%);
       color: var(--ink);
       line-height: 1.47;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fullscreen Fixed Three.js 3D Canvas */
     #webgl-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: auto;
-      cursor: grab;
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 1; pointer-events: auto; cursor: grab;
     }
     #webgl-canvas:active { cursor: grabbing; }
+
+    /* Subtle 3D Model Loader Pill */
+    .loader-pill {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      z-index: 120; background: rgba(20,20,22,0.88); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 980px;
+      padding: 8px 18px; font-size: 0.78rem; color: #d2d2d7;
+      display: flex; align-items: center; gap: 10px;
+      transition: opacity 0.4s ease, transform 0.4s var(--spring);
+    }
+    .loader-pill.hide { opacity: 0; transform: translate(-50%, 14px); pointer-events: none; }
+    .spinner {
+      width: 13px; height: 13px; border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: var(--blue-hi); border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Frosted Apple Nav */
     header {
@@ -72,117 +83,104 @@
       border: 1px solid rgba(255,255,255,0.18); font-size: 0.94rem; font-weight: 500;
       transition: all 0.2s;
     }
-    .pill-ghost:hover { background: rgba(255,255,255,0.15); }
+    .pill-ghost:hover { background: rgba(255,255,255,0.16); }
 
-    /* Content Overlay Layer (pointer-events pass through to 3D canvas except on interactive UI!) */
     main { position: relative; z-index: 10; pointer-events: none; }
     .interactive { pointer-events: auto; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
     /* Chapter 1: Hero */
     .chapter {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 96px 0 64px;
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 92px 0 42px;
     }
-    .hero-top {
-      text-align: center;
-      margin-bottom: auto;
-      padding-top: 24px;
-    }
+    .hero-top { text-align: center; }
     .kicker {
-      display: inline-block;
-      font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-      color: var(--blue-hi); margin-bottom: 12px;
+      display: inline-block; font-size: 0.84rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue-hi); margin-bottom: 10px;
     }
     h1 {
-      font-size: clamp(2.8rem, 7.2vw, 5.6rem);
+      font-size: clamp(2.6rem, 6.8vw, 5.4rem);
       font-weight: 700; letter-spacing: -0.045em; line-height: 1.02;
       background: linear-gradient(180deg, #ffffff 30%, #9b9ba3 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      max-width: 15ch; margin: 0 auto 18px;
+      max-width: 15ch; margin: 0 auto 14px;
     }
     .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.3rem); color: #b4b4bc;
-      max-width: 40ch; margin: 0 auto 26px;
+      font-size: clamp(1rem, 1.9vw, 1.25rem); color: #b4b4bc;
+      max-width: 42ch; margin: 0 auto 24px;
     }
-    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .drag-hint {
-      text-align: center; margin-top: auto; padding-top: 46vh;
-      font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
-    }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-    /* Chapter 2: Interactive 3D Hardware & Finish Inspector */
-    .split-left {
-      max-width: 460px;
-      background: var(--panel);
+    /* Floating Model Dock at bottom of Hero */
+    .dock-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .dock {
+      display: inline-flex; gap: 6px; padding: 6px; border-radius: 980px;
+      background: rgba(22, 22, 24, 0.8); backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+    .dock-btn {
+      background: transparent; border: none; color: #b4b4bc;
+      padding: 9px 18px; border-radius: 980px; font-family: inherit;
+      font-size: 0.84rem; font-weight: 500; cursor: pointer;
+      transition: all 0.25s var(--spring);
+    }
+    .dock-btn:hover { color: #fff; }
+    .dock-btn.active { background: #fff; color: #000; font-weight: 600; }
+    .drag-hint { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.09em; text-transform: uppercase; }
+
+    /* Chapter 2: Studio Lighting & Interactive Inspector */
+    .inspect-sec { min-height: 92vh; display: flex; align-items: center; padding: 80px 0; }
+    .glass-card {
+      max-width: 450px; background: var(--panel);
       backdrop-filter: saturate(180%) blur(24px);
       -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: clamp(26px, 4vw, 40px);
-      box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+      border: 1px solid var(--border); border-radius: 28px;
+      padding: clamp(26px, 4vw, 38px);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.6);
     }
-    .split-left h2 {
-      font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 700;
-      letter-spacing: -0.035em; line-height: 1.08; margin: 10px 0 14px;
+    .glass-card h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 700;
+      letter-spacing: -0.035em; line-height: 1.08; margin: 8px 0 12px;
     }
-    .split-left p { color: #b4b4bc; font-size: 0.96rem; margin-bottom: 24px; }
+    .glass-card p { color: #b4b4bc; font-size: 0.95rem; margin-bottom: 22px; }
+    .lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .swatches { display: flex; gap: 12px; margin-bottom: 22px; }
+    .sw {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22);
+      cursor: pointer; transition: transform 0.25s var(--spring), box-shadow 0.2s;
+    }
+    .sw:hover { transform: scale(1.12); }
+    .sw.active { border-color: #fff; box-shadow: 0 0 0 3px var(--blue); }
 
-    .swatch-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
-    .swatches { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
-    .swatch {
-      width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
-      cursor: pointer; transition: transform 0.25s var(--spring), border-color 0.2s, box-shadow 0.2s;
-    }
-    .swatch:hover { transform: scale(1.12); }
-    .swatch.active { border-color: #fff; box-shadow: 0 0 0 3px var(--blue); }
-
-    .screen-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .s-tab {
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
-      color: #d2d2d7; padding: 8px 14px; border-radius: 980px; font-size: 0.82rem;
-      font-family: inherit; cursor: pointer; transition: all 0.2s;
-    }
-    .s-tab.active { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
-
-    /* Chapter 3: Bento Grid over 3D Space */
+    /* Chapter 3: Bento Grid */
     .bento-sec {
       padding: 110px 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.96) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 18%, #000 100%);
     }
-    .sec-h {
-      font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 700;
-      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 14px;
-    }
-    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 40px; }
+    .sec-h { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 38px; }
     .b-card {
-      background: rgba(24, 24, 27, 0.82);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: clamp(24px, 3.5vw, 38px);
+      background: rgba(24, 24, 27, 0.86); border: 1px solid var(--border);
+      border-radius: 28px; padding: clamp(24px, 3.5vw, 38px);
       transition: transform 0.45s var(--spring), border-color 0.25s;
     }
     .b-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.28); }
     .span-7 { grid-column: span 7; }
     .span-5 { grid-column: span 5; }
-    .span-4 { grid-column: span 4; }
     .span-6 { grid-column: span 6; }
     .b-stat {
-      font-size: clamp(3rem, 6vw, 4.8rem); font-weight: 700; letter-spacing: -0.05em;
-      line-height: 1; margin: 12px 0;
+      font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin: 12px 0;
       background: linear-gradient(135deg, #2997ff, #7cc4ff);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .b-card h3 { font-size: 1.5rem; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .b-card h3 { font-size: 1.45rem; letter-spacing: -0.025em; margin-bottom: 8px; }
     .b-card p { color: var(--muted); font-size: 0.94rem; }
 
-    /* Chapter 4: Apple Store Pricing Configurator */
-    .config-sec { background: #000; padding: 96px 0 110px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .cfg-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: start; margin-top: 40px; }
+    /* Chapter 4: Pricing Configurator */
+    .config-sec { background: #000; padding: 92px 0 110px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .cfg-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: start; margin-top: 38px; }
     .opt {
       width: 100%; text-align: left; background: #161617;
       border: 1.5px solid rgba(255,255,255,0.12); border-radius: 18px;
@@ -192,29 +190,31 @@
     }
     .opt.selected { border-color: var(--blue); background: rgba(0,113,227,0.12); }
     .opt span { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
-    .sum-box {
-      background: #161617; border: 1px solid var(--border); border-radius: 26px;
-      padding: 34px; position: sticky; top: 82px;
-    }
+    .sum-box { background: #161617; border: 1px solid var(--border); border-radius: 26px; padding: 34px; position: sticky; top: 82px; }
     .total { font-size: 3.6rem; font-weight: 700; letter-spacing: -0.045em; line-height: 1; margin: 10px 0 8px; }
     footer { background: #000; border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 0 44px; color: var(--muted); font-size: 0.82rem; }
 
     @media (max-width: 860px) {
-      .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
-      .cfg-grid { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+      .cfg-grid { grid-column: 1fr; grid-template-columns: 1fr; }
       .nav-links a:not(.pill-btn) { display: none; }
-      .split-left { max-width: 100%; }
+      .glass-card { max-width: 100%; }
     }
   </style>
 </head>
 <body>
   <canvas id="webgl-canvas"></canvas>
 
+  <div class="loader-pill" id="loaderPill">
+    <span class="spinner"></span>
+    <span id="loaderTxt">Loading Studio 3D Model…</span>
+  </div>
+
   <header>
     <div class="nav">
       <a class="brand" href="#">Moss Studio 3D</a>
       <div class="nav-links">
-        <a href="#inspect">3D Hardware</a>
+        <a href="#inspect">3D Showroom</a>
         <a href="#demos">Live Demos</a>
         <a href="#pricing">Pricing</a>
         <a class="pill-btn" style="padding: 5px 14px; font-size: 0.76rem;" href="mailto:mossycrate2026@gmail.com?subject=3D%20Website%20Preview%20Request">Free 3D Preview</a>
@@ -223,94 +223,102 @@
   </header>
 
   <main>
-    <!-- Chapter 1: 3D Hero -->
+    <!-- Hero -->
     <section class="chapter">
       <div class="container hero-top interactive">
-        <div class="kicker">Real-Time WebGL · 60 FPS</div>
+        <div class="kicker">Real-Time PBR WebGL · Studio Models</div>
         <h1>$10,000 3D websites.<br/>For a fraction of the price.</h1>
-        <p class="hero-sub">Interactive Three.js product stages, titanium reflections, and scroll-choreographed storytelling — built for your business in 48 hours.</p>
+        <p class="hero-sub">Photorealistic, interactive 3D product showcases built with Three.js — delivered in 48 hours so your brand looks like Apple, Porsche, or Nike.</p>
         <div class="hero-cta">
           <a class="pill-btn" href="#pricing">Configure Your 3D Site</a>
-          <a class="pill-ghost" href="#inspect">Inspect 3D Model ↓</a>
+          <a class="pill-ghost" href="#inspect">Customize Lighting ↓</a>
         </div>
       </div>
-      <div class="drag-hint">Drag anywhere to rotate 3D device · Scroll to choreograph</div>
+
+      <div class="dock-wrap interactive">
+        <div class="dock" role="tablist">
+          <button class="dock-btn active" onclick="loadShowcase('watch', this)">01 · Luxury Watch</button>
+          <button class="dock-btn" onclick="loadShowcase('ferrari', this)">02 · Ferrari 458</button>
+          <button class="dock-btn" onclick="loadShowcase('sneaker', this)">03 · Sneaker</button>
+        </div>
+        <div class="drag-hint">Drag anywhere to orbit 360° · Switch live 3D studio models above</div>
+      </div>
     </section>
 
-    <!-- Chapter 2: Interactive 3D Finish & Screen Switcher -->
-    <section class="chapter" id="inspect">
+    <!-- Studio Lighting & Material Inspector -->
+    <section class="inspect-sec" id="inspect">
       <div class="container">
-        <div class="split-left interactive">
+        <div class="glass-card interactive">
           <div class="kicker">Interactive 3D Stage</div>
-          <h2>Spin it. Switch finishes. Live in the browser.</h2>
-          <p>Real physically-based metallic shaders and dynamic reflections — no heavy video files, no lag, works on every phone and laptop.</p>
+          <h2 id="stageTitle">Chronograph Watch</h2>
+          <p id="stageDesc">Real physically-based sapphire glass, brushed steel reflections, and studio environment lighting running live at 60 FPS in your browser.</p>
 
-          <div class="swatch-label">Titanium Chassis Finish — <strong id="finishName" style="color:#fff;">Natural Titanium</strong></div>
+          <div class="lbl">Studio Rim Lighting — <strong id="lightName" style="color:#fff;">Cupertino Blue</strong></div>
           <div class="swatches">
-            <button class="swatch active" style="background:linear-gradient(135deg,#c9c6be,#8c8982);" onclick="setFinish('#b8b4aa','Natural Titanium',this)" title="Natural Titanium"></button>
-            <button class="swatch" style="background:linear-gradient(135deg,#2e2e32,#111113);" onclick="setFinish('#1e1e22','Obsidian Titanium',this)" title="Obsidian Titanium"></button>
-            <button class="swatch" style="background:linear-gradient(135deg,#4f6d96,#1f314d);" onclick="setFinish('#2f4c73','Pacific Titanium',this)" title="Pacific Titanium"></button>
-            <button class="swatch" style="background:linear-gradient(135deg,#d9bfa0,#967a5a);" onclick="setFinish('#c7a783','Desert Titanium',this)" title="Desert Titanium"></button>
+            <button class="sw active" style="background:linear-gradient(135deg,#2997ff,#004a99);" onclick="setRim('#2997ff','Cupertino Blue',this)"></button>
+            <button class="sw" style="background:linear-gradient(135deg,#ff9f5a,#a84300);" onclick="setRim('#ff8c42','Warm Studio Gold',this)"></button>
+            <button class="sw" style="background:linear-gradient(135deg,#ff3b30,#8a0e09);" onclick="setRim('#ff3b30','Rosso Rim',this)"></button>
+            <button class="sw" style="background:linear-gradient(135deg,#ffffff,#8e8e93);" onclick="setRim('#ffffff','Pure Daylight',this)"></button>
           </div>
 
-          <div class="swatch-label">Live 3D OLED Screen Preview</div>
-          <div class="screen-tabs">
-            <button class="s-tab active" onclick="setScreen(0, this)">Kilo Espresso</button>
-            <button class="s-tab" onclick="setScreen(1, this)">Linen Home</button>
-            <button class="s-tab" onclick="setScreen(2, this)">Marrow Ultra</button>
+          <div class="lbl">Switch Live 3D Asset</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="dock-btn active" data-sync="watch" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('watch')">Watch</button>
+            <button class="dock-btn" data-sync="ferrari" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('ferrari')">Ferrari 458</button>
+            <button class="dock-btn" data-sync="sneaker" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('sneaker')">Sneaker</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 3: Demos & Bento -->
+    <!-- Demos & Value Bento -->
     <section class="bento-sec interactive" id="demos">
       <div class="container">
         <div class="kicker">Live Client Demos</div>
-        <h2 class="sec-h">Agency-grade craft.<br/>Indie-studio speed.</h2>
+        <h2 class="sec-h">Agency-level 3D.<br/>48-hour delivery.</h2>
 
         <div class="bento">
           <div class="b-card span-7">
             <div class="kicker">3D WebGL Demo 01</div>
-            <h3>Kilo Espresso — Interactive 3D Roast Launch</h3>
-            <p style="margin-bottom: 20px;">Features a real-time 3D brushed-aluminum coffee canister you can spin 360°, finish swatches, flavor profile bars, and a slide-out pickup bag.</p>
-            <a class="pill-btn" href="demos/roast-craft-cafe.html" target="_blank">Launch 3D Demo ↗</a>
+            <h3>Kilo 3D — Interactive Espresso Machine Launch</h3>
+            <p style="margin-bottom: 20px;">Real sculpted 3D espresso machine you can orbit 360° with live studio lighting, roast tasting bars, and pickup checkout.</p>
+            <a class="pill-btn" href="demos/roast-craft-cafe.html" target="_blank">Launch 3D Espresso Demo ↗</a>
           </div>
           <div class="b-card span-5">
-            <div class="kicker">Value Gap</div>
-            <div class="b-stat">$150</div>
-            <h3>Agencies charge $8k–$15k for this.</h3>
-            <p>You see a live working preview for your exact brand first — pay only if you love it.</p>
+            <div class="kicker">Why Clients Say Yes</div>
+            <div class="b-stat">$250</div>
+            <h3>$10k look. Indie price.</h3>
+            <p>You see a live working 3D preview for your exact brand first — zero risk before paying.</p>
           </div>
           <div class="b-card span-6">
             <div class="kicker">Demo 02</div>
             <h3>Linen — Apple Light-Mode Home Care</h3>
-            <p style="margin-bottom: 18px;">Ultra-clean residential service site with room-by-room visual inspector and instant flat-rate configurator.</p>
+            <p style="margin-bottom: 18px;">Clean residential service site with room-by-room inspector and instant flat-rate configurator.</p>
             <a class="pill-ghost" href="demos/sparkle-home-clean.html" target="_blank">Open Linen ↗</a>
           </div>
           <div class="b-card span-6">
             <div class="kicker">Demo 03</div>
             <h3>Marrow Ultra — Dark Performance Studio</h3>
-            <p style="margin-bottom: 18px;">Apple Watch Ultra–inspired obsidian training club with animated SVG activity rings and live workout split generator.</p>
+            <p style="margin-bottom: 18px;">Apple Watch Ultra–inspired dark fitness club with animated SVG activity rings and live workout split generator.</p>
             <a class="pill-ghost" href="demos/apex-coaching.html" target="_blank">Open Marrow ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 4: Pricing Configurator -->
+    <!-- Pricing Configurator -->
     <section class="config-sec interactive" id="pricing">
       <div class="container">
         <div class="kicker">Transparent Pricing</div>
         <h2 class="sec-h">Configure your 3D website.</h2>
         <div class="cfg-grid">
           <div>
-            <button class="opt selected" data-base="150" onclick="pickBase(this)">
-              <div><strong>Apple-Style Flagship Page</strong><span>Scroll-driven motion, mobile-first, free hosting</span></div>
+            <button class="opt" data-base="150" onclick="pickBase(this)">
+              <div><strong>Apple-Style Flagship Page</strong><span>Scroll-driven motion, bento grid, mobile-first, free hosting</span></div>
               <strong>$150</strong>
             </button>
-            <button class="opt" data-base="250" onclick="pickBase(this)">
-              <div><strong>Full 3D WebGL Interactive Experience</strong><span>Real-time Three.js 3D product/device stage + scroll choreography + finish switcher</span></div>
+            <button class="opt selected" data-base="250" onclick="pickBase(this)">
+              <div><strong>Full 3D WebGL Interactive Experience</strong><span>Real Three.js 3D product stage + 360° orbit + scroll choreography + studio lighting</span></div>
               <strong>$250</strong>
             </button>
             <button class="opt" data-add="40" onclick="toggleAdd(this)">
@@ -325,9 +333,9 @@
 
           <div class="sum-box">
             <div style="font-size:0.84rem; color:var(--muted); font-weight:500;">One-Time Flat Rate</div>
-            <div class="total" id="totalOut">$150</div>
+            <div class="total" id="totalOut">$250</div>
             <p style="color:var(--muted); font-size:0.9rem; margin-bottom:22px;">Live custom preview sent in 24h before you pay a dollar.</p>
-            <a class="pill-btn" id="mailBtn" style="width:100%; justify-content:center;" href="mailto:mossycrate2026@gmail.com?subject=3D%20Website%20Preview%20($150)">Request Free Preview ↗</a>
+            <a class="pill-btn" id="mailBtn" style="width:100%; justify-content:center;" href="mailto:mossycrate2026@gmail.com?subject=3D%20Website%20Preview%20($250)">Request Free Preview ↗</a>
             <p style="text-align:center; color:var(--muted); font-size:0.78rem; margin-top:12px;">mossycrate2026@gmail.com</p>
           </div>
         </div>
@@ -336,13 +344,12 @@
 
     <footer class="interactive">
       <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-        <span>© 2026 Moss Studio 3D</span>
+        <span>© 2026 Moss Studio 3D · Official Khronos &amp; Three.js Showcase Assets</span>
         <span>mossycrate2026@gmail.com</span>
       </div>
     </footer>
   </main>
 
-  <!-- Real-Time Three.js 3D Engine (ES Modules via jsDelivr) -->
   <script type="importmap">
     {
       "imports": {
@@ -354,168 +361,139 @@
   <script type="module">
     import * as THREE from 'three';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
     const canvas = document.getElementById('webgl-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.2;
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
     const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.1, 6.2);
+    camera.position.set(0, 0.35, 5.8);
 
-    // Studio Rim Lighting
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(4, 6, 5);
+    // Studio Lighting Rig
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(4, 7, 5);
     scene.add(keyLight);
 
-    const rimBlue = new THREE.PointLight(0x2997ff, 12, 16);
-    rimBlue.position.set(-4, 2, -2);
-    scene.add(rimBlue);
+    const rimLight = new THREE.PointLight(0x2997ff, 18, 18);
+    rimLight.position.set(-4.5, 2.5, -2.5);
+    scene.add(rimLight);
 
-    const rimWarm = new THREE.PointLight(0xffd2a6, 6, 14);
-    rimWarm.position.set(4, -2, 2);
-    scene.add(rimWarm);
+    const fillLight = new THREE.PointLight(0xffffff, 8, 16);
+    fillLight.position.set(4, -2, 3);
+    scene.add(fillLight);
 
-    // Build Rounded Flagship 3D Titanium Smartphone
-    const phoneGroup = new THREE.Group();
-    scene.add(phoneGroup);
+    // Stage Root Group
+    const stageGroup = new THREE.Group();
+    scene.add(stageGroup);
 
-    function roundedRectShape(w, h, r) {
-      const s = new THREE.Shape();
-      const x = -w / 2, y = -h / 2;
-      s.moveTo(x + r, y);
-      s.lineTo(x + w - r, y);
-      s.quadraticCurveTo(x + w, y, x + w, y + r);
-      s.lineTo(x + w, y + h - r);
-      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      s.lineTo(x + r, y + h);
-      s.quadraticCurveTo(x, y + h, x, y + h - r);
-      s.lineTo(x, y + r);
-      s.quadraticCurveTo(x, y, x + r, y);
-      return s;
+    // GLTF + Draco Loader
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    const catalog = {
+      watch: {
+        file: 'models/chronograph-watch.glb',
+        title: 'Chronograph Watch',
+        desc: 'Real physically-based sapphire crystal, brushed steel case, and precision dial running live at 60 FPS in WebGL.',
+        scale: 2.35,
+        initRotX: 0.35,
+        initRotY: -0.45
+      },
+      ferrari: {
+        file: 'models/ferrari.glb',
+        title: 'Ferrari 458 Italia',
+        desc: 'Full automotive configurator-grade 3D model with metallic clearcoat paint, glass cockpit, and studio reflections.',
+        scale: 3.1,
+        initRotX: 0.14,
+        initRotY: 0.65
+      },
+      sneaker: {
+        file: 'models/sneaker.glb',
+        title: 'Studio Sneaker',
+        desc: 'E-commerce product-launch 3D sneaker with real stitched mesh, leather normals, and 360° customer inspection.',
+        scale: 2.5,
+        initRotX: 0.18,
+        initRotY: -0.6
+      }
+    };
+
+    const cache = {};
+    let activeModel = null;
+    let baseRotX = 0.35, baseRotY = -0.45;
+    let targetScale = 1;
+
+    const loaderPill = document.getElementById('loaderPill');
+    const loaderTxt = document.getElementById('loaderTxt');
+
+    function mountModel(key, root) {
+      if (activeModel) stageGroup.remove(activeModel);
+      activeModel = root;
+      const cfg = catalog[key];
+      baseRotX = cfg.initRotX;
+      baseRotY = cfg.initRotY;
+      targetUserY = 0; targetUserX = 0;
+      activeModel.scale.setScalar(0.01);
+      stageGroup.add(activeModel);
+      loaderPill.classList.add('hide');
     }
 
-    const frameMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#b8b4aa'),
-      metalness: 0.92,
-      roughness: 0.22,
-      clearcoat: 0.55,
-      clearcoatRoughness: 0.18
-    });
+    window.loadShowcase = (key, clickedBtn) => {
+      const cfg = catalog[key];
+      if (!cfg) return;
+      document.getElementById('stageTitle').textContent = cfg.title;
+      document.getElementById('stageDesc').textContent = cfg.desc;
 
-    const bodyGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.52, 3.12, 0.24), {
-      depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 8
-    });
-    bodyGeo.center();
-    const bodyMesh = new THREE.Mesh(bodyGeo, frameMat);
-    phoneGroup.add(bodyMesh);
+      document.querySelectorAll('.dock .dock-btn').forEach((b, i) => {
+        const keys = ['watch', 'ferrari', 'sneaker'];
+        b.classList.toggle('active', keys[i] === key);
+      });
+      document.querySelectorAll('[data-sync]').forEach(b => {
+        b.classList.toggle('active', b.dataset.sync === key);
+      });
 
-    // Dynamic OLED Canvas Texture for the 3D Screen
-    const screenCanvas = document.createElement('canvas');
-    screenCanvas.width = 512; screenCanvas.height = 1024;
-    const ctx = screenCanvas.getContext('2d');
-    const screenTex = new THREE.CanvasTexture(screenCanvas);
-    screenTex.colorSpace = THREE.SRGBColorSpace;
+      if (cache[key]) { mountModel(key, cache[key]); return; }
 
-    const screenThemes = [
-      { bg1: '#1a120c', bg2: '#000000', accent: '#d49b6a', title: 'KILO', sub: 'Precision Roasted', metric: '94 pts · Single Origin' },
-      { bg1: '#e9edf2', bg2: '#ffffff', accent: '#0071e3', title: 'LINEN', sub: 'Effortless Home Care', metric: '$135 Flat Rate', darkText: true },
-      { bg1: '#1c0f08', bg2: '#050505', accent: '#ff6b00', title: 'MARROW', sub: 'Strength System', metric: '96% Completion' }
-    ];
+      loaderTxt.textContent = `Loading ${cfg.title} 3D…`;
+      loaderPill.classList.remove('hide');
 
-    function drawScreen(idx) {
-      const t = screenThemes[idx];
-      const g = ctx.createLinearGradient(0, 0, 0, 1024);
-      g.addColorStop(0, t.bg1); g.addColorStop(1, t.bg2);
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 1024);
+      gltfLoader.load(cfg.file, gltf => {
+        const wrapper = new THREE.Group();
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const normScale = cfg.scale / maxDim;
+        model.scale.setScalar(normScale);
+        model.position.set(-center.x * normScale, -center.y * normScale, -center.z * normScale);
+        wrapper.add(model);
+        cache[key] = wrapper;
+        mountModel(key, wrapper);
+      }, undefined, err => {
+        console.error(err);
+        loaderTxt.textContent = '3D model failed to load — refresh to retry';
+      });
+    };
 
-      // Dynamic Island
-      ctx.fillStyle = '#000';
-      ctx.beginPath(); ctx.roundRect(176, 36, 160, 40, 20); ctx.fill();
+    window.setRim = (hex, name, btn) => {
+      rimLight.color.set(hex);
+      document.getElementById('lightName').textContent = name;
+      document.querySelectorAll('.sw').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+    };
 
-      // Glow orb
-      const rad = ctx.createRadialGradient(256, 460, 20, 256, 460, 220);
-      rad.addColorStop(0, t.accent + '66'); rad.addColorStop(1, 'transparent');
-      ctx.fillStyle = rad; ctx.fillRect(0, 180, 512, 560);
-
-      // Typography
-      ctx.fillStyle = t.darkText ? '#1d1d1f' : '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.font = '700 68px -apple-system, Inter, sans-serif';
-      ctx.fillText(t.title, 256, 450);
-
-      ctx.fillStyle = t.darkText ? '#6e6e73' : '#a1a1a6';
-      ctx.font = '500 28px -apple-system, Inter, sans-serif';
-      ctx.fillText(t.sub, 256, 505);
-
-      // Pill badge
-      ctx.fillStyle = t.accent;
-      ctx.beginPath(); ctx.roundRect(116, 560, 280, 62, 31); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '600 24px -apple-system, Inter, sans-serif';
-      ctx.fillText(t.metric, 256, 600);
-
-      // Bottom glass cards
-      ctx.fillStyle = t.darkText ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.08)';
-      ctx.beginPath(); ctx.roundRect(42, 700, 428, 120, 26); ctx.fill();
-      ctx.beginPath(); ctx.roundRect(42, 840, 428, 110, 26); ctx.fill();
-
-      screenTex.needsUpdate = true;
-    }
-    drawScreen(0);
-
-    const screenGeo = new THREE.PlaneGeometry(1.38, 2.94);
-    const screenMat = new THREE.MeshPhysicalMaterial({
-      map: screenTex, roughness: 0.08, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.05
-    });
-    const screenMesh = new THREE.Mesh(screenGeo, screenMat);
-    screenMesh.position.z = 0.102;
-    phoneGroup.add(screenMesh);
-
-    // Back Camera Island (Pro 3-lens array)
-    const camBumpGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.62, 0.62, 0.14), {
-      depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 4
-    });
-    const camBump = new THREE.Mesh(camBumpGeo, frameMat);
-    camBump.position.set(-0.34, 1.04, -0.11);
-    phoneGroup.add(camBump);
-
-    const lensMat = new THREE.MeshPhysicalMaterial({ color: 0x050608, metalness: 0.9, roughness: 0.05, clearcoat: 1 });
-    const ringMat = new THREE.MeshStandardMaterial({ color: 0xd0cec8, metalness: 1, roughness: 0.2 });
-    [[-0.49, 1.19], [-0.49, 0.89], [-0.19, 1.04]].forEach(([lx, ly]) => {
-      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.05, 32), ringMat);
-      ring.rotation.x = Math.PI / 2; ring.position.set(lx, ly, -0.13);
-      const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.055, 32), lensMat);
-      glass.rotation.x = Math.PI / 2; glass.position.set(lx, ly, -0.135);
-      phoneGroup.add(ring, glass);
-    });
-
-    // Subtle Orbital Glass Ring & Floating Dust Particles
-    const haloGeo = new THREE.TorusGeometry(2.35, 0.008, 16, 120);
-    const haloMat = new THREE.MeshBasicMaterial({ color: 0x2997ff, transparent: true, opacity: 0.28 });
-    const halo = new THREE.Mesh(haloGeo, haloMat);
-    halo.rotation.x = Math.PI / 2.3;
-    phoneGroup.add(halo);
-
-    const pCount = 140;
-    const pPos = new Float32Array(pCount * 3);
-    for (let i = 0; i < pCount; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 14;
-      pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
-      pPos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1;
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.025, transparent: true, opacity: 0.45 }));
-    scene.add(particles);
-
-    // Interactive Drag-to-Orbit + Scroll Choreography
+    // Drag to Orbit 360°
     let isDragging = false, prevX = 0, prevY = 0;
     let userRotY = 0, userRotX = 0, targetUserY = 0, targetUserX = 0;
     let mouseX = 0, mouseY = 0;
@@ -526,24 +504,13 @@
       mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
       if (isDragging) {
         targetUserY += (e.clientX - prevX) * 0.009;
-        targetUserX = Math.max(-0.8, Math.min(0.8, targetUserX + (e.clientY - prevY) * 0.007));
+        targetUserX = Math.max(-0.9, Math.min(0.9, targetUserX + (e.clientY - prevY) * 0.007));
         prevX = e.clientX; prevY = e.clientY;
       }
     });
     window.addEventListener('pointerup', () => { isDragging = false; });
 
-    // Expose finish & screen switchers globally
-    window.setFinish = (hex, name, btn) => {
-      frameMat.color.set(hex);
-      document.getElementById('finishName').textContent = name;
-      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-      btn.classList.add('active');
-    };
-    window.setScreen = (idx, btn) => {
-      drawScreen(idx);
-      document.querySelectorAll('.s-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-    };
+    loadShowcase('watch');
 
     const clock = new THREE.Clock();
     function animate() {
@@ -552,24 +519,25 @@
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const sp = Math.min(1, window.scrollY / maxScroll);
 
-      // Choreograph 3D phone position & rotation based on scroll chapter
       const isMobile = window.innerWidth < 860;
-      const targetX = isMobile ? 0 : (sp < 0.15 ? 0 : (sp < 0.55 ? 1.55 : 0));
-      const targetY = sp < 0.15 ? -0.35 + Math.sin(t * 1.4) * 0.08 : (sp < 0.55 ? Math.sin(t * 1.4) * 0.07 : 0.4);
-      const targetZ = sp < 0.55 ? 0.35 : -1.4;
+      const targetX = isMobile ? 0 : (sp < 0.14 ? 0 : (sp < 0.56 ? 1.45 : 0));
+      const targetY = sp < 0.14 ? -0.18 + Math.sin(t * 1.2) * 0.06 : (sp < 0.56 ? Math.sin(t * 1.2) * 0.06 : 0.45);
+      const targetZ = sp < 0.56 ? 0.25 : -1.5;
 
-      phoneGroup.position.x += (targetX - phoneGroup.position.x) * 0.06;
-      phoneGroup.position.y += (targetY - phoneGroup.position.y) * 0.06;
-      phoneGroup.position.z += (targetZ - phoneGroup.position.z) * 0.06;
+      stageGroup.position.x += (targetX - stageGroup.position.x) * 0.06;
+      stageGroup.position.y += (targetY - stageGroup.position.y) * 0.06;
+      stageGroup.position.z += (targetZ - stageGroup.position.z) * 0.06;
+
+      if (activeModel) {
+        const s = activeModel.scale.x + (1 - activeModel.scale.x) * 0.09;
+        activeModel.scale.setScalar(s);
+      }
 
       userRotY += (targetUserY - userRotY) * 0.08;
       userRotX += (targetUserX - userRotX) * 0.08;
 
-      const scrollSpin = sp * Math.PI * 2.2;
-      phoneGroup.rotation.y = scrollSpin + userRotY + mouseX * 0.22 + Math.sin(t * 0.5) * 0.12;
-      phoneGroup.rotation.x = userRotX + mouseY * 0.14 - 0.08;
-      halo.rotation.z = t * 0.25;
-      particles.rotation.y = t * 0.03;
+      stageGroup.rotation.y = baseRotY + sp * Math.PI * 1.8 + userRotY + t * 0.22 + mouseX * 0.18;
+      stageGroup.rotation.x = baseRotX + userRotX + mouseY * 0.1;
 
       renderer.render(scene, camera);
     }
@@ -582,9 +550,8 @@
     });
   </script>
 
-  <!-- Configurator Script -->
   <script>
-    let base = 150, cur = 150;
+    let base = 250, cur = 250;
     window.pickBase = btn => {
       document.querySelectorAll('[data-base]').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected'); base = +btn.dataset.base; upd();
