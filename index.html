@@ -92,23 +92,28 @@
     /* Chapter 1: Hero */
     .chapter {
       min-height: 100vh; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 92px 0 42px;
+      justify-content: space-between; padding: 72px 0 28px;
     }
-    .hero-top { text-align: center; }
+    .hero-top {
+      text-align: center;
+      background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0) 100%);
+      padding: 6px 12px 18px;
+    }
     .kicker {
-      display: inline-block; font-size: 0.84rem; font-weight: 600;
-      letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue-hi); margin-bottom: 10px;
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-hi); margin-bottom: 6px;
     }
     h1 {
-      font-size: clamp(2.6rem, 6.8vw, 5.4rem);
-      font-weight: 700; letter-spacing: -0.045em; line-height: 1.02;
-      background: linear-gradient(180deg, #ffffff 30%, #9b9ba3 100%);
+      font-size: clamp(2.1rem, 5.2vw, 3.85rem);
+      font-weight: 700; letter-spacing: -0.045em; line-height: 1.04;
+      background: linear-gradient(180deg, #ffffff 35%, #b4b4bc 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      max-width: 15ch; margin: 0 auto 14px;
+      max-width: 18ch; margin: 0 auto 10px;
     }
     .hero-sub {
-      font-size: clamp(1rem, 1.9vw, 1.25rem); color: #b4b4bc;
-      max-width: 42ch; margin: 0 auto 24px;
+      font-size: clamp(0.92rem, 1.5vw, 1.06rem); color: #c7c7cf;
+      max-width: 48ch; margin: 0 auto 18px;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.85);
     }
     .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
@@ -362,6 +367,7 @@
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 
     const canvas = document.getElementById('webgl-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -407,7 +413,7 @@
     scene.environment = createCupertinoStudioEnv(renderer);
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.35, 5.7);
+    camera.position.set(0, 0.25, 7.1);
 
     // Restrained 3-Point Cinema Lighting (no harsh blowouts)
     const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.85);
@@ -442,11 +448,15 @@
     contactShadow.position.y = -1.38;
     scene.add(contactShadow);
 
-    // GLTF + Draco Loader
+    // GLTF + Draco + KTX2 Loader
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
+    const ktx2Loader = new KTX2Loader();
+    ktx2Loader.setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/basis/');
+    ktx2Loader.detectSupport(renderer);
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
+    gltfLoader.setKTX2Loader(ktx2Loader);
 
     const ferrariBodyMat = new THREE.MeshPhysicalMaterial({
       color: 0xcc1111, metalness: 0.9, roughness: 0.35, clearcoat: 1.0, clearcoatRoughness: 0.04
@@ -594,9 +604,9 @@
       const sp = Math.min(1, window.scrollY / maxScroll);
 
       const isMobile = window.innerWidth < 860;
-      const targetX = isMobile ? 0 : (sp < 0.14 ? 0 : (sp < 0.56 ? 1.45 : 0));
-      const targetY = sp < 0.14 ? -0.18 + Math.sin(t * 1.2) * 0.06 : (sp < 0.56 ? Math.sin(t * 1.2) * 0.06 : 0.45);
-      const targetZ = sp < 0.56 ? 0.25 : -1.5;
+      const targetX = isMobile ? 0 : (sp < 0.14 ? 0 : (sp < 0.56 ? 1.85 : 0));
+      const targetY = sp < 0.14 ? -0.45 + Math.sin(t * 1.2) * 0.05 : (sp < 0.56 ? -0.1 + Math.sin(t * 1.2) * 0.05 : 0.45);
+      const targetZ = sp < 0.56 ? 0.1 : -1.6;
 
       stageGroup.position.x += (targetX - stageGroup.position.x) * 0.06;
       stageGroup.position.y += (targetY - stageGroup.position.y) * 0.06;
