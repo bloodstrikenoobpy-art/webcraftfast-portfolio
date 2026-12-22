@@ -470,12 +470,12 @@
 
     const catalog = {
       watch: {
-        file: 'models/chronograph-watch.glb',
-        title: 'Chronograph Watch',
-        desc: 'Real physically-based sapphire crystal, brushed steel case, and precision dial running live at 60 FPS in WebGL.',
-        scale: 2.35,
-        initRotX: 0.35,
-        initRotY: -0.45
+        file: 'models/rolex.glb',
+        title: 'Luxury Timepiece',
+        desc: 'Fluted bezel, brushed steel & gold links, sapphire crystal, and high-contrast studio reflections running live at 60 FPS.',
+        scale: 2.55,
+        initRotX: 0.22,
+        initRotY: -0.35
       },
       ferrari: {
         file: 'models/ferrari.glb',
@@ -538,6 +538,21 @@
       gltfLoader.load(cfg.file, gltf => {
         const wrapper = new THREE.Group();
         const model = gltf.scene;
+
+        if (key === 'watch') {
+          model.traverse(node => {
+            if (node.isMesh && node.material) {
+              const mats = Array.isArray(node.material) ? node.material : [node.material];
+              mats.forEach(mat => {
+                if ('envMapIntensity' in mat) mat.envMapIntensity = 1.65;
+                if ('metalness' in mat && mat.metalness > 0.4) {
+                  mat.roughness = Math.max(0.08, (mat.roughness || 0.25) * 0.85);
+                }
+                mat.needsUpdate = true;
+              });
+            }
+          });
+        }
 
         if (key === 'ferrari') {
           const bodyMesh = model.getObjectByName('body');
