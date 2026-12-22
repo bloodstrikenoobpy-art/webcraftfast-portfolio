@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apex Exotic Fleet — 3D Luxury Car Rental Experience</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="../models/ferrari.glb" as="fetch" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -96,6 +98,7 @@
 <body>
   <div class="scroll-line" id="sLine"></div>
   <canvas id="c3d"></canvas>
+  <div id="loadPill" style="position:fixed;bottom:24px;right:24px;z-index:130;background:rgba(20,20,22,0.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.15);border-radius:980px;padding:8px 16px;font-size:0.78rem;color:#d2d2d7;transition:opacity 0.35s;">Loading 3D Ferrari… 0%</div>
 
   <header>
     <div class="nav">
@@ -211,6 +214,7 @@
 
     const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
     const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+    const lp = document.getElementById('loadPill');
     loader.load('../models/ferrari.glb', gltf => {
       const m = gltf.scene;
       const b = m.getObjectByName('body'); if(b) b.material = bodyMat;
@@ -219,6 +223,9 @@
       const box = new THREE.Box3().setFromObject(m); const sz = box.getSize(new THREE.Vector3()); const ct = box.getCenter(new THREE.Vector3());
       const s = 3.3 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s); m.position.set(-ct.x*s,-ct.y*s,-ct.z*s);
       stage.add(m);
+      if (lp) { lp.style.opacity = '0'; setTimeout(() => lp.remove(), 400); }
+    }, xhr => {
+      if (lp && xhr.total) lp.textContent = `Loading 3D Ferrari… ${Math.min(99, Math.round(xhr.loaded / xhr.total * 100))}%`;
     });
 
     window.paint = (hex, name, btn) => {
