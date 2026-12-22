@@ -96,23 +96,24 @@
     }
     .hero-top {
       text-align: left;
-      max-width: 520px;
+      width: 100%;
       margin: auto 0;
     }
+    .hero-inner { max-width: 560px; }
     .kicker {
       display: inline-block; font-size: 0.78rem; font-weight: 600;
       letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-hi); margin-bottom: 10px;
     }
     h1 {
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
-      font-weight: 700; letter-spacing: -0.045em; line-height: 1.03;
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      font-weight: 700; letter-spacing: -0.045em; line-height: 1.05;
       background: linear-gradient(180deg, #ffffff 35%, #a8a8b2 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      max-width: 13ch; margin: 0 0 14px;
+      margin: 0 0 14px;
     }
     .hero-sub {
-      font-size: clamp(0.96rem, 1.5vw, 1.12rem); color: #b4b4bc;
-      max-width: 40ch; margin: 0 0 24px;
+      font-size: clamp(0.96rem, 1.4vw, 1.1rem); color: #b4b4bc;
+      max-width: 44ch; margin: 0 0 24px;
     }
     .hero-cta { display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; }
 
@@ -230,12 +231,14 @@
     <!-- Hero -->
     <section class="chapter">
       <div class="container hero-top interactive">
-        <div class="kicker">Real-Time PBR WebGL · Studio Models</div>
-        <h1>$10,000 3D websites.<br/>For a fraction of the price.</h1>
-        <p class="hero-sub">Photorealistic, interactive 3D product showcases built with Three.js — delivered in 48 hours so your brand looks like Apple, Porsche, or Nike.</p>
-        <div class="hero-cta">
-          <a class="pill-btn" href="#pricing">Configure Your 3D Site</a>
-          <a class="pill-ghost" href="#inspect">Customize Lighting ↓</a>
+        <div class="hero-inner">
+          <div class="kicker">Real-Time PBR WebGL · Studio Models</div>
+          <h1>$10,000 3D websites.<br/>For a fraction of the price.</h1>
+          <p class="hero-sub">Photorealistic, interactive 3D product showcases built with Three.js — delivered in 48 hours so your brand looks like Apple, Porsche, or Nike.</p>
+          <div class="hero-cta">
+            <a class="pill-btn" href="#pricing">Configure Your 3D Site</a>
+            <a class="pill-ghost" href="#inspect">Customize Lighting ↓</a>
+          </div>
         </div>
       </div>
 
@@ -643,9 +646,9 @@
       const sp = Math.min(1, window.scrollY / maxScroll);
 
       const isMobile = window.innerWidth < 860;
-      const targetX = isMobile ? 0 : (sp < 0.56 ? 1.55 : 0);
+      const targetX = isMobile ? 0 : (sp < 0.56 ? 1.05 : 0);
       const targetY = sp < 0.56 ? 0.05 + Math.sin(t * 1.2) * 0.05 : 0.45;
-      const targetZ = sp < 0.56 ? 0.35 : -1.6;
+      const targetZ = sp < 0.56 ? 0.15 : -1.6;
 
       stageGroup.position.x += (targetX - stageGroup.position.x) * 0.06;
       stageGroup.position.y += (targetY - stageGroup.position.y) * 0.06;
