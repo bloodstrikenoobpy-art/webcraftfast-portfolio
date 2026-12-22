@@ -22,7 +22,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-      background: radial-gradient(circle at 50% 35%, #16171d 0%, #000000 72%);
+      background: #000000;
       color: var(--ink);
       line-height: 1.47;
       overflow-x: hidden;
@@ -89,33 +89,32 @@
     .interactive { pointer-events: auto; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-    /* Chapter 1: Hero */
+    /* Chapter 1: Hero (Clean Apple Split — Text Left, Full 3D Stage Right) */
     .chapter {
       min-height: 100vh; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 72px 0 28px;
+      justify-content: space-between; padding: 112px 0 32px;
     }
     .hero-top {
-      text-align: center;
-      background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0) 100%);
-      padding: 6px 12px 18px;
+      text-align: left;
+      max-width: 520px;
+      margin: auto 0;
     }
     .kicker {
       display: inline-block; font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-hi); margin-bottom: 6px;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-hi); margin-bottom: 10px;
     }
     h1 {
-      font-size: clamp(2.1rem, 5.2vw, 3.85rem);
-      font-weight: 700; letter-spacing: -0.045em; line-height: 1.04;
-      background: linear-gradient(180deg, #ffffff 35%, #b4b4bc 100%);
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 700; letter-spacing: -0.045em; line-height: 1.03;
+      background: linear-gradient(180deg, #ffffff 35%, #a8a8b2 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      max-width: 18ch; margin: 0 auto 10px;
+      max-width: 13ch; margin: 0 0 14px;
     }
     .hero-sub {
-      font-size: clamp(0.92rem, 1.5vw, 1.06rem); color: #c7c7cf;
-      max-width: 48ch; margin: 0 auto 18px;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.85);
+      font-size: clamp(0.96rem, 1.5vw, 1.12rem); color: #b4b4bc;
+      max-width: 40ch; margin: 0 0 24px;
     }
-    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-cta { display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; }
 
     /* Floating Model Dock at bottom of Hero */
     .dock-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -644,9 +643,9 @@
       const sp = Math.min(1, window.scrollY / maxScroll);
 
       const isMobile = window.innerWidth < 860;
-      const targetX = isMobile ? 0 : (sp < 0.14 ? 0 : (sp < 0.56 ? 1.85 : 0));
-      const targetY = sp < 0.14 ? -0.45 + Math.sin(t * 1.2) * 0.05 : (sp < 0.56 ? -0.1 + Math.sin(t * 1.2) * 0.05 : 0.45);
-      const targetZ = sp < 0.56 ? 0.1 : -1.6;
+      const targetX = isMobile ? 0 : (sp < 0.56 ? 1.55 : 0);
+      const targetY = sp < 0.56 ? 0.05 + Math.sin(t * 1.2) * 0.05 : 0.45;
+      const targetZ = sp < 0.56 ? 0.35 : -1.6;
 
       stageGroup.position.x += (targetX - stageGroup.position.x) * 0.06;
       stageGroup.position.y += (targetY - stageGroup.position.y) * 0.06;
