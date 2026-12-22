@@ -239,7 +239,7 @@
         <div class="dock" role="tablist">
           <button class="dock-btn active" onclick="loadShowcase('watch', this)">01 · Luxury Watch</button>
           <button class="dock-btn" onclick="loadShowcase('ferrari', this)">02 · Ferrari 458</button>
-          <button class="dock-btn" onclick="loadShowcase('sneaker', this)">03 · Sneaker</button>
+          <button class="dock-btn" onclick="loadShowcase('camera', this)">03 · Vintage Camera</button>
         </div>
         <div class="drag-hint">Drag anywhere to orbit 360° · Switch live 3D studio models above</div>
       </div>
@@ -265,7 +265,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="dock-btn active" data-sync="watch" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('watch')">Watch</button>
             <button class="dock-btn" data-sync="ferrari" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('ferrari')">Ferrari 458</button>
-            <button class="dock-btn" data-sync="sneaker" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('sneaker')">Sneaker</button>
+            <button class="dock-btn" data-sync="camera" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('camera')">Camera</button>
           </div>
         </div>
       </div>
@@ -448,6 +448,16 @@
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
+    const ferrariBodyMat = new THREE.MeshPhysicalMaterial({
+      color: 0xcc1111, metalness: 0.9, roughness: 0.35, clearcoat: 1.0, clearcoatRoughness: 0.04
+    });
+    const ferrariGlassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x11151c, metalness: 0.25, roughness: 0.05, transmission: 0.72, transparent: true, opacity: 0.85
+    });
+    const ferrariDetailsMat = new THREE.MeshStandardMaterial({
+      color: 0xd8dce3, metalness: 1.0, roughness: 0.25
+    });
+
     const catalog = {
       watch: {
         file: 'models/chronograph-watch.glb',
@@ -460,25 +470,25 @@
       ferrari: {
         file: 'models/ferrari.glb',
         title: 'Ferrari 458 Italia',
-        desc: 'Full automotive configurator-grade 3D model with metallic clearcoat paint, glass cockpit, and studio reflections.',
-        scale: 3.1,
-        initRotX: 0.14,
-        initRotY: 0.65
+        desc: 'Automotive configurator-grade 3D model with multi-layer clearcoat paint, smoked glass cockpit, and live rim reflections.',
+        scale: 3.35,
+        initRotX: 0.08,
+        initRotY: -0.78
       },
-      sneaker: {
-        file: 'models/sneaker.glb',
-        title: 'Studio Sneaker',
-        desc: 'E-commerce product-launch 3D sneaker with real stitched mesh, leather normals, and 360° customer inspection.',
-        scale: 2.5,
-        initRotX: 0.18,
-        initRotY: -0.6
+      camera: {
+        file: 'models/camera.glb',
+        title: 'Cinema Rangefinder Camera',
+        desc: 'Precision-sculpted brass, textured leather, and multi-coated optical glass lens — ideal for luxury product launches.',
+        scale: 2.45,
+        initRotX: 0.14,
+        initRotY: -0.55
       }
     };
 
     const cache = {};
     let activeModel = null;
+    let activeKey = 'watch';
     let baseRotX = 0.35, baseRotY = -0.45;
-    let targetScale = 1;
 
     const loaderPill = document.getElementById('loaderPill');
     const loaderTxt = document.getElementById('loaderTxt');
@@ -486,6 +496,7 @@
     function mountModel(key, root) {
       if (activeModel) stageGroup.remove(activeModel);
       activeModel = root;
+      activeKey = key;
       const cfg = catalog[key];
       baseRotX = cfg.initRotX;
       baseRotY = cfg.initRotY;
@@ -502,7 +513,7 @@
       document.getElementById('stageDesc').textContent = cfg.desc;
 
       document.querySelectorAll('.dock .dock-btn').forEach((b, i) => {
-        const keys = ['watch', 'ferrari', 'sneaker'];
+        const keys = ['watch', 'ferrari', 'camera'];
         b.classList.toggle('active', keys[i] === key);
       });
       document.querySelectorAll('[data-sync]').forEach(b => {
@@ -517,6 +528,18 @@
       gltfLoader.load(cfg.file, gltf => {
         const wrapper = new THREE.Group();
         const model = gltf.scene;
+
+        if (key === 'ferrari') {
+          const bodyMesh = model.getObjectByName('body');
+          if (bodyMesh) bodyMesh.material = ferrariBodyMat;
+          const glassMesh = model.getObjectByName('glass');
+          if (glassMesh) glassMesh.material = ferrariGlassMat;
+          ['rim_fl', 'rim_fr', 'rim_rr', 'rim_rl', 'trim'].forEach(n => {
+            const m = model.getObjectByName(n);
+            if (m) m.material = ferrariDetailsMat;
+          });
+        }
+
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
         const center = box.getCenter(new THREE.Vector3());
@@ -535,6 +558,10 @@
 
     window.setRim = (hex, name, btn) => {
       rimLight.color.set(hex);
+      if (activeKey === 'ferrari') {
+        const paintMap = { '#2997ff': '#143b7a', '#ff8c42': '#c45e1a', '#ff3b30': '#cc1111', '#ffffff': '#1c1d20' };
+        ferrariBodyMat.color.set(paintMap[hex] || '#cc1111');
+      }
       document.getElementById('lightName').textContent = name;
       document.querySelectorAll('.sw').forEach(s => s.classList.remove('active'));
       btn.classList.add('active');
