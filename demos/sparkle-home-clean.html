@@ -3,119 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SparklePro Home Cleaning — Instant Quote &amp; Same-Week Booking</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Linen &amp; Brass — Residential Home Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #f8fafc; --ink: #0f172a; --teal: #0d9488; --teal-dark: #115e59; --muted: #475569; }
+    :root {
+      --bg: #fafaf7;
+      --warm: #efece4;
+      --ink: #202521;
+      --muted: #666c65;
+      --olive: #3a4a3f;
+      --line: rgba(32, 37, 33, 0.13);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
-    .logo { font-weight: 800; font-size: 1.25rem; color: var(--teal-dark); }
-    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center; padding: 36px 0 56px; }
-    .pill { display: inline-block; background: #ccfbf1; color: var(--teal-dark); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px; }
-    h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
-    .hero p { color: var(--muted); margin-bottom: 22px; }
-    .trust { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 600; color: var(--teal-dark); }
-    .calc-card {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .calc-card h2 { font-size: 1.25rem; margin-bottom: 16px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 12px 0 6px; color: #334155; }
-    select, input {
-      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
-      font-size: 0.95rem; font-family: inherit;
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
-    .estimate {
-      margin: 18px 0; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px;
-      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+    header {
+      padding: 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
     }
-    .estimate strong { font-size: 1.7rem; color: var(--teal-dark); }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    nav { display: flex; gap: 26px; align-items: center; }
+    nav a { text-decoration: none; color: var(--ink); font-size: 0.9rem; }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 72px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      margin: 18px 0 22px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em { font-style: italic; color: var(--olive); }
+    .hero p { color: var(--muted); max-width: 42ch; margin-bottom: 28px; }
     .btn {
-      width: 100%; border: none; background: var(--teal); color: #fff; font-weight: 700;
-      padding: 13px; border-radius: 10px; font-size: 0.98rem; cursor: pointer;
+      display: inline-block;
+      background: var(--olive);
+      color: #fafaf7;
+      padding: 13px 26px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
     }
-    .btn:hover { background: var(--teal-dark); }
-    .msg { margin-top: 10px; font-size: 0.88rem; color: var(--teal-dark); font-weight: 600; display: none; }
-    .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 56px; }
-    .rev { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
-    .stars { color: #f59e0b; margin-bottom: 6px; }
-    .rev p { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
-    footer { text-align: center; padding: 28px 0 40px; color: var(--muted); font-size: 0.86rem; }
+    .btn:hover { background: var(--ink); }
+    .hero-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--warm); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Services Rituals */
+    .services { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .services h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      margin: 12px 0 36px;
+    }
+    .service-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 1.5fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .service-row h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 1.45rem;
+    }
+    .service-row p { color: var(--muted); max-width: 52ch; }
+
+    /* Estimate & Inquiry */
+    .estimate-sec {
+      padding: 72px 0;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+    }
+    .side-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--warm); }
+    .side-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .form-box h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+      margin: 10px 0 10px;
+    }
+    .form-box > p { color: var(--muted); margin-bottom: 28px; }
+    .field { margin-bottom: 22px; }
+    label { display: block; margin-bottom: 8px; }
+    select, input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--ink);
+      padding: 10px 2px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .quote-bar {
+      margin: 28px 0;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .quote-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2.3rem;
+      font-weight: 400;
+      color: var(--olive);
+    }
+    .confirm { display: none; margin-top: 16px; color: var(--olive); font-size: 0.94rem; }
+
+    /* Notes */
+    .notes {
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+    blockquote {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    footer {
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .service-row, .estimate-sec, .notes { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <div class="logo">SparklePro Cleaning</div>
-      <div style="font-weight: 600; color: var(--teal-dark);">Call/Text: (555) 890-4412</div>
+      <a class="logo" href="#">Linen &amp; Brass</a>
+      <nav>
+        <a href="#care">Services</a>
+        <a href="#estimate">Estimate</a>
+        <a href="#notes">Client Notes</a>
+      </nav>
     </header>
 
     <section class="hero">
       <div>
-        <span class="pill">★ 4.9 Rated · Insured &amp; Background-Checked</span>
-        <h1>A Spotless Home Without Lifting a Finger.</h1>
-        <p>Reliable recurring, deep, and move-out cleanings with eco-safe supplies and a 100% 24-hour re-clean guarantee.</p>
-        <div class="trust">
-          <span>✓ Flat-Rate Pricing</span>
-          <span>✓ No Hidden Fees</span>
-          <span>✓ Same-Week Slots</span>
-        </div>
+        <span class="mono">Insured · Plant-Based Supplies · Same Team Every Visit</span>
+        <h1>Consider your home <em>quietly, thoroughly</em> tended to.</h1>
+        <p>Thoughtful residential cleaning for busy households. We send the same two-person team every visit, use unscented botanical products, and never rush the details.</p>
+        <a class="btn" href="#estimate">Calculate Your Flat Rate</a>
       </div>
-
-      <div class="calc-card">
-        <h2>Get Your Instant Estimate</h2>
-        <label for="beds">Bedrooms</label>
-        <select id="beds" onchange="calc()">
-          <option value="1">1 Bedroom</option>
-          <option value="2" selected>2 Bedrooms</option>
-          <option value="3">3 Bedrooms</option>
-          <option value="4">4+ Bedrooms</option>
-        </select>
-
-        <label for="type">Cleaning Type</label>
-        <select id="type" onchange="calc()">
-          <option value="standard">Standard Clean</option>
-          <option value="deep">Deep Clean (+$55)</option>
-          <option value="move">Move-In / Move-Out (+$90)</option>
-        </select>
-
-        <label for="phone">Your Phone or Email</label>
-        <input id="phone" type="text" placeholder="(555) 123-4567 or you@email.com" />
-
-        <div class="estimate">
-          <span>Estimated Total</span>
-          <strong id="total">$135</strong>
-        </div>
-
-        <button class="btn" onclick="book()">Request This Slot →</button>
-        <div class="msg" id="confirmMsg">✓ Request received! We'll text you within 15 minutes to confirm your time.</div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85" alt="Calm sunlit minimalist living room" />
       </div>
     </section>
 
-    <section class="reviews">
-      <div class="rev"><div class="stars">★★★★★</div><p>"Best deep clean we've ever had. The kitchen looked brand new when we got home."</p><strong>— Sarah M.</strong></div>
-      <div class="rev"><div class="stars">★★★★★</div><p>"On time, super friendly, and transparent pricing. We switched to bi-weekly right away."</p><strong>— David K.</strong></div>
-      <div class="rev"><div class="stars">★★★★★</div><p>"Used them for our move-out clean and got 100% of our security deposit back."</p><strong>— Elena R.</strong></div>
+    <section class="services" id="care">
+      <span class="mono">How We Work</span>
+      <h2>Three considered ways we care for a home.</h2>
+
+      <div class="service-row">
+        <span class="mono">01</span>
+        <h3>Weekly &amp; Bi-Weekly Care</h3>
+        <p>Consistent upkeep of kitchens, baths, floors, glass, and linens — scheduled on the same weekday with the same dedicated team.</p>
+      </div>
+      <div class="service-row">
+        <span class="mono">02</span>
+        <h3>Seasonal Deep Reset</h3>
+        <p>Baseboards, window tracks, cabinet fronts, oven interiors, and grout lines. Built for spring refreshes or before hosting family.</p>
+      </div>
+      <div class="service-row">
+        <span class="mono">03</span>
+        <h3>Move-In Preparation</h3>
+        <p>Top-to-bottom sanitization of empty rooms, closets, and appliances so you unpack into a genuinely fresh space.</p>
+      </div>
     </section>
 
-    <footer>© 2026 SparklePro Home Cleaning — Demo Site Built by WebCraftFast</footer>
+    <section class="estimate-sec" id="estimate">
+      <div class="side-photo">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85" alt="Clean bright bathroom interior" />
+      </div>
+      <div class="form-box">
+        <span class="mono">Transparent Pricing</span>
+        <h2>Instant Home Estimate</h2>
+        <p>Select your home size and service level for an exact flat rate — no hourly surprises.</p>
+
+        <div class="field">
+          <label class="mono" for="beds">Bedrooms</label>
+          <select id="beds" onchange="updatePrice()">
+            <option value="1">1 Bedroom Apartment</option>
+            <option value="2" selected>2 Bedroom Home</option>
+            <option value="3">3 Bedroom Home</option>
+            <option value="4">4+ Bedroom Residence</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="mono" for="tier">Care Level</label>
+          <select id="tier" onchange="updatePrice()">
+            <option value="regular">Recurring Care</option>
+            <option value="deep">Seasonal Deep Reset (+$65)</option>
+            <option value="move">Move-In / Move-Out (+$110)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="mono" for="contact">Email or Mobile Number</label>
+          <input id="contact" type="text" placeholder="name@domain.com" />
+        </div>
+
+        <div class="quote-bar">
+          <span class="mono">Estimated Flat Rate</span>
+          <span class="quote-num" id="total">$145</span>
+        </div>
+
+        <button class="btn" onclick="submitReq()">Request Available Dates</button>
+        <div class="confirm" id="confirm">Thank you — we'll reply within the hour with our two earliest openings this week.</div>
+      </div>
+    </section>
+
+    <section class="notes" id="notes">
+      <div>
+        <blockquote>“Walking in on Thursday evenings feels like checking into a quiet boutique hotel. Not a single corner missed.”</blockquote>
+        <div class="mono">M. Alvarez · Hyde Park</div>
+      </div>
+      <div>
+        <blockquote>“They remember how we fold the linen throws and use zero harsh fragrances. Worth every penny.”</blockquote>
+        <div class="mono">C. &amp; D. Patel · South Congress</div>
+      </div>
+      <div>
+        <blockquote>“Booked a move-in reset before our furniture arrived. The kitchen cabinets looked brand new.”</blockquote>
+        <div class="mono">H. Lindholm · Clarksville</div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="mono">Linen &amp; Brass Home Care</span>
+      <span class="mono">Demo by Moss Web Design</span>
+    </footer>
   </div>
 
   <script>
-    function calc() {
+    function updatePrice() {
       const beds = parseInt(document.getElementById('beds').value, 10);
-      const type = document.getElementById('type').value;
-      let price = 85 + beds * 25;
-      if (type === 'deep') price += 55;
-      if (type === 'move') price += 90;
+      const tier = document.getElementById('tier').value;
+      let price = 95 + beds * 25;
+      if (tier === 'deep') price += 65;
+      if (tier === 'move') price += 110;
       document.getElementById('total').textContent = '$' + price;
     }
-    function book() {
-      document.getElementById('confirmMsg').style.display = 'block';
+    function submitReq() {
+      document.getElementById('confirm').style.display = 'block';
     }
-    calc();
+    updatePrice();
   </script>
 </body>
 </html>

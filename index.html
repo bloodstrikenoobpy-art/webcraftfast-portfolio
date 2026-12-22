@@ -3,257 +3,362 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fast, Modern Websites for Small Businesses — 48-Hour Delivery</title>
+  <title>Moss — Independent Web Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #121826;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --green: #34d399;
+      --paper: #f5f2eb;
+      --paper-2: #ede9df;
+      --ink: #161615;
+      --muted: #67635b;
+      --line: rgba(22, 22, 21, 0.14);
+      --accent: #1f3329;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
       line-height: 1.6;
-      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Header */
     header {
-      padding: 24px 0;
+      padding: 28px 0;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      gap: 20px;
+      flex-wrap: wrap;
     }
-    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    .badge {
+    .wordmark {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.55rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .wordmark span { font-style: italic; color: var(--muted); font-size: 1.15rem; margin-left: 8px; }
+    nav { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 100%; height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s ease;
+    }
+    nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    /* Hero */
+    .hero {
+      padding: clamp(56px, 9vw, 112px) 0 clamp(48px, 7vw, 84px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-kicker { margin-bottom: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+      margin-bottom: 40px;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-foot {
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 420px);
+      gap: 32px;
+      align-items: end;
+    }
+    .hero-note { color: var(--muted); font-size: 1.02rem; max-width: 44ch; }
+    .hero-actions { display: flex; gap: 24px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+    .btn-ink {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 13px 24px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background 0.2s ease;
+    }
+    .btn-ink:hover { background: var(--accent); }
+    .text-link {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      font-size: 0.92rem;
+    }
+
+    /* Section Header */
+    .sec-head {
+      padding: 44px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sec-head h2 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      letter-spacing: -0.02em;
+    }
+
+    /* Editorial Work Index */
+    .work-list { border-top: 1px solid var(--line); }
+    .work-item {
+      display: grid;
+      grid-template-columns: 64px minmax(260px, 1.05fr) 1fr;
+      gap: clamp(20px, 3vw, 44px);
+      padding: clamp(28px, 4vw, 44px) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .work-num { align-self: start; padding-top: 6px; }
+    .work-thumb {
+      display: block;
+      overflow: hidden;
+      background: var(--paper-2);
+      aspect-ratio: 16 / 10;
+    }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-item:hover .work-thumb img { transform: scale(1.035); }
+    .work-meta .mono { margin-bottom: 10px; display: block; }
+    .work-meta h3 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .work-meta p { color: var(--muted); margin-bottom: 20px; max-width: 46ch; font-size: 0.96rem; }
+    .work-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
-    .hero { padding: 72px 0 48px; text-align: center; max-width: 760px; margin: 0 auto; }
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-bottom: 18px;
-    }
-    .grad {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; }
-    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 600;
+      color: var(--ink);
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      font-size: 0.96rem;
+      font-weight: 500;
+      font-size: 0.92rem;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b0f19;
-    }
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 48px 0 20px;
-      letter-spacing: -0.02em;
-    }
-    .grid {
+
+    /* Rate Sheet */
+    .rates { padding: 32px 0 72px; }
+    .rate-table { border-top: 1px solid var(--line); }
+    .rate-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .preview-banner {
-      height: 160px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      position: relative;
-    }
-    .p-cafe { background: linear-gradient(135deg, #451a03, #92400e 60%, #d97706); }
-    .p-clean { background: linear-gradient(135deg, #064e3b, #0d9488 60%, #2dd4bf); }
-    .p-coach { background: linear-gradient(135deg, #1e1b4b, #4338ca 60%, #818cf8); }
-    .tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: rgba(0,0,0,0.4);
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
-      margin-bottom: 8px;
-    }
-    .preview-banner h3 { font-size: 1.35rem; font-weight: 800; }
-    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-    .card-body p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; flex: 1; }
-    .features { list-style: none; margin-bottom: 20px; font-size: 0.88rem; color: #d1d5db; }
-    .features li { margin-bottom: 6px; }
-    .features li::before { content: "✓ "; color: var(--green); font-weight: 700; }
-    .pricing-box {
-      margin: 56px 0;
-      background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(129,140,248,0.1));
-      border: 1px solid rgba(56,189,248,0.3);
-      border-radius: 18px;
-      padding: 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: 1.2fr 1.8fr auto;
       gap: 24px;
-      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
     }
-    .price-tier { background: rgba(11,15,25,0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-    .price-tier h4 { font-size: 1.05rem; margin-bottom: 6px; }
-    .price { font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
-    .price span { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .rate-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+    }
+    .rate-desc { color: var(--muted); font-size: 0.95rem; max-width: 52ch; }
+    .rate-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.05rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Contact Band */
+    .contact {
+      background: var(--ink);
+      color: var(--paper);
+      padding: clamp(44px, 6vw, 76px) clamp(24px, 5vw, 60px);
+      margin-bottom: 56px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .contact h2 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.08;
+    }
+    .contact h2 em { font-style: italic; color: #c7d6cc; }
+    .contact p { color: #b8b5ad; font-size: 0.96rem; margin-bottom: 22px; }
+    .btn-light {
+      display: inline-block;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 13px 24px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
     footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 36px 0 48px;
-      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 24px 0 44px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .hero-foot, .work-item, .rate-row, .contact { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
+      .work-num { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <div class="brand">WebCraft<span>Fast</span></div>
-      <div class="badge"><span class="dot"></span> Available for 48-Hour Projects</div>
+      <a class="wordmark" href="#">Moss <span>Web Design</span></a>
+      <nav>
+        <a href="#work">Selected Work</a>
+        <a href="#rates">Rates</a>
+        <a href="mailto:mossycrate2026@gmail.com">mossycrate2026@gmail.com</a>
+      </nav>
     </header>
 
     <section class="hero">
-      <h1>Modern, Mobile-Ready Websites Built in <span class="grad">48 Hours</span></h1>
-      <p>Clean design, fast load times, and built-in booking or quote forms — tailored for local businesses, creators, and startups. You see a live preview before you pay.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#demos">View Live Demos</a>
-        <a class="btn btn-secondary" href="#pricing">Simple Pricing</a>
+      <div class="hero-kicker">
+        <span class="mono">Independent Web Studio</span>
+        <span class="mono">Turnaround · 48 Hours</span>
+      </div>
+      <h1>Websites with <em>editorial restraint</em> for local businesses.</h1>
+      <div class="hero-foot">
+        <p class="hero-note">
+          Most small-business websites look like generic templates. I design fast, considered, mobile-first sites with real typography and zero bloat — and I send you a live preview before you pay a dollar.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-ink" href="mailto:mossycrate2026@gmail.com?subject=Website%20Preview%20Request">Request a Free Preview</a>
+          <a class="text-link" href="#work">See Demos ↓</a>
+        </div>
       </div>
     </section>
 
-    <h2 class="section-title" id="demos">Live Demo Projects</h2>
-    <div class="grid">
-      <article class="card">
-        <div class="preview-banner p-cafe">
-          <span class="tag">Local Business</span>
-          <h3>Roast &amp; Craft Cafe</h3>
-        </div>
-        <div class="card-body">
-          <p>Warm, inviting coffee shop site with interactive menu filtering, hours, location card, and mobile-first ordering CTA.</p>
-          <ul class="features">
-            <li>Interactive category menu filter</li>
-            <li>Mobile-friendly hours &amp; directions</li>
-            <li>Fast-loading single-page layout</li>
-          </ul>
-          <a class="btn btn-primary" href="demos/roast-craft-cafe.html" target="_blank">Open Live Demo →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="preview-banner p-clean">
-          <span class="tag">Home Services</span>
-          <h3>SparklePro Cleaning</h3>
-        </div>
-        <div class="card-body">
-          <p>Conversion-focused home service website with a live instant price estimator and quick booking request form.</p>
-          <ul class="features">
-            <li>Interactive instant quote calculator</li>
-            <li>Trust badges &amp; customer reviews</li>
-            <li>Lead-capture booking form</li>
-          </ul>
-          <a class="btn btn-primary" href="demos/sparkle-home-clean.html" target="_blank">Open Live Demo →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="preview-banner p-coach">
-          <span class="tag">Coach / SaaS</span>
-          <h3>Apex Performance</h3>
-        </div>
-        <div class="card-body">
-          <p>High-converting landing page for coaches, consultants, or indie products with clear offer tiers and FAQ accordion.</p>
-          <ul class="features">
-            <li>Clear 3-tier pricing breakdown</li>
-            <li>Interactive FAQ accordion</li>
-            <li>High-contrast conversion CTAs</li>
-          </ul>
-          <a class="btn btn-primary" href="demos/apex-coaching.html" target="_blank">Open Live Demo →</a>
-        </div>
-      </article>
-    </div>
-
-    <section class="pricing-box" id="pricing">
-      <div class="price-tier">
-        <h4>Starter Landing Page</h4>
-        <div class="price">$150 <span>one-time</span></div>
-        <ul class="features">
-          <li>1 custom mobile-ready page</li>
-          <li>Contact / quote form</li>
-          <li>Free hosting setup</li>
-          <li>Delivered in 24–48 hours</li>
-        </ul>
+    <section id="work">
+      <div class="sec-head">
+        <h2>Selected Demos</h2>
+        <span class="mono">03 Live Interactive Builds</span>
       </div>
-      <div class="price-tier">
-        <h4>Full Business Site</h4>
-        <div class="price">$250 <span>one-time</span></div>
-        <ul class="features">
-          <li>Multi-section + interactive tools</li>
-          <li>SEO &amp; Google Maps ready</li>
-          <li>Custom domain connection</li>
-          <li>2 rounds of fast revisions</li>
-        </ul>
+
+      <div class="work-list">
+        <article class="work-item">
+          <div class="work-num mono">01</div>
+          <a class="work-thumb" href="demos/roast-craft-cafe.html" target="_blank">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85" alt="Kilo and Grain Coffee Roasters" />
+          </a>
+          <div class="work-meta">
+            <span class="mono">Hospitality · Coffee Roastery &amp; Bakery</span>
+            <h3>Kilo &amp; Grain</h3>
+            <p>A Nordic-inspired coffee house site built around warm photography, a printed-style filterable menu, and clear neighborhood hours.</p>
+            <a class="work-link" href="demos/roast-craft-cafe.html" target="_blank">Open Live Site ↗</a>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div class="work-num mono">02</div>
+          <a class="work-thumb" href="demos/sparkle-home-clean.html" target="_blank">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85" alt="Linen and Brass Home Care" />
+          </a>
+          <div class="work-meta">
+            <span class="mono">Local Service · Residential Home Care</span>
+            <h3>Linen &amp; Brass</h3>
+            <p>A calm, hospitality-grade residential cleaning website with an interactive flat-rate quote estimator and minimal booking inquiry.</p>
+            <a class="work-link" href="demos/sparkle-home-clean.html" target="_blank">Open Live Site ↗</a>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div class="work-num mono">03</div>
+          <a class="work-thumb" href="demos/apex-coaching.html" target="_blank">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85" alt="Marrow Strength Studio" />
+          </a>
+          <div class="work-meta">
+            <span class="mono">Training · Private Strength Club</span>
+            <h3>Marrow</h3>
+            <p>An architectural, high-contrast studio page for coaches and independent gyms — structured membership tiers and clean FAQ drawers.</p>
+            <a class="work-link" href="demos/apex-coaching.html" target="_blank">Open Live Site ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="rates" id="rates">
+      <div class="sec-head">
+        <h2>Simple Rates</h2>
+        <span class="mono">Fixed Price · No Monthly Retainers</span>
+      </div>
+
+      <div class="rate-table">
+        <div class="rate-row">
+          <div class="rate-name">Custom Preview</div>
+          <div class="rate-desc">Send your business name, city, and what you offer. You get a real working preview link within 24 hours — zero obligation.</div>
+          <div class="rate-price">$0</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-name">Single-Page Site</div>
+          <div class="rate-desc">One tailored, mobile-ready page with your story, services or menu, contact form, and free permanent hosting setup.</div>
+          <div class="rate-price">$150</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-name">Full Business Site</div>
+          <div class="rate-desc">Multi-section build with interactive tools (quote calculator, menu filters, booking flow), custom domain setup, and two revision rounds.</div>
+          <div class="rate-price">$250</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div>
+        <h2>Want to see what your business could look like <em>by tomorrow?</em></h2>
       </div>
       <div>
-        <h3 style="margin-bottom: 10px; font-size: 1.35rem;">Want a free preview for your business?</h3>
-        <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 18px;">Send me your business name and what you offer. I'll send back a custom live preview within 24 hours — pay only if you love it.</p>
-        <a class="btn btn-primary" href="mailto:mossycrate2026@gmail.com?subject=Website%20Preview%20Request">Request a Preview</a>
+        <p>Email your business name and a link to your Instagram or Google Maps page. I'll reply with a custom live preview.</p>
+        <a class="btn-light" href="mailto:mossycrate2026@gmail.com?subject=Free%20Website%20Preview">mossycrate2026@gmail.com ↗</a>
       </div>
     </section>
 
     <footer>
-      © 2026 WebCraftFast · Fast, Modern Websites for Small Businesses · <a href="mailto:mossycrate2026@gmail.com" style="color: var(--accent); text-decoration: none;">mossycrate2026@gmail.com</a>
+      <span class="mono">© 2026 Moss Web Design</span>
+      <span class="mono">Available for December / January Bookings</span>
     </footer>
   </div>
 </body>
