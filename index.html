@@ -551,9 +551,24 @@
                 if ('metalness' in mat && mat.metalness > 0.4) {
                   mat.roughness = Math.max(0.08, (mat.roughness || 0.25) * 0.82);
                 }
-                if (node.name === 'fluo' && 'emissive' in mat) {
-                  mat.emissive = new THREE.Color('#4af2ff');
-                  mat.emissiveIntensity = 1.4;
+                if (node.name === 'glass' || (mat.name && mat.name.toLowerCase().includes('glass'))) {
+                  node.material = new THREE.MeshPhysicalMaterial({
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0.14,
+                    roughness: 0.03,
+                    metalness: 0.1,
+                    clearcoat: 1.0,
+                    clearcoatRoughness: 0.02,
+                    depthWrite: false
+                  });
+                  return;
+                }
+                if (node.name === 'fluo' || (mat.name && mat.name.toLowerCase().includes('fluo'))) {
+                  if ('emissive' in mat) {
+                    mat.emissive = new THREE.Color('#66ffbb');
+                    mat.emissiveIntensity = 1.5;
+                  }
                 }
                 mat.needsUpdate = true;
               });
