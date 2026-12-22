@@ -239,7 +239,7 @@
         <div class="dock" role="tablist">
           <button class="dock-btn active" onclick="loadShowcase('watch', this)">01 · Luxury Watch</button>
           <button class="dock-btn" onclick="loadShowcase('ferrari', this)">02 · Ferrari 458</button>
-          <button class="dock-btn" onclick="loadShowcase('camera', this)">03 · Vintage Camera</button>
+          <button class="dock-btn" onclick="loadShowcase('helmet', this)">03 · Cyber Helmet</button>
         </div>
         <div class="drag-hint">Drag anywhere to orbit 360° · Switch live 3D studio models above</div>
       </div>
@@ -265,7 +265,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="dock-btn active" data-sync="watch" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('watch')">Watch</button>
             <button class="dock-btn" data-sync="ferrari" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('ferrari')">Ferrari 458</button>
-            <button class="dock-btn" data-sync="camera" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('camera')">Camera</button>
+            <button class="dock-btn" data-sync="helmet" style="border:1px solid rgba(255,255,255,0.16);" onclick="loadShowcase('helmet')">Helmet</button>
           </div>
         </div>
       </div>
@@ -475,13 +475,13 @@
         initRotX: 0.08,
         initRotY: -0.78
       },
-      camera: {
-        file: 'models/camera.glb',
-        title: 'Cinema Rangefinder Camera',
-        desc: 'Precision-sculpted brass, textured leather, and multi-coated optical glass lens — ideal for luxury product launches.',
-        scale: 2.45,
-        initRotX: 0.14,
-        initRotY: -0.55
+      helmet: {
+        file: 'models/helmet.glb',
+        title: 'Cyber Visor Helmet',
+        desc: 'Iconic Khronos PBR showcase with glowing emissive visor, battle-worn micro-normals, and brushed titanium shell.',
+        scale: 2.35,
+        initRotX: 0.08,
+        initRotY: -0.35
       }
     };
 
@@ -513,7 +513,7 @@
       document.getElementById('stageDesc').textContent = cfg.desc;
 
       document.querySelectorAll('.dock .dock-btn').forEach((b, i) => {
-        const keys = ['watch', 'ferrari', 'camera'];
+        const keys = ['watch', 'ferrari', 'helmet'];
         b.classList.toggle('active', keys[i] === key);
       });
       document.querySelectorAll('[data-sync]').forEach(b => {
