@@ -3,246 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARROW — Kinetic Strength &amp; Conditioning</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <title>Marrow Ultra — Private Strength &amp; Conditioning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0e0e0d;
-      --surface: #171715;
-      --ink: #f2efe8;
-      --muted: #8b8880;
-      --accent: #ff4d2e;
-      --line: rgba(242, 239, 232, 0.14);
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --black: #000; --card: #161617; --ink: #f5f5f7; --muted: #86868b;
+      --orange: #ff6b00; --blue: #0071e3; --spring: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--ink); font-family: 'Archivo', sans-serif; line-height: 1.6; overflow-x: hidden; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); }
-    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      background: var(--black); color: var(--ink); line-height: 1.47;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 90;
+      background: rgba(0,0,0,0.78); backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav { max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; letter-spacing: 0.06em; font-size: 0.88rem; color: #fff; text-decoration: none; }
+    .brand span { color: var(--orange); }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-    header { padding: 22px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
-    .brand { font-family: 'Syne', sans-serif; font-weight: 800; letter-spacing: 0.14em; color: var(--ink); text-decoration: none; }
-    .brand span { color: var(--accent); }
-    nav { display: flex; gap: 24px; }
-    nav a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
-    nav a:hover { color: var(--ink); }
-
-    .hero { padding: 64px 0 48px; }
+    .hero { text-align: center; padding: 126px 24px 54px; }
+    .kicker { color: var(--orange); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.84rem; margin-bottom: 12px; }
     .hero h1 {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: clamp(3rem, 8vw, 6.4rem); line-height: 0.94; letter-spacing: -0.04em;
-      margin: 18px 0 32px;
+      font-size: clamp(2.9rem, 7.2vw, 5.5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 18px;
     }
-    .hero h1 em { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; color: var(--accent); }
-    .hero-img { aspect-ratio: 21 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
-    .hero-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%) contrast(1.1); display: block; }
+    .hero p { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.35rem); max-width: 38ch; margin: 0 auto 30px; }
+    .btn {
+      display: inline-block; background: var(--orange); color: #000; font-weight: 600;
+      padding: 12px 26px; border-radius: 980px; text-decoration: none; border: none; cursor: pointer;
+    }
 
-    /* Marquee */
-    .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; margin: 48px 0; background: var(--surface); }
-    .m-track { display: flex; gap: 40px; width: max-content; animation: mq 20s linear infinite; }
-    .m-item { font-family: 'Syne', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; display: flex; gap: 40px; white-space: nowrap; }
-    .m-item::after { content: "//"; color: var(--accent); }
-    @keyframes mq { to { transform: translateX(-50%); } }
+    /* Animated Activity Rings Section */
+    .rings-sec { padding: 72px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .rings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .r-card {
+      background: var(--card); border-radius: 26px; padding: 34px 24px; text-align: center;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .r-card svg { width: 132px; height: 132px; transform: rotate(-90deg); margin-bottom: 16px; }
+    .r-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 10; }
+    .r-fg { fill: none; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 314; stroke-dashoffset: 314; transition: stroke-dashoffset 1.3s var(--spring); }
+    .r-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+    .r-card p { color: var(--muted); font-size: 0.88rem; }
 
-    /* Animated Stat Counters */
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 24px 0 72px; border-bottom: 1px solid var(--line); }
-    .stat-num { font-family: 'Syne', sans-serif; font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 8px; }
-
-    /* Interactive Split Generator */
-    .gen { padding: 76px 0; border-bottom: 1px solid var(--line); }
-    .gen h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4.2vw, 3.2rem); margin: 10px 0 12px; letter-spacing: -0.03em; }
-    .controls { display: flex; flex-wrap: wrap; gap: 24px; margin: 28px 0 32px; }
-    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    /* Interactive Split Builder */
+    .gen { padding: 84px 0; }
+    .gen h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 12px; }
+    .pills { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 30px; }
     .pill {
-      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
-      background: transparent; color: var(--ink); cursor: pointer; font-family: inherit; font-weight: 500;
-      transition: all 0.25s var(--ease);
+      background: var(--card); border: 1.5px solid rgba(255,255,255,0.12); color: #fff;
+      padding: 10px 20px; border-radius: 980px; font-family: inherit; font-weight: 500; cursor: pointer;
+      transition: all 0.2s;
     }
-    .pill.active { background: var(--accent); border-color: var(--accent); color: #0e0e0d; font-weight: 700; }
+    .pill.on { background: #fff; color: #000; border-color: #fff; }
+    .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .d-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 24px;
+      transition: transform 0.3s var(--spring);
+    }
+    .d-card:hover { transform: translateY(-4px); }
+    .d-card h3 { font-size: 1.15rem; margin: 6px 0 12px; }
+    .d-card ul { list-style: none; color: var(--muted); font-size: 0.88rem; }
+    .d-card li { padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.06); }
 
-    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .day-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
-      animation: popIn 0.45s var(--ease) both;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease);
-    }
-    .day-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .day-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; margin: 8px 0 10px; }
-    .day-card ul { list-style: none; color: var(--muted); font-size: 0.88rem; }
-    .day-card li { padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-    @keyframes popIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-
-    .cta-bar {
-      margin: 64px 0; background: var(--accent); color: #0e0e0d; border-radius: 16px;
-      padding: clamp(28px, 5vw, 52px); display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 24px;
-    }
-    .cta-bar h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.8vw, 2.8rem); line-height: 1.05; }
-    .btn-dark {
-      background: #0e0e0d; color: var(--ink); padding: 14px 28px; border-radius: 999px;
-      text-decoration: none; font-weight: 700; display: inline-block;
-    }
-
-    @media (max-width: 760px) { .stats { grid-template-columns: 1fr; } .hero-img { aspect-ratio: 16/10; } }
+    @media (max-width: 780px) { .rings-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#">MARROW<span>.</span></a>
-      <nav>
-        <a href="#stats">Results</a>
-        <a href="#generator">Split Builder</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <span class="mono">Private Strength &amp; Conditioning · Remote &amp; In-Person</span>
-      <h1>Build <em>real</em> strength.<br/>Zero noise.</h1>
-      <div class="hero-img">
-        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85" alt="Marrow gym floor" />
-      </div>
-    </section>
-  </div>
-
-  <div class="marquee">
-    <div class="m-track">
-      <div class="m-item">Barbell Progression</div><div class="m-item">Weekly Video Form Review</div>
-      <div class="m-item">45-Minute Sessions</div><div class="m-item">Zero Fad Workouts</div>
-      <div class="m-item">Barbell Progression</div><div class="m-item">Weekly Video Form Review</div>
-      <div class="m-item">45-Minute Sessions</div><div class="m-item">Zero Fad Workouts</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">MARROW<span>ULTRA</span></a>
+      <a class="btn" style="padding:5px 14px; font-size:0.76rem;" href="#split">Build Plan</a>
     </div>
-  </div>
+  </header>
 
-  <div class="wrap">
-    <section class="stats" id="stats">
-      <div><div class="stat-num" data-target="12" data-suffix=" WK">0</div><div class="mono">Structured Progression Blocks</div></div>
-      <div><div class="stat-num" data-target="480" data-suffix="+">0</div><div class="mono">Athletes &amp; Busy Professionals</div></div>
-      <div><div class="stat-num" data-target="96" data-suffix="%">0</div><div class="mono">12-Week Completion Rate</div></div>
-    </section>
+  <section class="hero">
+    <div class="kicker">Marrow Performance System</div>
+    <h1>Strength engineered for real life.</h1>
+    <p>12-week barbell and conditioning blocks built for busy schedules. Measurable progression, weekly form review, zero guesswork.</p>
+    <a class="btn" href="#split">Preview Your Weekly Split</a>
+  </section>
 
-    <!-- Interactive Training Split Generator -->
-    <section class="gen" id="generator">
-      <span class="mono">Interactive Preview</span>
-      <h2>Generate your sample weekly split</h2>
-      <p style="color:var(--muted);">Pick your goal and schedule — see how we structure a real training week.</p>
-
-      <div class="controls">
-        <div>
-          <div class="mono">Primary Goal</div>
-          <div class="pill-row" id="goalPills">
-            <button class="pill active" onclick="setGoal('strength', this)">Strength</button>
-            <button class="pill" onclick="setGoal('hypertrophy', this)">Muscle &amp; Aesthetics</button>
-            <button class="pill" onclick="setGoal('conditioning', this)">Athletic Engine</button>
-          </div>
+  <section class="rings-sec" id="rings">
+    <div class="container">
+      <div class="rings-grid">
+        <div class="r-card">
+          <svg viewBox="0 0 120 120"><circle class="r-bg" cx="60" cy="60" r="50"/><circle class="r-fg" data-pct="0.96" stroke="#ff6b00" cx="60" cy="60" r="50"/></svg>
+          <h3>96% Completion</h3>
+          <p>Average 12-week block adherence across working professionals.</p>
         </div>
-        <div>
-          <div class="mono">Days / Week</div>
-          <div class="pill-row" id="dayPills">
-            <button class="pill" onclick="setDays(3, this)">3 Days</button>
-            <button class="pill active" onclick="setDays(4, this)">4 Days</button>
-          </div>
+        <div class="r-card">
+          <svg viewBox="0 0 120 120"><circle class="r-bg" cx="60" cy="60" r="50"/><circle class="r-fg" data-pct="0.88" stroke="#30d158" cx="60" cy="60" r="50"/></svg>
+          <h3>45-Min Sessions</h3>
+          <p>Focused compound work designed to fit before or after work.</p>
+        </div>
+        <div class="r-card">
+          <svg viewBox="0 0 120 120"><circle class="r-bg" cx="60" cy="60" r="50"/><circle class="r-fg" data-pct="0.92" stroke="#0a84ff" cx="60" cy="60" r="50"/></svg>
+          <h3>1-on-1 Review</h3>
+          <p>Weekly lift video feedback and automatic load adjustments.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="split-grid" id="splitGrid"></div>
-    </section>
-
-    <section class="cta-bar">
-      <div>
-        <h2>Ready for your 12-week block?</h2>
-        <p style="opacity:0.8; margin-top:6px;">$110/mo remote programming · $240/mo 1-on-1 coaching</p>
+  <section class="gen" id="split">
+    <div class="container">
+      <h2>Choose your training track.</h2>
+      <p style="color:var(--muted);">Tap a track to generate a live 4-day sample week.</p>
+      <div class="pills">
+        <button class="pill on" onclick="setTrack('strength', this)">Pure Strength</button>
+        <button class="pill" onclick="setTrack('muscle', this)">Lean Muscle</button>
+        <button class="pill" onclick="setTrack('engine', this)">Athletic Engine</button>
       </div>
-      <a class="btn-dark" href="#generator">Apply for Coaching →</a>
-    </section>
-  </div>
+      <div class="days" id="daysGrid"></div>
+    </div>
+  </section>
 
   <script>
-    // Animated stat counters on scroll
-    const statEls = document.querySelectorAll('.stat-num');
-    let counted = false;
-    const sio = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting) && !counted) {
-        counted = true;
-        statEls.forEach(el => {
-          const target = +el.dataset.target, suf = el.dataset.suffix || '';
-          const t0 = performance.now();
-          function step(now) {
-            const p = Math.min(1, (now - t0) / 1100);
-            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
-            if (p < 1) requestAnimationFrame(step);
-          }
-          requestAnimationFrame(step);
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) {
+        document.querySelectorAll('.r-fg').forEach(c => {
+          c.style.strokeDashoffset = 314 * (1 - +c.dataset.pct);
         });
       }
-    }, { threshold: 0.3 });
-    sio.observe(document.getElementById('stats'));
+    }, { threshold: 0.25 });
+    io.observe(document.getElementById('rings'));
 
-    // Interactive Split Generator
-    const splits = {
-      strength: {
-        3: [
-          { d: 'Day 01', t: 'Squat & Push', ex: ['Back Squat 4×5', 'Overhead Press 4×6', 'Bulgarian Split Squat 3×8', 'Weighted Plank 3×45s'] },
-          { d: 'Day 02', t: 'Hinge & Pull', ex: ['Trap Bar Deadlift 4×4', 'Weighted Pull-Ups 4×6', 'Chest-Supported Row 3×10', 'Face Pulls 3×15'] },
-          { d: 'Day 03', t: 'Full Body Power', ex: ['Incline Bench 4×6', 'Romanian Deadlift 3×8', 'Kettlebell Swings 4×15', 'Farmer Carries 4×40m'] }
-        ],
-        4: [
-          { d: 'Day 01', t: 'Lower Strength', ex: ['Back Squat 4×5', 'Romanian Deadlift 3×8', 'Walking Lunges 3×10', 'Hanging Leg Raise 3×12'] },
-          { d: 'Day 02', t: 'Upper Push/Pull', ex: ['Bench Press 4×5', 'Weighted Chin-Ups 4×6', 'DB Shoulder Press 3×10', 'Cable Row 3×12'] },
-          { d: 'Day 03', t: 'Posterior Chain', ex: ['Deadlift 4×3', 'Front Squat 3×6', 'Nordic Curl 3×8', 'Sled Push 6×20m'] },
-          { d: 'Day 04', t: 'Upper Volume', ex: ['Overhead Press 4×6', 'Pendlay Row 4×8', 'Weighted Dips 3×10', 'Zone 2 Row 20 min'] }
-        ]
-      },
-      hypertrophy: {
-        3: [
-          { d: 'Day 01', t: 'Upper A', ex: ['Incline DB Press 4×10', 'Lat Pulldown 4×10', 'Lateral Raises 4×15', 'Cable Curl + Tricep 3×12'] },
-          { d: 'Day 02', t: 'Lower A', ex: ['Hack Squat 4×10', 'Seated Leg Curl 4×12', 'Hip Thrust 3×10', 'Standing Calf Raise 4×15'] },
-          { d: 'Day 03', t: 'Full Body Pump', ex: ['Machine Chest Press 3×12', 'Chest-Supported Row 4×12', 'DB RDL 3×10', 'Rear Delt Fly 4×15'] }
-        ],
-        4: [
-          { d: 'Day 01', t: 'Upper Push', ex: ['Incline Bench 4×8', 'Seated DB Press 3×10', 'Cable Fly 3×14', 'Overhead Tricep Ext 4×12'] },
-          { d: 'Day 02', t: 'Lower Quad Focus', ex: ['Back Squat 4×8', 'Leg Press 3×12', 'Bulgarian Split Squat 3×10', 'Calf Raises 4×15'] },
-          { d: 'Day 03', t: 'Upper Pull', ex: ['Weighted Pull-Ups 4×8', 'Single-Arm DB Row 3×10', 'Face Pulls 4×15', 'Incline DB Curl 4×12'] },
-          { d: 'Day 04', t: 'Lower Hinge Focus', ex: ['Romanian Deadlift 4×8', 'Lying Leg Curl 4×12', 'Walking Lunges 3×12', 'Cable Crunch 4×15'] }
-        ]
-      },
-      conditioning: {
-        3: [
-          { d: 'Day 01', t: 'Strength + Engine', ex: ['Trap Bar Deadlift 4×5', 'Push Press 4×6', '12-Min Assault Bike Intervals', 'Core Circuit 3 Rounds'] },
-          { d: 'Day 02', t: 'Aerobic Base', ex: ['Zone 2 Run or Row 40 min', 'Mobility Flow 15 min', 'Copenhagen Planks 3×30s'] },
-          { d: 'Day 03', t: 'Kettlebell Complex', ex: ['KB Clean & Press 5×6', 'KB Front Squat 5×8', 'Sled Push/Pull 8×25m', 'Farmer Carries 4×50m'] }
-        ],
-        4: [
-          { d: 'Day 01', t: 'Lower + Sleds', ex: ['Front Squat 4×5', 'RDL 3×8', 'Heavy Sled Push 8×20m', 'Rowing Sprints 6×250m'] },
-          { d: 'Day 02', t: 'Upper + Carries', ex: ['Bench Press 4×6', 'Pull-Ups 4×8', 'KB Swings 5×20', 'Suitcase Carry 4×40m'] },
-          { d: 'Day 03', t: 'Zone 2 Aerobic', ex: ['45-Min Nasal-Breathing Run/Bike', 'Hip & Thoracic Mobility 15m'] },
-          { d: 'Day 04', t: 'Threshold Circuit', ex: ['5 Rounds: 400m Run', '15 Wall Balls', '12 DB Thrusters', '10 Burpee Box Jumps'] }
-        ]
-      }
+    const tracks = {
+      strength: [
+        { d: 'DAY 1', t: 'Lower Strength', ex: ['Back Squat 4×5', 'Romanian Deadlift 3×8', 'Walking Lunges 3×10', 'Hanging Leg Raise 3×12'] },
+        { d: 'DAY 2', t: 'Upper Force', ex: ['Bench Press 4×5', 'Weighted Chin-Ups 4×6', 'DB Overhead Press 3×10', 'Seated Cable Row 3×12'] },
+        { d: 'DAY 3', t: 'Posterior Chain', ex: ['Trap Bar Deadlift 4×3', 'Front Squat 3×6', 'Nordic Curl 3×8', 'Sled Push 6×20m'] },
+        { d: 'DAY 4', t: 'Upper Volume', ex: ['Overhead Press 4×6', 'Pendlay Row 4×8', 'Weighted Dips 3×10', 'Zone 2 Row 20m'] }
+      ],
+      muscle: [
+        { d: 'DAY 1', t: 'Upper Push', ex: ['Incline DB Press 4×8', 'Seated Shoulder Press 3×10', 'Cable Fly 3×14', 'Tricep Extension 4×12'] },
+        { d: 'DAY 2', t: 'Lower Quads', ex: ['Hack Squat 4×8', 'Leg Press 3×12', 'Split Squat 3×10', 'Calf Raise 4×15'] },
+        { d: 'DAY 3', t: 'Upper Pull', ex: ['Pull-Ups 4×8', 'Single-Arm Row 3×10', 'Face Pulls 4×15', 'Incline Curl 4×12'] },
+        { d: 'DAY 4', t: 'Lower Hinge', ex: ['RDL 4×8', 'Leg Curl 4×12', 'Hip Thrust 3×10', 'Cable Crunch 4×15'] }
+      ],
+      engine: [
+        { d: 'DAY 1', t: 'Power + Sleds', ex: ['Front Squat 4×5', 'Heavy Sled Push 8×20m', 'Rowing Sprints 6×250m', 'Core Circuit 3×'] },
+        { d: 'DAY 2', t: 'Upper + Carries', ex: ['Bench Press 4×6', 'Pull-Ups 4×8', 'KB Swings 5×20', 'Farmer Carries 4×40m'] },
+        { d: 'DAY 3', t: 'Zone 2 Aerobic', ex: ['45-Min Run or Bike', 'Thoracic & Hip Mobility 15m'] },
+        { d: 'DAY 4', t: 'Threshold', ex: ['5 Rounds: 400m Run', '15 Wall Balls', '12 DB Thrusters', '10 Box Jumps'] }
+      ]
     };
-    let curGoal = 'strength', curDays = 4;
-    function setGoal(g, btn) {
-      curGoal = g;
-      document.querySelectorAll('#goalPills .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderSplit();
-    }
-    function setDays(d, btn) {
-      curDays = d;
-      document.querySelectorAll('#dayPills .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderSplit();
-    }
-    function renderSplit() {
-      const data = splits[curGoal][curDays];
-      document.getElementById('splitGrid').innerHTML = data.map((item, i) =>
-        `<div class="day-card" style="animation-delay:${i * 70}ms"><span class="mono">${item.d}</span><h3>${item.t}</h3><ul>${item.ex.map(e => `<li>${e}</li>`).join('')}</ul></div>`
+    function setTrack(k, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+      if (btn) btn.classList.add('on');
+      document.getElementById('daysGrid').innerHTML = tracks[k].map(x =>
+        `<div class="d-card"><div style="color:var(--orange);font-size:0.75rem;font-weight:700;letter-spacing:0.06em;">${x.d}</div><h3>${x.t}</h3><ul>${x.ex.map(e => `<li>${e}</li>`).join('')}</ul></div>`
       ).join('');
     }
-    renderSplit();
+    setTrack('strength');
   </script>
 </body>
 </html>

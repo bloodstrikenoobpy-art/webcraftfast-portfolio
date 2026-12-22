@@ -3,673 +3,500 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moss Studio — Interactive Web Design</title>
+  <title>Moss Studio — Websites Engineered Like Flagship Products</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0d0c;
-      --surface: #141614;
-      --paper: #f2efe9;
-      --ink: #f4f1ea;
-      --muted: #8f8c84;
-      --line: rgba(244, 241, 234, 0.13);
-      --lime: #d8ff59;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --black: #000000;
+      --dark-card: #161617;
+      --white: #ffffff;
+      --light-bg: #f5f5f7;
+      --ink-dark: #f5f5f7;
+      --ink-muted: #86868b;
+      --ink-light: #1d1d1f;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --spring: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+      background: var(--black);
+      color: var(--ink-dark);
+      line-height: 1.47;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* Scroll progress hairline */
-    .scroll-bar {
-      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
-      background: var(--lime); z-index: 200; pointer-events: none;
-    }
-
-    /* Preloader curtain */
-    .preloader {
-      position: fixed; inset: 0; background: #070807; z-index: 999;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 32px clamp(20px, 4vw, 48px);
-      transition: transform 0.85s var(--ease), opacity 0.4s ease;
-    }
-    .preloader.done { transform: translateY(-100%); pointer-events: none; }
-    .pre-count {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(4rem, 14vw, 10rem);
-      font-weight: 800;
-      line-height: 0.9;
-      color: var(--lime);
-      letter-spacing: -0.04em;
-    }
-
-    /* Custom cursor (desktop only) */
-    .cursor-dot, .cursor-pill {
-      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 500;
-      transform: translate(-50%, -50%);
-      transition: opacity 0.2s ease, width 0.3s var(--ease), height 0.3s var(--ease), background 0.25s ease;
-    }
-    .cursor-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--lime);
-      mix-blend-mode: difference;
-    }
-    .cursor-pill {
-      padding: 8px 16px; border-radius: 999px; background: var(--lime); color: #0c0d0c;
-      font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase; opacity: 0;
-      white-space: nowrap;
-    }
-    .cursor-pill.active { opacity: 1; }
-    @media (hover: none), (max-width: 900px) {
-      .cursor-dot, .cursor-pill { display: none; }
-    }
-
-    /* Floating lerp preview card */
-    .float-preview {
-      position: fixed; top: 0; left: 0; width: 340px; aspect-ratio: 16 / 10;
-      pointer-events: none; z-index: 120; overflow: hidden; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.65);
-      opacity: 0; transform: translate(-50%, -50%) scale(0.84) rotate(-2deg);
-      transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
-    }
-    .float-preview.show { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-    .float-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    @media (hover: none), (max-width: 900px) { .float-preview { display: none; } }
-
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
-    .mono {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* Header */
+    /* Apple Frosted Sticky Nav */
     header {
-      position: sticky; top: 0; z-index: 80;
-      backdrop-filter: blur(14px);
-      background: rgba(12, 13, 12, 0.78);
-      border-bottom: 1px solid var(--line);
+      position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 100;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .nav-inner {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 18px 0; gap: 16px;
+    .nav-wrap {
+      max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .logo {
-      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem;
-      letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: none;
+    .brand { font-weight: 600; font-size: 0.94rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { font-size: 0.78rem; color: rgba(245,245,247,0.8); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--blue); color: #fff !important; padding: 5px 14px;
+      border-radius: 980px; font-size: 0.76rem !important; font-weight: 500;
     }
-    .logo span { color: var(--lime); }
-    nav { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-    nav a:hover { color: var(--ink); }
+    .nav-cta:hover { background: var(--blue-hover); }
 
-    /* Magnetic Button */
-    .magnetic {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 28px; border-radius: 999px;
-      background: var(--lime); color: #0c0d0c;
-      font-weight: 600; font-size: 0.94rem; text-decoration: none;
-      border: none; cursor: pointer;
-      transition: transform 0.25s var(--ease), background 0.25s ease;
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Apple Hero */
+    .hero {
+      padding: 132px 24px 64px;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, #1c1c22 0%, #000000 70%);
+    }
+    .eyebrow {
+      font-size: 1.05rem; font-weight: 600; color: #a1a1a6;
+      letter-spacing: -0.01em; margin-bottom: 10px;
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 0.9s var(--spring) 0.1s forwards;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7.2vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      max-width: 15ch;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #ffffff 30%, #a1a1a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0; transform: translateY(24px);
+      animation: fadeUp 1s var(--spring) 0.22s forwards;
+    }
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: var(--ink-muted);
+      max-width: 36ch;
+      margin: 0 auto 32px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 1s var(--spring) 0.36s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      opacity: 0; transform: translateY(16px);
+      animation: fadeUp 1s var(--spring) 0.48s forwards;
+    }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue); color: #fff; text-decoration: none;
+      padding: 12px 24px; border-radius: 980px; font-size: 1rem; font-weight: 500;
+      transition: background 0.2s, transform 0.25s var(--spring);
+    }
+    .btn-pill:hover { background: var(--blue-hover); transform: scale(1.02); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #2997ff; text-decoration: none; padding: 12px 22px;
+      border-radius: 980px; border: 1px solid rgba(41,151,255,0.45);
+      font-size: 1rem; font-weight: 500; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(41,151,255,0.1); border-color: #2997ff; }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* Scroll-Driven Sticky Cinema Hardware Stage (Signature Apple Effect) */
+    .cinema-track {
+      height: 190vh;
+      position: relative;
+      background: #000;
+    }
+    .cinema-sticky {
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .device-shell {
+      width: min(980px, 92vw);
+      aspect-ratio: 16 / 10;
+      border-radius: 26px;
+      background: #141416;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.15);
+      overflow: hidden;
+      position: relative;
+      transform-origin: center center;
       will-change: transform;
     }
-    .magnetic:hover { background: #e8ff8c; }
-    .magnetic-ghost {
-      background: transparent; color: var(--ink);
-      border: 1px solid var(--line);
+    .device-bar {
+      height: 36px; background: rgba(28,28,30,0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; padding: 0 16px; gap: 8px;
     }
-    .magnetic-ghost:hover { border-color: var(--lime); color: var(--lime); background: transparent; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+    .url-pill {
+      margin: 0 auto; font-size: 0.72rem; color: var(--ink-muted);
+      background: rgba(255,255,255,0.06); padding: 3px 16px; border-radius: 6px;
+    }
+    .device-screen {
+      position: relative; width: 100%; height: calc(100% - 36px); overflow: hidden;
+    }
+    .device-screen img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: opacity 0.45s var(--ease), transform 0.8s var(--spring);
+    }
+    .screen-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.72) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: clamp(20px, 4vw, 44px);
+    }
+    .screen-overlay h3 {
+      font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 6px;
+    }
+    .screen-overlay p { color: #d2d2d7; max-width: 48ch; font-size: 0.98rem; margin-bottom: 16px; }
 
-    /* Hero */
-    .hero {
-      padding: clamp(68px, 11vw, 132px) 0 clamp(56px, 8vw, 96px);
+    /* Apple Finish / Demo Selector Dots */
+    .switcher {
+      margin-top: 26px; display: flex; align-items: center; gap: 12px;
+      background: rgba(28,28,30,0.85); border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 16px; border-radius: 980px;
+    }
+    .sw-btn {
+      background: transparent; border: none; color: var(--ink-muted);
+      font-family: inherit; font-size: 0.84rem; font-weight: 500;
+      padding: 7px 14px; border-radius: 980px; cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .sw-btn.active { background: #fff; color: #000; }
+
+    /* Apple Light-Mode Bento Section */
+    .light-sec {
+      background: var(--light-bg);
+      color: var(--ink-light);
+      padding: clamp(80px, 11vw, 132px) 0;
+    }
+    .sec-title {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    .sec-lead {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: #6e6e73; max-width: 44ch; margin-bottom: 48px;
+    }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .b-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: clamp(26px, 3.5vw, 40px);
+      overflow: hidden;
       position: relative;
+      transition: transform 0.5s var(--spring), box-shadow 0.5s var(--spring);
     }
-    .hero-glow {
-      position: absolute; top: -60px; right: -100px; width: 520px; height: 520px;
-      background: radial-gradient(circle, rgba(216,255,89,0.12) 0%, rgba(12,13,12,0) 68%);
-      pointer-events: none; filter: blur(20px);
+    .b-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.07); }
+    .b-dark { background: #0d0d0f; color: #f5f5f7; }
+    .b-dark p { color: #a1a1a6; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+    .b-kicker { font-size: 0.82rem; font-weight: 600; color: #6e6e73; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+    .b-dark .b-kicker { color: #2997ff; }
+    .b-card h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 10px; }
+    .b-card p { color: #6e6e73; font-size: 0.96rem; }
+    .b-stat {
+      font-size: clamp(3.4rem, 7vw, 5.2rem); font-weight: 700; letter-spacing: -0.05em;
+      line-height: 1; margin: 16px 0 8px;
+      background: linear-gradient(135deg, #0071e3, #42a1ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .line-mask { overflow: hidden; display: block; }
-    .line-inner {
-      display: block;
-      transform: translateY(105%);
-      transition: transform 0.95s var(--ease);
+    .b-img {
+      margin-top: 24px; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9;
     }
-    body.loaded .line-inner { transform: translateY(0%); }
-    .d1 { transition-delay: 0.1s; }
-    .d2 { transition-delay: 0.22s; }
-    .d3 { transition-delay: 0.34s; }
+    .b-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--spring); }
+    .b-card:hover .b-img img { transform: scale(1.04); }
 
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.8rem, 7.6vw, 6.2rem);
-      line-height: 0.97;
-      letter-spacing: -0.035em;
-      margin: 22px 0 36px;
+    /* Apple Store Configurator Section */
+    .config-sec {
+      background: var(--black); color: var(--ink-dark);
+      padding: clamp(80px, 11vw, 132px) 0;
     }
-    h1 em {
-      font-family: 'Instrument Serif', serif;
-      font-weight: 400; font-style: italic;
-      color: var(--lime); letter-spacing: -0.01em;
+    .config-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: start;
     }
-    .hero-bottom {
-      display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
-      padding-top: 28px; border-top: 1px solid var(--line);
+    .opt-card {
+      width: 100%; text-align: left; background: var(--dark-card);
+      border: 1.5px solid rgba(255,255,255,0.12); border-radius: 18px;
+      padding: 20px 24px; margin-bottom: 14px; color: #fff; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-family: inherit; transition: border-color 0.2s, background 0.2s;
     }
-    .hero-copy { color: var(--muted); max-width: 48ch; font-size: 1.05rem; }
-    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .opt-card:hover { border-color: rgba(255,255,255,0.35); }
+    .opt-card.selected { border-color: var(--blue); background: rgba(0,113,227,0.1); }
+    .opt-card strong { font-size: 1.05rem; display: block; margin-bottom: 2px; }
+    .opt-card span { font-size: 0.86rem; color: var(--ink-muted); }
+    .opt-price { font-weight: 600; color: #f5f5f7 !important; white-space: nowrap; font-size: 0.96rem !important; }
 
-    /* Infinite Kinetic Marquee */
-    .marquee-wrap {
-      overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      padding: 18px 0; background: var(--surface);
+    .bag-card {
+      background: var(--dark-card); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 26px; padding: 34px; position: sticky; top: 80px;
     }
-    .marquee-track {
-      display: flex; gap: 48px; width: max-content;
-      animation: marquee 26s linear infinite;
+    .bag-total {
+      font-size: 3.4rem; font-weight: 700; letter-spacing: -0.04em;
+      line-height: 1; margin: 12px 0 6px;
     }
-    .marquee-track:hover { animation-play-state: paused; }
-    .marquee-item {
-      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
-      display: flex; align-items: center; gap: 48px; white-space: nowrap;
-    }
-    .marquee-item::after { content: "✦"; color: var(--lime); }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* Reveal on scroll */
-    .reveal {
-      opacity: 0; transform: translateY(36px);
-      transition: opacity 0.8s var(--ease), transform 0.85s var(--ease);
-    }
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s var(--spring), transform 0.85s var(--spring); }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    /* Interactive Project Showcase */
-    .section { padding: clamp(64px, 9vw, 112px) 0; }
-    .sec-head {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 42px;
-    }
-    .sec-head h2 {
-      font-family: 'Syne', sans-serif; font-weight: 700;
-      font-size: clamp(2rem, 4.4vw, 3.3rem); letter-spacing: -0.03em; line-height: 1.05;
-    }
-    .sec-head h2 em { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; color: var(--lime); }
-
-    .proj-list { border-top: 1px solid var(--line); }
-    .proj-row {
-      display: grid; grid-template-columns: 72px 1.2fr 1fr auto;
-      gap: 24px; align-items: center;
-      padding: 36px 12px; border-bottom: 1px solid var(--line);
-      text-decoration: none; color: inherit;
-      transition: background 0.35s var(--ease), padding-left 0.35s var(--ease);
-    }
-    .proj-row:hover { background: rgba(216, 255, 89, 0.04); padding-left: 24px; }
-    .proj-title {
-      font-family: 'Syne', sans-serif; font-weight: 700;
-      font-size: clamp(1.6rem, 3.2vw, 2.5rem); letter-spacing: -0.02em;
-      transition: color 0.25s ease;
-    }
-    .proj-row:hover .proj-title { color: var(--lime); }
-    .proj-desc { color: var(--muted); font-size: 0.94rem; }
-    .proj-arrow {
-      width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line);
-      display: grid; place-items: center; font-size: 1.15rem;
-      transition: transform 0.35s var(--ease), background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    }
-    .proj-row:hover .proj-arrow {
-      background: var(--lime); color: #0c0d0c; border-color: var(--lime);
-      transform: rotate(45deg);
-    }
-    .proj-mobile-img { display: none; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; margin-bottom: 14px; }
-
-    /* Interactive Before / After Redesign Slider */
-    .ba-box {
-      position: relative; width: 100%; height: 480px; border-radius: 16px;
-      overflow: hidden; border: 1px solid var(--line); user-select: none;
-      touch-action: none; cursor: ew-resize;
-    }
-    .ba-layer { position: absolute; inset: 0; }
-    .ba-before {
-      background: #e9e9e9; color: #222; font-family: Arial, sans-serif;
-      padding: 36px; display: flex; flex-direction: column; justify-content: center;
-    }
-    .ba-before .old-nav {
-      background: #2b4c7e; color: #fff; padding: 10px 16px; font-size: 0.85rem;
-      margin-bottom: 24px; display: flex; justify-content: space-between;
-    }
-    .ba-before h3 { font-size: 1.7rem; color: #1b365d; margin-bottom: 10px; }
-    .ba-before p { max-width: 44ch; font-size: 0.92rem; color: #555; margin-bottom: 16px; }
-    .ba-before .old-btn {
-      display: inline-block; background: #cc0000; color: #fff; padding: 10px 18px;
-      font-weight: bold; font-size: 0.85rem; width: fit-content;
-    }
-    .ba-after {
-      background: #111311;
-      clip-path: inset(0 0 0 50%);
-      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
-      padding: 40px; gap: 28px;
-    }
-    .ba-after h3 {
-      font-family: 'Instrument Serif', serif; font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 400; line-height: 1.05; color: var(--ink); margin: 12px 0 14px;
-    }
-    .ba-after h3 em { color: var(--lime); font-style: italic; }
-    .ba-after p { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
-    .ba-after .new-pill {
-      display: inline-block; padding: 10px 20px; border-radius: 999px;
-      background: var(--lime); color: #0c0d0c; font-weight: 600; font-size: 0.86rem;
-    }
-    .ba-after-img {
-      height: 360px; border-radius: 12px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-    .ba-after-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ba-tag {
-      position: absolute; top: 18px; padding: 6px 12px; border-radius: 999px;
-      font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em;
-      text-transform: uppercase; z-index: 10; pointer-events: none;
-    }
-    .ba-tag-l { left: 18px; background: rgba(0,0,0,0.72); color: #fff; }
-    .ba-tag-r { right: 18px; background: var(--lime); color: #0c0d0c; font-weight: 500; }
-    .ba-divider {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
-      background: var(--lime); z-index: 20; pointer-events: none;
-    }
-    .ba-knob {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--lime); color: #0c0d0c; font-weight: 700;
-      display: grid; place-items: center; box-shadow: 0 8px 28px rgba(0,0,0,0.5);
-    }
-
-    /* Interactive Scope & Price Builder */
-    .builder {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-      padding: clamp(24px, 4vw, 48px);
-      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 36px; align-items: center;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 10px; }
-    .chip {
-      padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line);
-      background: transparent; color: var(--ink); font-family: inherit; font-size: 0.9rem;
-      cursor: pointer; transition: all 0.25s var(--ease);
-    }
-    .chip:hover { border-color: var(--lime); }
-    .chip.on { background: var(--lime); color: #0c0d0c; border-color: var(--lime); font-weight: 600; }
-    .quote-panel {
-      background: #0c0d0c; border: 1px solid var(--line); border-radius: 14px; padding: 28px;
-    }
-    .big-price {
-      font-family: 'Syne', sans-serif; font-size: clamp(2.6rem, 5vw, 3.8rem);
-      font-weight: 800; color: var(--lime); line-height: 1; margin: 12px 0 8px;
-    }
     footer {
-      padding: 36px 0 56px; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      background: #000; border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 32px 0 48px; font-size: 0.8rem; color: var(--ink-muted);
     }
+    .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
     @media (max-width: 860px) {
-      .hero-bottom, .proj-row, .ba-after, .builder { grid-template-columns: 1fr; }
-      .proj-arrow { display: none; }
-      .proj-mobile-img { display: block; }
-      .ba-after-img { display: none; }
-      .ba-box { height: 390px; }
+      .span-7, .span-5, .span-6, .span-12 { grid-column: span 12; }
+      .config-grid { grid-template-columns: 1fr; }
+      .cinema-track { height: auto; padding: 32px 0 64px; }
+      .cinema-sticky { position: static; height: auto; }
+      .nav-links a:not(.nav-cta) { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-bar" id="scrollBar"></div>
-
-  <!-- Preloader -->
-  <div class="preloader" id="preloader">
-    <div class="mono">Moss Studio · Interactive Web Design</div>
-    <div class="pre-count" id="preCount">00</div>
-  </div>
-
-  <!-- Custom Cursor -->
-  <div class="cursor-dot" id="cDot"></div>
-  <div class="cursor-pill" id="cPill">VIEW ↗</div>
-
-  <!-- Floating Lerp Project Preview -->
-  <div class="float-preview" id="floatPreview">
-    <img id="floatImg" src="" alt="Live project preview" />
-  </div>
-
   <header>
-    <div class="wrap nav-inner">
-      <a class="logo" href="#">MOSS<span>.</span>STUDIO</a>
-      <nav>
-        <a href="#work">Interactive Demos</a>
-        <a href="#transform">Before / After</a>
-        <a href="#builder">Build a Quote</a>
-        <a class="magnetic" style="padding: 9px 18px; font-size: 0.84rem;" href="mailto:mossycrate2026@gmail.com?subject=Free%20Interactive%20Website%20Preview">Free Preview ↗</a>
-      </nav>
+    <div class="nav-wrap">
+      <a class="brand" href="#">Moss Studio</a>
+      <div class="nav-links">
+        <a href="#showcase">Live Demos</a>
+        <a href="#craft">Craft</a>
+        <a href="#configure">Pricing</a>
+        <a class="nav-cta" href="mailto:mossycrate2026@gmail.com?subject=Free%20Website%20Preview">Free Preview</a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-glow"></div>
-      <div class="wrap">
-        <span class="mono">Available for 48-Hour Builds · Preview Before You Pay</span>
-        <h1>
-          <span class="line-mask"><span class="line-inner d1">Websites people</span></span>
-          <span class="line-mask"><span class="line-inner d2">actually <em>remember</em></span></span>
-          <span class="line-mask"><span class="line-inner d3">&amp; click through.</span></span>
-        </h1>
-        <div class="hero-bottom">
-          <p class="hero-copy">
-            I design interactive, fluidly animated websites for local businesses, cafes, home services, and coaches — built in 48 hours at flat indie pricing.
-          </p>
-          <div class="hero-btns">
-            <a class="magnetic" href="#work" data-cursor="EXPLORE">Explore Live Demos ↓</a>
-            <a class="magnetic magnetic-ghost" href="#builder" data-cursor="PRICE">Estimate Your Site</a>
+  <section class="hero">
+    <div class="eyebrow">Moss Studio · Custom Web Design</div>
+    <h1>Websites engineered like flagship products.</h1>
+    <p class="hero-sub">Scroll-driven motion, instant load times, and clean precision for local businesses and modern brands. Delivered in 48 hours.</p>
+    <div class="hero-actions">
+      <a class="btn-pill" href="#configure">Configure Your Site</a>
+      <a class="btn-outline" href="#showcase">Explore Live Demos ›</a>
+    </div>
+  </section>
+
+  <!-- Scroll-Driven Sticky Cinema Showcase -->
+  <section class="cinema-track" id="showcase">
+    <div class="cinema-sticky">
+      <div class="device-shell" id="deviceShell">
+        <div class="device-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url-pill" id="demoUrl">kilo-roastery.demo</span>
+        </div>
+        <div class="device-screen">
+          <img id="demoImg" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85" alt="Demo showcase" />
+          <div class="screen-overlay">
+            <h3 id="demoTitle">Kilo Espresso</h3>
+            <p id="demoDesc">Scroll-driven specialty coffee launch page with interactive roast tasting specs and an instant pickup bag.</p>
+            <div><a class="btn-pill" id="demoLink" href="demos/roast-craft-cafe.html" target="_blank">Launch Live Demo ↗</a></div>
           </div>
         </div>
       </div>
-    </section>
 
-    <div class="marquee-wrap">
-      <div class="marquee-track">
-        <div class="marquee-item">48-Hour Turnaround</div>
-        <div class="marquee-item">Custom Motion &amp; Interactions</div>
-        <div class="marquee-item">Free Preview Before You Pay</div>
-        <div class="marquee-item">60FPS Mobile Performance</div>
-        <div class="marquee-item">Zero Monthly Hosting Fees</div>
-        <div class="marquee-item">48-Hour Turnaround</div>
-        <div class="marquee-item">Custom Motion &amp; Interactions</div>
-        <div class="marquee-item">Free Preview Before You Pay</div>
-        <div class="marquee-item">60FPS Mobile Performance</div>
-        <div class="marquee-item">Zero Monthly Hosting Fees</div>
+      <div class="switcher" role="tablist">
+        <button class="sw-btn active" onclick="pickDemo(0, this)">Kilo Espresso</button>
+        <button class="sw-btn" onclick="pickDemo(1, this)">Linen Home</button>
+        <button class="sw-btn" onclick="pickDemo(2, this)">Marrow Fitness</button>
       </div>
     </div>
+  </section>
 
-    <!-- Interactive Hover Showcase -->
-    <section class="section" id="work">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <span class="mono">01 / Live Interactive Builds</span>
-            <h2>Play with the <em>demos</em></h2>
+  <!-- Apple Light-Mode Bento Grid -->
+  <section class="light-sec" id="craft">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="sec-title">Built to feel effortless.</h2>
+        <p class="sec-lead">Every interaction is tuned for clarity, speed, and conversion — on every iPhone, Android, and desktop screen.</p>
+      </div>
+
+      <div class="bento">
+        <div class="b-card span-7 reveal">
+          <div class="b-kicker">Preview First</div>
+          <h3>See your exact website live before you pay.</h3>
+          <p>Send your business name and Google Maps or Instagram link. Within 24 hours, you get a real interactive preview link built specifically for your brand.</p>
+          <div class="b-img">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85" alt="Clean modern aesthetic" />
           </div>
-          <span class="mono">Hover to preview · Click to launch</span>
         </div>
 
-        <div class="proj-list">
-          <a class="proj-row reveal" href="demos/roast-craft-cafe.html" target="_blank"
-             data-img="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85"
-             data-cursor="LAUNCH ↗">
-            <span class="mono">01</span>
-            <div>
-              <img class="proj-mobile-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Kilo and Grain" />
-              <div class="proj-title">Kilo &amp; Grain</div>
-              <span class="mono">Coffee Roastery · Flavor Explorer + Live Order Bag</span>
-            </div>
-            <div class="proj-desc">Interactive single-origin flavor profile radar, rotating roastery seal, filterable menu, and slide-out pickup cart.</div>
-            <div class="proj-arrow">↗</div>
-          </a>
+        <div class="b-card b-dark span-5 reveal">
+          <div class="b-kicker">Turnaround</div>
+          <div class="b-stat">48h</div>
+          <h3>From first message to live launch.</h3>
+          <p style="margin-top: 10px;">Zero bloated agency timelines. Crisp hand-crafted code that loads in under half a second with free permanent hosting.</p>
+        </div>
 
-          <a class="proj-row reveal" href="demos/sparkle-home-clean.html" target="_blank"
-             data-img="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85"
-             data-cursor="LAUNCH ↗">
-            <span class="mono">02</span>
-            <div>
-              <img class="proj-mobile-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80" alt="Linen and Brass" />
-              <div class="proj-title">Linen &amp; Brass</div>
-              <span class="mono">Home Care · Room Inspector + Rolling Quote Calculator</span>
-            </div>
-            <div class="proj-desc">Interactive room-by-room visual checklist, tactile range sliders, add-on toggles, and live animated flat-rate pricing.</div>
-            <div class="proj-arrow">↗</div>
-          </a>
+        <div class="b-card b-dark span-5 reveal">
+          <div class="b-kicker">Interactive Demo</div>
+          <h3>Marrow Strength</h3>
+          <p>Obsidian dark-mode fitness studio with animated SVG activity rings and a live weekly split builder.</p>
+          <div style="margin-top: 20px;"><a class="btn-outline" href="demos/apex-coaching.html" target="_blank">Open Marrow ›</a></div>
+        </div>
 
-          <a class="proj-row reveal" href="demos/apex-coaching.html" target="_blank"
-             data-img="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85"
-             data-cursor="LAUNCH ↗">
-            <span class="mono">03</span>
-            <div>
-              <img class="proj-mobile-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80" alt="Marrow Strength" />
-              <div class="proj-title">Marrow Club</div>
-              <span class="mono">Strength Studio · Kinetic Stats + Live Split Generator</span>
-            </div>
-            <div class="proj-desc">Scroll-triggered counter stats, kinetic brutalist marquee, and an interactive weekly workout split builder.</div>
-            <div class="proj-arrow">↗</div>
-          </a>
+        <div class="b-card span-7 reveal">
+          <div class="b-kicker">Interactive Demo</div>
+          <h3>Linen Home Care</h3>
+          <p>Bright, ultra-clean residential cleaning experience with an interactive room-by-room inspector and Apple-Store-style flat-rate configurator.</p>
+          <div style="margin-top: 20px;"><a class="btn-pill" href="demos/sparkle-home-clean.html" target="_blank">Open Linen ›</a></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Interactive Before / After Transformation Slider -->
-    <section class="section" id="transform" style="padding-top: 12px;">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <span class="mono">02 / The Difference</span>
-            <h2>Drag to see the <em>upgrade</em></h2>
-          </div>
-          <span class="mono">Drag handle left &amp; right</span>
+  <!-- Apple Store Style Configurator -->
+  <section class="config-sec" id="configure">
+    <div class="container">
+      <div class="reveal" style="margin-bottom: 44px;">
+        <h2 class="sec-title">Configure your build.</h2>
+        <p class="sec-lead" style="color: var(--ink-muted); margin-bottom: 0;">Transparent flat-rate pricing. Zero monthly retainers.</p>
+      </div>
+
+      <div class="config-grid">
+        <div class="reveal">
+          <p style="font-weight: 600; margin-bottom: 14px; font-size: 1.05rem;">1. Choose your base site</p>
+          <button class="opt-card selected" data-group="base" data-price="150" onclick="selectBase(this)">
+            <div><strong>Flagship Landing Page</strong><span>Single-page Apple-style showcase with scroll motion &amp; mobile optimization</span></div>
+            <span class="opt-price">$150</span>
+          </button>
+          <button class="opt-card" data-group="base" data-price="250" onclick="selectBase(this)">
+            <div><strong>Full Business Site</strong><span>Multi-section build with bento grids, interactive tools &amp; 2 revision rounds</span></div>
+            <span class="opt-price">$250</span>
+          </button>
+
+          <p style="font-weight: 600; margin: 28px 0 14px; font-size: 1.05rem;">2. Add interactive upgrades</p>
+          <button class="opt-card" data-addon="40" onclick="toggleOpt(this)">
+            <div><strong>Interactive Quote / Booking Configurator</strong><span>Let customers calculate pricing or request slots right on the page</span></div>
+            <span class="opt-price">+$40</span>
+          </button>
+          <button class="opt-card" data-addon="25" onclick="toggleOpt(this)">
+            <div><strong>Custom Domain &amp; SSL Setup</strong><span>Connect your .com domain with free permanent HTTPS hosting</span></div>
+            <span class="opt-price">+$25</span>
+          </button>
+          <button class="opt-card" data-addon="50" onclick="toggleOpt(this)">
+            <div><strong>24-Hour Express Launch</strong><span>Priority overnight build and same-day revisions</span></div>
+            <span class="opt-price">+$50</span>
+          </button>
         </div>
 
-        <div class="ba-box reveal" id="baBox" data-cursor="DRAG ↔">
-          <span class="ba-tag ba-tag-l">Before · Typical Local Site</span>
-          <span class="ba-tag ba-tag-r">After · Moss Studio ($150)</span>
-
-          <div class="ba-layer ba-before">
-            <div class="old-nav">
-              <span><strong>MIKE'S BARBER SHOP LLC</strong></span>
-              <span>Home | About | Contact</span>
-            </div>
-            <h3>Welcome to Our Website!</h3>
-            <p>We have been providing quality haircuts since 2012. Please call our landline during business hours for appointments. Sorry, online booking is currently unavailable.</p>
-            <span class="old-btn">CLICK HERE TO CALL</span>
-          </div>
-
-          <div class="ba-layer ba-after" id="baAfter">
-            <div>
-              <span class="mono" style="color: var(--lime);">Eastside Barbershop · Est. 2012</span>
-              <h3>Precision cuts, <em>booked in ten seconds.</em></h3>
-              <p>Mobile-first layout, live barber availability, instant directions, and crisp photography that turns Google Maps clicks into booked chairs.</p>
-              <span class="new-pill">Book a Chair →</span>
-            </div>
-            <div class="ba-after-img">
-              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Modern editorial studio aesthetic" />
-            </div>
-          </div>
-
-          <div class="ba-divider" id="baDivider">
-            <div class="ba-knob">↔</div>
-          </div>
+        <div class="bag-card reveal">
+          <div style="font-size: 0.84rem; color: var(--ink-muted); font-weight: 500;">Estimated One-Time Total</div>
+          <div class="bag-total" id="totalPrice">$150</div>
+          <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 24px;">Includes a custom live preview before any payment.</p>
+          <a class="btn-pill" id="orderLink" style="width: 100%; justify-content: center;" href="mailto:mossycrate2026@gmail.com?subject=Flagship%20Website%20Preview%20($150)">Request Free Preview</a>
+          <p style="color: var(--ink-muted); font-size: 0.78rem; text-align: center; margin-top: 14px;">mossycrate2026@gmail.com</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Interactive Scope & Price Builder -->
-    <section class="section" id="builder">
-      <div class="wrap">
-        <div class="builder reveal">
-          <div>
-            <span class="mono">03 / Interactive Scope Builder</span>
-            <h2 style="font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.6vw, 2.7rem); margin: 10px 0 8px; line-height: 1.08;">Configure your build</h2>
-            <p style="color: var(--muted); font-size: 0.95rem;">Toggle the features you want — no hidden retainers, and I always send a live working preview before you pay.</p>
-
-            <div class="chips" id="chipGroup">
-              <button class="chip on" data-price="150" data-locked="true">Custom Mobile Site ($150)</button>
-              <button class="chip on" data-price="0" data-locked="true">Free Hosting Setup ($0)</button>
-              <button class="chip" data-price="40">Interactive Tool / Calculator (+$40)</button>
-              <button class="chip" data-price="35">Custom Animations &amp; Motion (+$35)</button>
-              <button class="chip" data-price="25">Custom Domain Connection (+$25)</button>
-              <button class="chip" data-price="50">24-Hour Express Delivery (+$50)</button>
-            </div>
-          </div>
-
-          <div class="quote-panel">
-            <span class="mono">Estimated Flat Rate</span>
-            <div class="big-price" id="builderPrice">$150</div>
-            <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 22px;" id="builderNote">Includes live preview first. Pay only if you love it.</p>
-            <a class="magnetic" id="sendScopeBtn" style="width: 100%; justify-content: center;" href="mailto:mossycrate2026@gmail.com?subject=Website%20Quote%20($150)">Request Free Preview ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="wrap">
-    <footer>
-      <span class="mono">© 2026 Moss Studio · mossycrate2026@gmail.com</span>
-      <span class="mono">Built for Speed &amp; Conversion</span>
-    </footer>
-  </div>
+  <footer>
+    <div class="container foot-in">
+      <span>Copyright © 2026 Moss Studio. All rights reserved.</span>
+      <span>mossycrate2026@gmail.com</span>
+    </div>
+  </footer>
 
   <script>
-    // 1. Fast Preloader Counter (00 -> 100)
-    const pre = document.getElementById('preloader');
-    const preCount = document.getElementById('preCount');
-    let pct = 0;
-    const preTimer = setInterval(() => {
-      pct += Math.floor(Math.random() * 18) + 12;
-      if (pct >= 100) {
-        pct = 100;
-        preCount.textContent = '100';
-        clearInterval(preTimer);
-        setTimeout(() => {
-          pre.classList.add('done');
-          document.body.classList.add('loaded');
-        }, 160);
-      } else {
-        preCount.textContent = String(pct).padStart(2, '0');
-      }
-    }, 45);
-
-    // 2. Scroll Progress Bar
-    const scrollBar = document.getElementById('scrollBar');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      scrollBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
-    }, { passive: true });
-
-    // 3. Smooth Lerp Custom Cursor + Floating Project Preview
-    const cDot = document.getElementById('cDot');
-    const cPill = document.getElementById('cPill');
-    const floatPreview = document.getElementById('floatPreview');
-    const floatImg = document.getElementById('floatImg');
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let px = mx, py = my, fx = mx, fy = my;
-
-    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-
-    function tick() {
-      px += (mx - px) * 0.22;
-      py += (my - py) * 0.22;
-      fx += (mx - fx) * 0.11;
-      fy += (my - fy) * 0.11;
-      cDot.style.left = px + 'px';
-      cDot.style.top = py + 'px';
-      cPill.style.left = (px + 26) + 'px';
-      cPill.style.top = (py - 22) + 'px';
-      floatPreview.style.left = (fx + 190) + 'px';
-      floatPreview.style.top = fy + 'px';
-      requestAnimationFrame(tick);
+    // Scroll-driven sticky perspective & scale animation (Apple Keynote style)
+    const track = document.querySelector('.cinema-track');
+    const shell = document.getElementById('deviceShell');
+    function onScroll() {
+      if (window.innerWidth <= 860) { shell.style.transform = 'none'; return; }
+      const rect = track.getBoundingClientRect();
+      const total = track.offsetHeight - window.innerHeight;
+      const progress = Math.max(0, Math.min(1, -rect.top / (total || 1)));
+      const scale = 0.84 + progress * 0.16;
+      const tilt = (1 - progress) * 14;
+      shell.style.transform = `perspective(1400px) rotateX(${tilt}deg) scale(${scale})`;
     }
-    tick();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    document.querySelectorAll('[data-cursor]').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cPill.textContent = el.dataset.cursor;
-        cPill.classList.add('active');
-      });
-      el.addEventListener('mouseleave', () => cPill.classList.remove('active'));
-    });
-
-    document.querySelectorAll('.proj-row').forEach(row => {
-      row.addEventListener('mouseenter', () => {
-        floatImg.src = row.dataset.img;
-        floatPreview.classList.add('show');
-      });
-      row.addEventListener('mouseleave', () => floatPreview.classList.remove('show'));
-    });
-
-    // 4. Magnetic Buttons
-    document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
-        btn.style.transform = `translate(${dx}px, ${dy}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
-    });
-
-    // 5. Scroll Reveal Observer
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // 6. Interactive Before / After Slider
-    const baBox = document.getElementById('baBox');
-    const baAfter = document.getElementById('baAfter');
-    const baDivider = document.getElementById('baDivider');
-    let dragging = false;
-
-    function setSlider(clientX) {
-      const r = baBox.getBoundingClientRect();
-      const pct = Math.max(5, Math.min(95, ((clientX - r.left) / r.width) * 100));
-      baAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
-      baDivider.style.left = pct + '%';
+    // Demo Switcher
+    const demos = [
+      { url: 'kilo-espresso.demo', title: 'Kilo Espresso', desc: 'Scroll-driven specialty coffee launch page with interactive roast tasting specs and an instant pickup bag.', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85', link: 'demos/roast-craft-cafe.html' },
+      { url: 'linen-home.demo', title: 'Linen Home Care', desc: 'Crisp Apple-white residential cleaning site with a room-by-room inspector and live flat-rate configurator.', img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85', link: 'demos/sparkle-home-clean.html' },
+      { url: 'marrow-club.demo', title: 'Marrow Fitness', desc: 'Obsidian dark-mode training studio with animated SVG activity rings and a live weekly split builder.', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85', link: 'demos/apex-coaching.html' }
+    ];
+    function pickDemo(i, btn) {
+      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = demos[i], img = document.getElementById('demoImg');
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = d.img;
+        document.getElementById('demoUrl').textContent = d.url;
+        document.getElementById('demoTitle').textContent = d.title;
+        document.getElementById('demoDesc').textContent = d.desc;
+        document.getElementById('demoLink').href = d.link;
+        img.style.opacity = 1;
+      }, 200);
     }
-    baBox.addEventListener('pointerdown', e => { dragging = true; setSlider(e.clientX); });
-    window.addEventListener('pointermove', e => { if (dragging) setSlider(e.clientX); });
-    window.addEventListener('pointerup', () => { dragging = false; });
 
-    // 7. Interactive Scope & Rolling Price Builder
-    const priceEl = document.getElementById('builderPrice');
-    const sendBtn = document.getElementById('sendScopeBtn');
-    let currentDisplayPrice = 150;
-
-    function animatePrice(target) {
-      const start = currentDisplayPrice;
-      const startTime = performance.now();
+    // Configurator with smooth rolling number
+    let basePrice = 150, shown = 150;
+    function selectBase(btn) {
+      document.querySelectorAll('[data-group="base"]').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      basePrice = +btn.dataset.price;
+      updateTotal();
+    }
+    function toggleOpt(btn) { btn.classList.toggle('selected'); updateTotal(); }
+    function updateTotal() {
+      let addons = 0;
+      const items = [document.querySelector('[data-group="base"].selected strong').textContent];
+      document.querySelectorAll('[data-addon].selected').forEach(b => {
+        addons += +b.dataset.addon;
+        items.push(b.querySelector('strong').textContent);
+      });
+      const target = basePrice + addons;
+      const start = shown, t0 = performance.now();
       function step(now) {
-        const t = Math.min(1, (now - startTime) / 360);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const val = Math.round(start + (target - start) * eased);
-        priceEl.textContent = '$' + val;
-        if (t < 1) requestAnimationFrame(step);
-        else currentDisplayPrice = target;
+        const p = Math.min(1, (now - t0) / 300);
+        document.getElementById('totalPrice').textContent = '$' + Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else shown = target;
       }
       requestAnimationFrame(step);
+      const body = encodeURIComponent('Hi! I would like a free website preview.\n\nSelected:\n- ' + items.join('\n- ') + '\nEstimated total: $' + target + '\n\nMy business name & link:');
+      document.getElementById('orderLink').href = `mailto:mossycrate2026@gmail.com?subject=Website%20Preview%20($${target})&body=${body}`;
     }
 
-    document.querySelectorAll('#chipGroup .chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        if (chip.dataset.locked === 'true') return;
-        chip.classList.toggle('on');
-        let total = 0;
-        const selected = [];
-        document.querySelectorAll('#chipGroup .chip.on').forEach(c => {
-          total += parseInt(c.dataset.price, 10);
-          selected.push(c.textContent);
-        });
-        animatePrice(total);
-        const body = encodeURIComponent('Hi! I would like a free website preview.\n\nSelected options:\n- ' + selected.join('\n- ') + '\nEstimated total: $' + total + '\n\nMy business name & link:');
-        sendBtn.href = `mailto:mossycrate2026@gmail.com?subject=Website%20Preview%20Request%20($${total})&body=${body}`;
-      });
-    });
+    // Scroll reveal
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 </body>
 </html>
