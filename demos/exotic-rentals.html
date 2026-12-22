@@ -47,8 +47,8 @@
     .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(28px,5vw,68px)}
 
     /* Split Hero */
-    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:110px 0 32px}
-    .hero-in{max-width:540px;margin:auto 0}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:110px 0 32px;background:linear-gradient(90deg,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.35) 48%,rgba(0,0,0,0) 78%)}
+    .hero-in{max-width:520px;margin:auto 0}
     .kicker{color:#ff453a;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
     h1{
       font-size:clamp(2.5rem,5vw,4.3rem);font-weight:700;letter-spacing:-0.045em;line-height:1.03;
@@ -130,6 +130,10 @@
             <button class="sw" style="background:#143b7a" onclick="paint('#143b7a','Blu Tour de France',this)"></button>
             <button class="sw" style="background:#c4c7ce" onclick="paint('#c4c7ce','Argento Nürburgring',this)"></button>
           </div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+            <button class="btn-g" style="padding:7px 14px;font-size:0.78rem;cursor:pointer;font-family:inherit;background:rgba(255,255,255,0.18);" id="envSunset" onclick="setEnv('sunset')">IRL Golden Hour</button>
+            <button class="btn-g" style="padding:7px 14px;font-size:0.78rem;cursor:pointer;font-family:inherit;" id="envStudio" onclick="setEnv('studio')">IRL Auto Studio</button>
+          </div>
         </div>
       </div>
       <div style="text-align:center;font-size:0.74rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Drag 3D Ferrari 458 to inspect 360° · Scroll to reserve</div>
@@ -186,80 +190,68 @@
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
     const canvas = document.getElementById('c3d');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.92;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050609);
-    scene.fog = new THREE.FogExp2(0x050609, 0.068);
-
-    const env = new THREE.Scene(); env.background = new THREE.Color(0x040508);
-    const sb = (w,h,c,m,p,r)=>{const x=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(m),side:THREE.DoubleSide}));x.position.set(...p);x.rotation.set(...r);env.add(x);};
-    sb(14,3.2,0xffffff,4.4,[0,7.5,1.5],[Math.PI/2,0,0]);
-    sb(2.2,10,0xdce8ff,3.6,[-7.5,1.5,2.5],[0,Math.PI/2.2,0]);
-    sb(2.0,9,0xffe6cc,2.6,[7.5,1,2],[0,-Math.PI/2.2,0]);
-    sb(12,1.6,0xff5a4f,2.6,[0,3.5,-7.5],[0,0,0]);
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.025).texture; pm.dispose();
+    scene.background = new THREE.Color(0x0b0c10);
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.72, 7.2);
-    camera.lookAt(0, -0.15, 0);
+    camera.position.set(0, 0.55, 6.8);
 
-    const key = new THREE.DirectionalLight(0xfffaf2, 2.1); key.position.set(3.5,6.5,5.5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xff453a, 1.5); rim.position.set(-5,3,-4); scene.add(rim);
-    const topSpot = new THREE.SpotLight(0xffffff, 28, 18, Math.PI / 4, 0.7, 1.4);
-    topSpot.position.set(1.2, 5.5, 1.5);
-    scene.add(topSpot);
+    // Real-Life Poly Haven 360° Photographic HDRI Environments (ZERO fake grids/neon!)
+    const rgbe = new RGBELoader();
+    const hdrCache = {};
+    const hdrFiles = {
+      sunset: '../models/venice_sunset_1k.hdr',
+      studio: '../models/ferndale_studio_04_1k.hdr'
+    };
 
-    // Real Architectural Showroom Floor + Glowing Turntable Stage
+    window.setEnv = key => {
+      document.getElementById('envSunset').style.background = key === 'sunset' ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)';
+      document.getElementById('envStudio').style.background = key === 'studio' ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)';
+      const apply = tex => {
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        scene.environment = tex;
+        scene.background = tex;
+        scene.backgroundBlurriness = key === 'sunset' ? 0.04 : 0.08;
+        scene.backgroundIntensity = key === 'sunset' ? 0.85 : 0.72;
+      };
+      if (hdrCache[key]) { apply(hdrCache[key]); return; }
+      rgbe.load(hdrFiles[key], tex => { hdrCache[key] = tex; apply(tex); });
+    };
+    window.setEnv('sunset');
+
+    const sunLight = new THREE.DirectionalLight(0xfff1dc, 1.4);
+    sunLight.position.set(5, 6, 4);
+    scene.add(sunLight);
+
     const stage = new THREE.Group(); scene.add(stage);
 
-    const floorGeo = new THREE.CircleGeometry(18, 64);
-    const floorMat = new THREE.MeshStandardMaterial({ color: 0x0b0c10, metalness: 0.75, roughness: 0.24 });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.52;
-    scene.add(floor);
-
-    const grid = new THREE.GridHelper(28, 36, 0x262936, 0x13151d);
-    grid.position.y = -0.515;
-    grid.material.transparent = true;
-    grid.material.opacity = 0.35;
-    scene.add(grid);
-
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.55 });
-    const turntableRing = new THREE.Mesh(new THREE.RingGeometry(1.98, 2.03, 96), ringMat);
-    turntableRing.rotation.x = -Math.PI / 2;
-    turntableRing.position.y = -0.508;
-    stage.add(turntableRing);
-
-    const outerRing = new THREE.Mesh(
-      new THREE.RingGeometry(2.32, 2.34, 96),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.14 })
-    );
-    outerRing.rotation.x = -Math.PI / 2;
-    outerRing.position.y = -0.509;
-    stage.add(outerRing);
-
+    // Soft realistic contact shadow directly under the tires
     const shC = document.createElement('canvas'); shC.width = 256; shC.height = 256;
     const shX = shC.getContext('2d');
-    const shG = shX.createRadialGradient(128,128,18,128,128,118);
-    shG.addColorStop(0,'rgba(0,0,0,0.88)'); shG.addColorStop(0.6,'rgba(0,0,0,0.38)'); shG.addColorStop(1,'rgba(0,0,0,0)');
+    const shG = shX.createRadialGradient(128,128,16,128,128,118);
+    shG.addColorStop(0,'rgba(0,0,0,0.72)'); shG.addColorStop(0.55,'rgba(0,0,0,0.32)'); shG.addColorStop(1,'rgba(0,0,0,0)');
     shX.fillStyle = shG; shX.fillRect(0,0,256,256);
     const carShadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.6, 2.3),
+      new THREE.PlaneGeometry(3.8, 2.35),
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shC), transparent: true, depthWrite: false })
     );
     carShadow.rotation.x = -Math.PI / 2;
-    carShadow.position.y = -0.505;
+    carShadow.position.y = -0.52;
     stage.add(carShadow);
 
-    const bodyMat = new THREE.MeshPhysicalMaterial({ color:0xcc1111, metalness:0.92, roughness:0.28, clearcoat:1, clearcoatRoughness:0.03 });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color:0x11151c, metalness:0.25, roughness:0.05, transmission:0.72, transparent:true, opacity:0.85 });
-    const detMat = new THREE.MeshStandardMaterial({ color:0xd8dce3, metalness:1, roughness:0.22 });
+    const bodyMat = new THREE.MeshPhysicalMaterial({ color:0xcc1111, metalness:0.85, roughness:0.18, clearcoat:1.0, clearcoatRoughness:0.03, envMapIntensity: 1.35 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color:0x11151c, metalness:0.1, roughness:0.04, transmission:0.8, transparent:true, opacity:0.88, envMapIntensity: 1.5 });
+    const detMat = new THREE.MeshStandardMaterial({ color:0xe0e4eb, metalness:1.0, roughness:0.16, envMapIntensity: 1.4 });
 
     const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
     const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
@@ -270,9 +262,8 @@
       const g = m.getObjectByName('glass'); if(g) g.material = glassMat;
       ['rim_fl','rim_fr','rim_rr','rim_rl','trim'].forEach(n=>{const o=m.getObjectByName(n); if(o) o.material=detMat;});
       const box = new THREE.Box3().setFromObject(m); const sz = box.getSize(new THREE.Vector3()); const ct = box.getCenter(new THREE.Vector3());
-      const s = 3.45 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s);
-      // Sit tires flush on the showroom floor (y = -0.50)
-      m.position.set(-ct.x*s, -box.min.y*s - 0.50, -ct.z*s);
+      const s = 3.55 / (Math.max(sz.x,sz.y,sz.z)||1); m.scale.setScalar(s);
+      m.position.set(-ct.x*s, -box.min.y*s - 0.52, -ct.z*s);
       stage.add(m);
       if (lp) { lp.style.opacity = '0'; setTimeout(() => lp.remove(), 400); }
     }, xhr => {
@@ -281,9 +272,6 @@
 
     window.paint = (hex, name, btn) => {
       bodyMat.color.set(hex);
-      const accentMap = { '#cc1111': 0xff3b30, '#1c1d20': 0xffffff, '#143b7a': 0x2997ff, '#c4c7ce': 0xdce8ff };
-      ringMat.color.setHex(accentMap[hex] || 0xff3b30);
-      rim.color.setHex(accentMap[hex] || 0xff3b30);
       document.getElementById('specName').textContent = name;
       document.querySelectorAll('.sw').forEach(x=>x.classList.remove('active'));
       btn.classList.add('active');
@@ -291,7 +279,7 @@
 
     let drag=false,px=0,py=0,uy=0,ux=0;
     canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;});
-    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.01;ux=Math.max(-0.22,Math.min(0.28,ux+(e.clientY-py)*0.005));px=e.clientX;py=e.clientY;}});
+    window.addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-px)*0.008;ux=Math.max(-0.2,Math.min(0.28,ux+(e.clientY-py)*0.004));px=e.clientX;py=e.clientY;}});
     window.addEventListener('pointerup',()=>drag=false);
 
     const clk = new THREE.Clock();
@@ -299,12 +287,12 @@
       requestAnimationFrame(loop); const t=clk.getElapsedTime();
       const sp=Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight));
       document.getElementById('sLine').style.width=(sp*100)+'%';
-      const tx=window.innerWidth<840?0:(sp<0.65?1.15:0);
+      const tx=window.innerWidth<840?0:(sp<0.65?1.1:0);
       stage.position.x+=(tx-stage.position.x)*0.06;
-      stage.position.z+=((sp<0.65?0.15:-1.2)-stage.position.z)*0.06;
-      stage.rotation.y=-0.72+t*0.2+sp*Math.PI*1.3+uy;
-      camera.position.y = 0.72 + ux * 1.4;
-      camera.lookAt(stage.position.x * 0.25, -0.2, 0);
+      stage.position.z+=((sp<0.65?0.1:-1.1)-stage.position.z)*0.06;
+      stage.rotation.y=-0.7+t*0.18+sp*Math.PI*1.2+uy;
+      camera.position.y = 0.55 + ux * 1.4;
+      camera.lookAt(stage.position.x * 0.25, -0.1, 0);
       renderer.render(scene,camera);
     })();
     window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
