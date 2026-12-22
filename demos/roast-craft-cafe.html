@@ -111,27 +111,53 @@
   </script>
   <script type="module">
     import * as THREE from 'three';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
     const canvas = document.getElementById('c3d');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.02;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.25, 5.8);
 
-    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 6, 5); scene.add(key);
-    const rim = new THREE.PointLight(0xd49b6a, 16, 16); rim.position.set(-4, 2, -2); scene.add(rim);
+    // Dark Espresso Studio Softbox Environment
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x050403);
+    const box = (w, h, col, mult, p, r) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(mult), side: THREE.DoubleSide }));
+      m.position.set(...p); m.rotation.set(...r); envScene.add(m);
+    };
+    box(14, 3.0, 0xfff6eb, 4.0, [0, 7.5, 1.5], [Math.PI / 2, 0, 0]);
+    box(2.2, 10, 0xffdfc2, 3.4, [-7.5, 1.5, 2.5], [0, Math.PI / 2.2, 0]);
+    box(2.0, 9, 0xd6e4ff, 2.2, [7.5, 1.0, 2.0], [0, -Math.PI / 2.2, 0]);
+    box(12, 1.5, 0xffb878, 2.8, [0, 3.5, -7.5], [0, 0, 0]);
+    box(18, 18, 0x1a1512, 0.8, [0, -6.5, 0], [-Math.PI / 2, 0, 0]);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(envScene, 0.025).texture;
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.25, 5.7);
+
+    const key = new THREE.DirectionalLight(0xfff6eb, 1.85); key.position.set(3.5, 6.5, 5.5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xd49b6a, 1.5); rim.position.set(-5, 3, -4); scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xdce6f5, 0.45); fill.position.set(0, -4, 3); scene.add(fill);
 
     const stage = new THREE.Group();
     scene.add(stage);
+
+    const sc = document.createElement('canvas'); sc.width = 256; sc.height = 256;
+    const sctx = sc.getContext('2d');
+    const sg = sctx.createRadialGradient(128, 128, 12, 128, 128, 120);
+    sg.addColorStop(0, 'rgba(0,0,0,0.72)'); sg.addColorStop(0.5, 'rgba(0,0,0,0.28)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    sctx.fillStyle = sg; sctx.fillRect(0, 0, 256, 256);
+    const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+    shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.y = -1.42;
+    scene.add(shadowPlane);
 
     const draco = new DRACOLoader();
     draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/gltf/');
@@ -183,6 +209,7 @@
       const sp = Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
       const tx = window.innerWidth < 820 ? 0 : sp * 1.4;
       stage.position.x += (tx - stage.position.x) * 0.06;
+      shadowPlane.position.x = stage.position.x;
       stage.position.y = -0.15 + Math.sin(t * 1.3) * 0.06;
       stage.rotation.y = t * 0.25 + sp * Math.PI * 1.5 + uy;
       stage.rotation.x = 0.12 + ux;

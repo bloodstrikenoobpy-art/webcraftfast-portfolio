@@ -360,7 +360,6 @@
   </script>
   <script type="module">
     import * as THREE from 'three';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
@@ -369,31 +368,79 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.02;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.35, 5.8);
+    // Custom Cupertino Dark-Studio Softbox HDR Environment (replaces washed-out RoomEnvironment)
+    function createCupertinoStudioEnv(ren) {
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x030305);
 
-    // Studio Lighting Rig
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-    keyLight.position.set(4, 7, 5);
+      const addSoftbox = (w, h, color, intensity, pos, rot) => {
+        const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+        mesh.position.set(...pos);
+        mesh.rotation.set(...rot);
+        envScene.add(mesh);
+      };
+
+      // Overhead main crisp cinema softbox strip
+      addSoftbox(14, 3.2, 0xffffff, 4.2, [0, 7.5, 1.5], [Math.PI / 2, 0, 0]);
+      // Left tall silver edge strip (gives Apple metallic highlight line)
+      addSoftbox(2.2, 10, 0xdce8ff, 3.6, [-7.5, 1.5, 2.5], [0, Math.PI / 2.2, 0]);
+      // Right warm subtle accent bounce strip
+      addSoftbox(2.0, 9, 0xffe6cc, 2.4, [7.5, 1.0, 2.0], [0, -Math.PI / 2.2, 0]);
+      // Back rim lightbar for silhouette separation
+      addSoftbox(12, 1.6, 0x9ec5ff, 3.0, [0, 3.5, -7.5], [0, 0, 0]);
+      // Subtle dark-grey floor bounce so undersides aren't crushed to pure zero
+      addSoftbox(18, 18, 0x161820, 0.8, [0, -6.5, 0], [-Math.PI / 2, 0, 0]);
+
+      const pmrem = new THREE.PMREMGenerator(ren);
+      pmrem.compileEquirectangularShader();
+      const rt = pmrem.fromScene(envScene, 0.025);
+      pmrem.dispose();
+      return rt.texture;
+    }
+
+    scene.environment = createCupertinoStudioEnv(renderer);
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.35, 5.7);
+
+    // Restrained 3-Point Cinema Lighting (no harsh blowouts)
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.85);
+    keyLight.position.set(3.5, 6.5, 5.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x2997ff, 18, 18);
-    rimLight.position.set(-4.5, 2.5, -2.5);
+    const rimLight = new THREE.DirectionalLight(0x2997ff, 1.45);
+    rimLight.position.set(-5, 3.2, -4);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(0xffffff, 8, 16);
-    fillLight.position.set(4, -2, 3);
-    scene.add(fillLight);
+    const underFill = new THREE.DirectionalLight(0xc7d6f0, 0.45);
+    underFill.position.set(0, -4, 3);
+    scene.add(underFill);
 
-    // Stage Root Group
+    // Stage Root Group + Soft Studio Contact Shadow
     const stageGroup = new THREE.Group();
     scene.add(stageGroup);
+
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = 256; shadowCanvas.height = 256;
+    const sctx = shadowCanvas.getContext('2d');
+    const sg = sctx.createRadialGradient(128, 128, 12, 128, 128, 120);
+    sg.addColorStop(0, 'rgba(0,0,0,0.72)');
+    sg.addColorStop(0.5, 'rgba(0,0,0,0.28)');
+    sg.addColorStop(1, 'rgba(0,0,0,0)');
+    sctx.fillStyle = sg; sctx.fillRect(0, 0, 256, 256);
+    const contactShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.8, 3.8),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
+    );
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.y = -1.38;
+    scene.add(contactShadow);
 
     // GLTF + Draco Loader
     const dracoLoader = new DRACOLoader();
@@ -527,6 +574,8 @@
       stageGroup.position.x += (targetX - stageGroup.position.x) * 0.06;
       stageGroup.position.y += (targetY - stageGroup.position.y) * 0.06;
       stageGroup.position.z += (targetZ - stageGroup.position.z) * 0.06;
+      contactShadow.position.x = stageGroup.position.x;
+      contactShadow.position.z = stageGroup.position.z;
 
       if (activeModel) {
         const s = activeModel.scale.x + (1 - activeModel.scale.x) * 0.09;
