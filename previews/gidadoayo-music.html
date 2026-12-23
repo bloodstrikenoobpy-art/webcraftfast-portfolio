@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gidado Ayo — Direct Music Drop (No App Needed)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#08080a; --card:#131317; --ink:#f5f5f7; --muted:#9a9aa4; --accent:#ff6b2b; --line:rgba(255,255,255,0.1); }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;background:radial-gradient(circle at 50% 0%,#26130a 0%,#08080a 55%);color:var(--ink);min-height:100vh;padding:24px 18px 80px;line-height:1.5}
+    .wrap{max-width:540px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-size:0.82rem;color:var(--muted)}
+    .cover{aspect-ratio:1/1;border-radius:24px;overflow:hidden;position:relative;margin-bottom:24px;background:linear-gradient(135deg,#ff6b2b,#2a0d05);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,0.6)}
+    .tag{display:inline-block;background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);padding:5px 12px;border-radius:99px;font-size:0.74rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;width:fit-content;margin-bottom:10px}
+    h1{font-size:2.2rem;font-weight:800;letter-spacing:-0.03em;line-height:1.05}
+    .player{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:20px}
+    .track{display:flex;justify-content:space-between;align-items:center;padding:12px 10px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;border-radius:10px}
+    .track:hover{background:rgba(255,255,255,0.04)}
+    .track:last-child{border-bottom:none}
+    .play{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#000;border:none;font-weight:800;cursor:pointer;display:grid;place-items:center;font-size:0.85rem}
+    .buy-box{background:linear-gradient(135deg,rgba(255,107,43,0.16),rgba(19,19,23,0.95));border:1px solid rgba(255,107,43,0.4);border-radius:22px;padding:24px;text-align:center}
+    .btn{display:block;width:100%;background:var(--accent);color:#08080a;font-weight:700;padding:14px;border-radius:980px;text-decoration:none;border:none;font-size:1rem;cursor:pointer;margin-top:14px}
+    .note{font-size:0.78rem;color:var(--muted);margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top"><strong>GIDADO AYO · DIRECT</strong><span>Instant Browser Download</span></div>
+    <div class="cover">
+      <span class="tag">Direct-to-Fan Exclusive EP</span>
+      <h1>Wild Card Sessions</h1>
+      <p style="color:#ffd8c4;font-size:0.94rem;margin-top:6px;">Stream previews right here — unlock lossless WAV + MP3 instantly with zero app downloads.</p>
+    </div>
+
+    <div class="player">
+      <div class="track" onclick="togglePlay(this)">
+        <div style="display:flex;gap:12px;align-items:center;"><button class="play">▶</button><div><strong>01 · Wild Card (Intro)</strong><div style="font-size:0.8rem;color:var(--muted);">3:14 · Afrofusion</div></div></div>
+        <span style="font-size:0.82rem;color:var(--muted);">Preview</span>
+      </div>
+      <div class="track" onclick="togglePlay(this)">
+        <div style="display:flex;gap:12px;align-items:center;"><button class="play">▶</button><div><strong>02 · Midnight Lagos</strong><div style="font-size:0.8rem;color:var(--muted);">3:42 · Alté</div></div></div>
+        <span style="font-size:0.82rem;color:var(--muted);">Preview</span>
+      </div>
+      <div class="track" onclick="togglePlay(this)">
+        <div style="display:flex;gap:12px;align-items:center;"><button class="play">▶</button><div><strong>03 · No App Needed (Bonus)</strong><div style="font-size:0.8rem;color:var(--muted);">2:58 · Unreleased</div></div></div>
+        <span style="font-size:0.82rem;color:var(--muted);">Locked</span>
+      </div>
+    </div>
+
+    <div class="buy-box">
+      <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:#ff9b6e;font-weight:700;">Support Direct · Keep 100%</div>
+      <div style="font-size:2.4rem;font-weight:800;margin:4px 0;">$7 <span style="font-size:0.9rem;color:var(--muted);font-weight:500;">Full EP + Bonus Track</span></div>
+      <button class="btn" onclick="this.textContent='✓ Instant Download Unlocked!'">Unlock &amp; Download Now →</button>
+      <div class="note">Pay via Card, Apple Pay, Paystack, or Bank · Instant MP3/WAV in browser</div>
+    </div>
+
+    <p style="text-align:center;margin-top:26px;font-size:0.78rem;color:var(--muted);">
+      Custom preview built for @Gidadoayo by Moss Studio · <a href="mailto:mossycrate2026@gmail.com" style="color:#fff;">mossycrate2026@gmail.com</a>
+    </p>
+  </div>
+  <script>
+    function togglePlay(row) {
+      const b = row.querySelector('.play');
+      const playing = b.textContent === '❚❚';
+      document.querySelectorAll('.play').forEach(x => x.textContent = '▶');
+      b.textContent = playing ? '▶' : '❚❚';
+    }
+  </script>
+</body>
+</html>
