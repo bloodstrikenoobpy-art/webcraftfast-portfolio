@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Thumbnail Portfolio — Selected Spec Concepts</title>
+  <style>
+    :root {
+      --bg: #0b111d;
+      --surface: #121b2d;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f5c542;
+      --tag-bg: #1b2840;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 40px 20px 72px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 15px; max-width: 640px; margin-top: 8px; }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    button.toggle-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button.toggle-btn:hover { border-color: var(--accent); }
+    button.toggle-btn.active {
+      background: var(--accent);
+      color: #0b111d;
+      border-color: var(--accent);
+    }
+    .disclosure {
+      background: rgba(245, 197, 66, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 32px;
+    }
+    .disclosure strong { color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0;
+    }
+    @media (max-width: 820px) {
+      .card { grid-template-columns: 1fr; }
+    }
+    .media {
+      background: #070b13;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+    @media (max-width: 820px) {
+      .media { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    .thumb-wrap {
+      width: 100%;
+      transition: max-width 0.2s ease;
+    }
+    body.mobile-preview .thumb-wrap {
+      max-width: 200px;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mobile-caption {
+      display: none;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    body.mobile-preview .mobile-caption { display: block; }
+    .details {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .tag.spec { color: var(--accent); border-color: rgba(245, 197, 66, 0.4); }
+    .tag.primary { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .pairing {
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 14px;
+    }
+    .notes { font-size: 14px; color: var(--muted); }
+    .notes li { margin-left: 18px; margin-bottom: 6px; }
+    .meta {
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">YouTube Thumbnail Design Portfolio</div>
+        <h1>Selected Thumbnail Concepts</h1>
+        <p class="subtitle">
+          Focused on clean typography, mobile-first legibility, visual hierarchy, and honest packaging tailored to educational, gaming, and IRL channels.
+        </p>
+      </div>
+      <div class="controls">
+        <button id="previewToggle" class="toggle-btn" type="button" aria-pressed="false">
+          Test Mobile Feed Size (200px)
+        </button>
+      </div>
+    </header>
+
+    <div class="disclosure">
+      <strong>Transparency Note:</strong> All three thumbnails below are <strong>original speculative concepts</strong> created to demonstrate composition, typography, and subject clarity. None are published client videos. Source and production methods are disclosed on each piece.
+    </div>
+
+    <main class="grid">
+      <!-- Sample 1: Educational (Primary for SMIYL) -->
+      <article class="card">
+        <div class="media">
+          <div class="thumb-wrap">
+            <img src="./assets/sample-educational-thumb.png" alt="Cambridge 9709 Pure 3 Integration by Parts YouTube thumbnail concept" width="1280" height="720" />
+          </div>
+          <div class="mobile-caption">200px YouTube mobile feed legibility preview</div>
+        </div>
+        <div class="details">
+          <div>
+            <div class="tags">
+              <span class="tag primary">Educational / A-Level Maths</span>
+              <span class="tag spec">Spec Concept</span>
+            </div>
+            <h2>Cambridge 9709 Pure 3 — Integration by Parts</h2>
+            <div class="pairing">
+              <strong>Paired Title Concept:</strong> "Integration by Parts: The 1 Choice That Decides All 6 Marks"
+            </div>
+            <ul class="notes">
+              <li>Uses real TeX-rendered calculus notation (<code>∫ x·e^x dx</code>) and an accurately plotted definite-integral curve with shaded area.</li>
+              <li>Follows revision-channel conventions: clear syllabus badge (<code>CAMBRIDGE 9709 • PURE 3</code>), exam marks cue (<code>[6 MARKS]</code>), and high-contrast slate/gold hierarchy.</li>
+              <li>Designed to stay calm, authoritative, and readable at mobile scale without clickbait clutter.</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <strong>Production Method:</strong> 100% programmatic graphic design (Python Pillow + Matplotlib TeX math &amp; plot + Montserrat/Inter typography). Zero AI-generated imagery. • 1280×720 PNG.
+          </div>
+        </div>
+      </article>
+
+      <!-- Sample 2: Minecraft / Gaming -->
+      <article class="card">
+        <div class="media">
+          <div class="thumb-wrap">
+            <img src="./assets/sample-minecraft-thumb.png" alt="Minecraft Day 100 Hardcore I Was Hunted YouTube thumbnail concept" width="1280" height="720" />
+          </div>
+          <div class="mobile-caption">200px YouTube mobile feed legibility preview</div>
+        </div>
+        <div class="details">
+          <div>
+            <div class="tags">
+              <span class="tag">Gaming / Storytelling</span>
+              <span class="tag spec">Spec Concept</span>
+            </div>
+            <h2>Minecraft Hardcore — Day 100 Night Raid</h2>
+            <div class="pairing">
+              <strong>Paired Title Concept:</strong> "I Survived Day 100 Hardcore While Being Hunted"
+            </div>
+            <ul class="notes">
+              <li>Uses an authentic in-game BSL Shaders night screenshot rather than distorted AI block art.</li>
+              <li>Custom pixel-art 1.5 Hardcore Hearts HUD adds instant stakes without extra words.</li>
+              <li>Warm/cool lighting split, focal doorway highlight, and safe outer margins keep typography legible on small screens.</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <strong>Production Method:</strong> In-game shader screenshot base + custom Python Pillow color grading, pixel-art HUD, focal graphics &amp; Montserrat Black typography. Zero AI-generated imagery. • 1280×720 PNG.
+          </div>
+        </div>
+      </article>
+
+      <!-- Sample 3: Automotive / IRL -->
+      <article class="card">
+        <div class="media">
+          <div class="thumb-wrap">
+            <img src="./assets/sample-handmade-thumb.png" alt="Automotive Hidden Flaw $100K Mistake YouTube thumbnail concept" width="1280" height="720" />
+          </div>
+          <div class="mobile-caption">200px YouTube mobile feed legibility preview</div>
+        </div>
+        <div class="details">
+          <div>
+            <div class="tags">
+              <span class="tag">Automotive / IRL Packaging</span>
+              <span class="tag spec">Spec Concept</span>
+            </div>
+            <h2>Automotive Garage — High-Contrast Packaging</h2>
+            <div class="pairing">
+              <strong>Paired Title Concept:</strong> "I Bought a Matte-Black BMW M2 — Was It a $100K Mistake?"
+            </div>
+            <ul class="notes">
+              <li>Demonstrates strong left-to-right visual flow: clean dark negative space for bold 2-word headline paired with a directional cue toward the engine bay.</li>
+              <li>High-contrast yellow/white typography designed to cut through bright YouTube feeds.</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <strong>Production Method:</strong> AI-generated photographic base image + custom local Python Pillow compositing, color grading, Bezier arrow &amp; Montserrat Black typography. • 1280×720 PNG.
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Format: 1280×720 PNG • Standard 16:9 YouTube Specifications</span>
+      <span>Speculative portfolio — no personal contact details published on this page</span>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("previewToggle");
+    btn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("mobile-preview");
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = active ? "Back to Full Size (1280px)" : "Test Mobile Feed Size (200px)";
+    });
+  </script>
+</body>
+</html>
